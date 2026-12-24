@@ -1,4 +1,4 @@
-version=20261224-wifi83
-master_md5=718563b43149a5bf4ea3f16e900584fe
-master_size=3458723
-master_file=master-718563b43149a5bf.json
+version=20261224-resume84
+master_md5=b494cf5f7d969c601089b047709d8899
+master_size=3852323
+master_file=master-b494cf5f7d969c60.json
