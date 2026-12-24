@@ -35399,9 +35399,12 @@
                           "probe": {
                             "type": "ocrFind",
                             "words": [
-                              "经典渔场"
+                              "经典渔场",
+                              "捕鱼盛典"
                             ],
-                            "refresh": false
+                            "minHits": 2,
+                            "refresh": false,
+                            "_comment": "问题137：同一帧一次ocrFind同时确认双锚点，少一层condition嵌套，避免引擎depth>5 nesting too deep"
                           },
                           "condition": {
                             "op": "equals",
@@ -35410,88 +35413,65 @@
                           },
                           "actions": [
                             {
+                              "type": "log",
+                              "message": "[锚点] 【盛典_大厅入口】同帧双锚点成立：经典渔场+捕鱼盛典 → 开始查红点"
+                            },
+                            {
                               "type": "condition",
                               "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "捕鱼盛典"
-                                ],
-                                "refresh": false
+                                "type": "findColor",
+                                "color": "FF402A",
+                                "tolerance": 45,
+                                "x": 113,
+                                "y": 1370,
+                                "w": 54,
+                                "h": 60
                               },
                               "condition": {
                                 "op": "equals",
-                                "field": "hit",
+                                "field": "found",
                                 "equals": true
                               },
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[锚点] 【盛典_大厅入口】同帧双锚点成立：经典渔场+捕鱼盛典 → 开始查红点"
+                                  "message": "[红点] 【捕鱼盛典】大厅图标右上角有红点 → 点击进入(430,380)"
                                 },
                                 {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FF402A",
-                                    "tolerance": 45,
-                                    "x": 113,
-                                    "y": 1370,
-                                    "w": 54,
-                                    "h": 60
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "[红点] 【捕鱼盛典】大厅图标右上角有红点 → 点击进入(430,380)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 430,
-                                      "y": 380,
-                                      "unit": "logical",
-                                      "_comment": "捕鱼盛典大厅入口"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 2.6
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "盛典入口已点",
-                                      "value": "1"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【捕鱼盛典】大厅图标右上角无红点 → 跳过，进入捕鱼狂欢"
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "⏱[计时] 切换模块→捕鱼狂欢"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "盛典入口已点",
-                                      "value": "0"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "狂欢_进"
-                                    }
-                                  ]
+                                  "type": "tap",
+                                  "x": 430,
+                                  "y": 380,
+                                  "unit": "logical",
+                                  "_comment": "捕鱼盛典大厅入口"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 2.6
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "盛典入口已点",
+                                  "value": "1"
                                 }
                               ],
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "[等待] 【盛典_大厅入口】已见大厅锚点但本帧未见「捕鱼盛典」入口锚点，不查红点，下帧重试"
+                                  "message": "[检查] 【捕鱼盛典】大厅图标右上角无红点 → 跳过，进入捕鱼狂欢"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "⏱[计时] 切换模块→捕鱼狂欢"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "盛典入口已点",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "狂欢_进"
                                 }
                               ]
                             }
@@ -35499,7 +35479,7 @@
                           "else": [
                             {
                               "type": "log",
-                              "message": "[等待] 【盛典_大厅入口】本帧未见「经典渔场」大厅锚点，不查红点，下帧重试"
+                              "message": "[等待] 【盛典_大厅入口】本帧未见「经典渔场」+「捕鱼盛典」双锚点，不查红点，下帧重试"
                             }
                           ]
                         }
