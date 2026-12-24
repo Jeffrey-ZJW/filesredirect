@@ -860,8 +860,8 @@
                     },
                     {
                       "type": "sleep",
-                      "seconds": 35.0,
-                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP"
+                      "seconds": 80.0,
+                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
                     },
                     {
                       "type": "log",
@@ -45446,8 +45446,8 @@
                     },
                     {
                       "type": "sleep",
-                      "seconds": 35.0,
-                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP"
+                      "seconds": 80.0,
+                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
                     },
                     {
                       "type": "log",
