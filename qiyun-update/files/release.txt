@@ -1,4 +1,4 @@
-version=20261224-networkmode5
-master_md5=93199d370d17e46d1dc3e49e2aa6b641
-master_size=3453815
-master_file=master-93199d370d17e46d.json
+version=20261224-wifi80
+master_md5=ccd46502f34f0dd61647b01cfb235beb
+master_size=3453917
+master_file=master-ccd46502f34f0dd6.json
