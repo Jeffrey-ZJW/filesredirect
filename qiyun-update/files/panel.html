@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>企运助手 · 控制面板</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 22px 16px 40px; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: #f3f5f8; color: #1d2329; }
+  .card { max-width: 560px; margin: 0 auto 14px; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 6px 24px rgba(20,40,60,.06); }
+  h1 { margin: 0 0 6px; font-size: 21px; }
+  .sub { color: #7c8793; font-size: 13px; line-height: 1.6; }
+  .status-row { display: flex; align-items: center; gap: 9px; margin: 14px 0 6px; font-size: 16px; font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #a9b2bc; }
+  .dot.run { background: #22b573; box-shadow: 0 0 0 4px rgba(34,181,115,.16); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eef1f4; }
+  .row:last-of-type { border-bottom: 0; }
+  .row label { font-size: 15px; }
+  .row .hint { display: block; font-size: 12px; color: #8b96a3; margin-top: 3px; }
+  input[type=number] { width: 112px; padding: 10px 12px; font-size: 17px; text-align: center; border: 1px solid #d8dee6; border-radius: 10px; background: #fff; color: #1d2329; outline: none; }
+  input[type=number]:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+  .switch { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  input[type=checkbox] { width: 24px; height: 24px; accent-color: #22b573; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  button { border: 0; border-radius: 12px; padding: 13px 10px; font-size: 16px; font-weight: 600; color: #fff; background: #3b82f6; }
+  button.gray { background: #e9edf2; color: #354150; }
+  button.red { background: #ef5350; }
+  button:active { transform: scale(.985); opacity: .88; }
+  button.wide { grid-column: 1 / -1; }
+  button:disabled { opacity: .45; }
+  #msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: #4b5867; line-height: 1.5; white-space: pre-wrap; }
+  #msg.err { color: #d64545; }
+  .foot { max-width: 560px; margin: 0 auto; color: #8b96a3; font-size: 12px; line-height: 1.7; padding: 0 6px; }
+  .kv { font-size: 13px; color: #6e7b89; margin-top: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>企运助手 · 控制面板</h1>
+    <div class="sub">用于本机「企运助手」的参数与启停控制。需保持企运助手在后台运行。</div>
+    <div class="status-row"><span id="dot" class="dot"></span><span id="statusText">正在连接本机…</span></div>
+    <div id="account" class="kv"></div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label for="nezha">哪吒场时长
+        <span class="hint">单位：分钟</span>
+      </label>
+      <input id="nezha" type="number" min="1" step="1" inputmode="numeric" value="30">
+    </div>
+    <div class="row">
+      <label for="longnv">龙女场时长
+        <span class="hint">单位：分钟</span>
+      </label>
+      <input id="longnv" type="number" min="1" step="1" inputmode="numeric" value="30">
+    </div>
+    <div class="row">
+      <label class="switch" for="loop">
+        <input id="loop" type="checkbox" checked>
+        <span>跑完 1 个号后继续接下一号
+          <span class="hint">不勾选 = 只打 1 个号就停</span>
+        </span>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="save" class="wide">保存设置</button>
+      <button id="start">开始挂机</button>
+      <button id="stop" class="red">停止挂机</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    提示：在手机 Safari 打开本页即可修改时长和单号/循环开关；更新脚本后重新点「开始挂机」，脚本启动时会自动检查并拉取最新版。
+  </div>
+
+<script>
+(function () {
+  var API = "http://127.0.0.1:9100";
+  var $ = function (id) { return document.getElementById(id); };
+  var busy = false;
+
+  function setMsg(text, isErr) {
+    $("msg").textContent = text || "";
+    $("msg").className = isErr ? "err" : "";
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.cache = "no-store";
+    return fetch(API + path, opts).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function loadSettings() {
+    return api("/settings").then(function (s) {
+      $("nezha").value = Math.max(1, Math.round((s.nezhaSeconds || 1800) / 60));
+      $("longnv").value = Math.max(1, Math.round((s.longnvSeconds || 1800) / 60));
+      $("loop").checked = !!s.loopAccounts;
+      setMsg("");
+    }).catch(function (e) {
+      setMsg("读设置失败：" + e.message, true);
+    });
+  }
+
+  function refreshStatus() {
+    return api("/control/status").then(function (st) {
+      var running = !!st.running;
+      $("dot").className = "dot" + (running ? " run" : "");
+      $("statusText").textContent = running ? "挂机运行中" : "空闲（未运行）";
+      $("start").disabled = busy || running;
+      $("stop").disabled = busy || !running;
+      var acc = st.currentAccount || (st.scriptRuntime && st.scriptRuntime.currentAccount) || "";
+      $("account").textContent = acc ? ("当前账号：" + acc) : "";
+    }).catch(function (e) {
+      $("dot").className = "dot";
+      $("statusText").textContent = "未连接到企运助手";
+      $("account").textContent = "";
+      $("start").disabled = true;
+      $("stop").disabled = true;
+    });
+  }
+
+  $("save").onclick = function () {
+    if (busy) return;
+    var nz = parseInt($("nezha").value, 10);
+    var ln = parseInt($("longnv").value, 10);
+    if (!nz || nz < 1 || !ln || ln < 1) {
+      setMsg("时长必须是大于 0 的整数分钟", true);
+      return;
+    }
+    busy = true; $("save").disabled = true;
+    setMsg("正在保存…");
+    var body = JSON.stringify({
+      nezhaSeconds: nz * 60,
+      longnvSeconds: ln * 60,
+      loopAccounts: !!$("loop").checked
+    });
+    api("/settings", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    }).then(function () {
+      return loadSettings();
+    }).then(function () {
+      setMsg("已保存：哪吒 " + nz + " 分钟，龙女 " + ln + " 分钟，" +
+             ($("loop").checked ? "跑完继续接下一号。" : "只打 1 个号就停。"));
+    }).catch(function (e) {
+      setMsg("保存失败：" + e.message, true);
+    }).then(function () {
+      busy = false; $("save").disabled = false; refreshStatus();
+    });
+  };
+
+  $("start").onclick = function () {
+    if (busy) return;
+    busy = true; refreshStatus();
+    setMsg("正在启动挂机…");
+    api("/control/start").then(function (r) {
+      if (r && r.ok === false) throw new Error(r.error || "启动失败");
+      setMsg("已发送启动指令。脚本启动时会先自动检查更新。");
+    }).catch(function (e) {
+      setMsg("启动失败：" + e.message, true);
+    }).then(function () {
+      busy = false;
+      setTimeout(function () { refreshStatus(); }, 800);
+    });
+  };
+
+  $("stop").onclick = function () {
+    if (busy) return;
+    busy = true; refreshStatus();
+    setMsg("正在停止…");
+    api("/control/stop").then(function () {
+      setMsg("已发送停止指令。");
+    }).catch(function (e) {
+      setMsg("停止失败：" + e.message, true);
+    }).then(function () {
+      busy = false;
+      setTimeout(function () { refreshStatus(); }, 500);
+    });
+  };
+
+  loadSettings();
+  refreshStatus();
+  setInterval(refreshStatus, 2000);
+})();
+</script>
+</body>
+</html>
