@@ -845,7 +845,7 @@
                   "actions": [
                     {
                       "type": "log",
-                      "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，等 35 秒重拨"
+                      "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，重启路由器（连接断开属正常），随后等 80 秒重拨"
                     },
                     {
                       "type": "http",
@@ -857,15 +857,6 @@
                       "body": "goformId=REBOOT_DEVICE",
                       "timeout": 5,
                       "_comment": "随身WiFi重启命令：只写代码不进UI；以后换路由器/命令只改这里的 url 和 body"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": 80.0,
-                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
-                    },
-                    {
-                      "type": "log",
-                      "message": "随身WiFi重启请求已发送并等待完成"
                     }
                   ],
                   "else": [
@@ -902,6 +893,30 @@
                 }
               ],
               "_comment": "按 App 设置 networkMode 三选一：proxy 代理软件；wifi 随身WiFi；其余流量卡"
+            },
+            {
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "equals",
+                "field": "value",
+                "equals": "wifi"
+              },
+              "actions": [
+                {
+                  "type": "sleep",
+                  "seconds": 80.0,
+                  "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
+                },
+                {
+                  "type": "log",
+                  "message": "随身WiFi等待80秒完成，网络应已恢复"
+                }
+              ],
+              "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
             },
             {
               "type": "publicIp",
@@ -45431,7 +45446,7 @@
                   "actions": [
                     {
                       "type": "log",
-                      "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，等 35 秒重拨"
+                      "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，重启路由器（连接断开属正常），随后等 80 秒重拨"
                     },
                     {
                       "type": "http",
@@ -45443,15 +45458,6 @@
                       "body": "goformId=REBOOT_DEVICE",
                       "timeout": 5,
                       "_comment": "随身WiFi重启命令：只写代码不进UI；以后换路由器/命令只改这里的 url 和 body"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": 80.0,
-                      "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
-                    },
-                    {
-                      "type": "log",
-                      "message": "随身WiFi重启请求已发送并等待完成"
                     }
                   ],
                   "else": [
@@ -45488,6 +45494,30 @@
                 }
               ],
               "_comment": "按 App 设置 networkMode 三选一：proxy 代理软件；wifi 随身WiFi；其余流量卡"
+            },
+            {
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "equals",
+                "field": "value",
+                "equals": "wifi"
+              },
+              "actions": [
+                {
+                  "type": "sleep",
+                  "seconds": 80.0,
+                  "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
+                },
+                {
+                  "type": "log",
+                  "message": "随身WiFi等待80秒完成，网络应已恢复"
+                }
+              ],
+              "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
             },
             {
               "type": "publicIp",
