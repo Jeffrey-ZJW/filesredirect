@@ -909,11 +909,55 @@
                 {
                   "type": "sleep",
                   "seconds": 80.0,
-                  "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
+                  "_comment": "先等约80秒（真机实测WiFi恢复约55~60秒），随后轮询确认出口IP"
                 },
                 {
                   "type": "log",
-                  "message": "随身WiFi等待80秒完成，网络应已恢复"
+                  "message": "随身WiFi已等待80秒，开始轮询确认新出口IP（拿到IP前不启动游戏）"
+                },
+                {
+                  "type": "while",
+                  "timeout": 180,
+                  "interval": 3.0,
+                  "probe": {
+                    "type": "publicIp",
+                    "varName": "本次IP",
+                    "_comment": "查询出口IP；失败ok=false就继续轮询，成功ok=true会把IP写入本次IP并退出轮询"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "ok",
+                    "equals": false
+                  },
+                  "_comment": "必须确认拿到公网IP才放行；最多额外轮询180秒，期间不启动游戏"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "本次IP"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "exists",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "✅ 随身WiFi换IP完成，已确认新出口IP：${var:本次IP}"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "⛔ 随身WiFi重启后等待超时仍未拿到出口IP，不启动游戏，停止脚本避免空跑"
+                    },
+                    {
+                      "type": "stopAllThreads"
+                    }
+                  ],
+                  "_comment": "二次闸门：轮询超时且没拿到IP就停脚本，绝不带空IP启动游戏"
                 }
               ],
               "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
@@ -45510,11 +45554,55 @@
                 {
                   "type": "sleep",
                   "seconds": 80.0,
-                  "_comment": "等随身WiFi路由器重启并重新拨号换出口IP（真机实测约55~60秒恢复WiFi，留余量）"
+                  "_comment": "先等约80秒（真机实测WiFi恢复约55~60秒），随后轮询确认出口IP"
                 },
                 {
                   "type": "log",
-                  "message": "随身WiFi等待80秒完成，网络应已恢复"
+                  "message": "随身WiFi已等待80秒，开始轮询确认新出口IP（拿到IP前不启动游戏）"
+                },
+                {
+                  "type": "while",
+                  "timeout": 180,
+                  "interval": 3.0,
+                  "probe": {
+                    "type": "publicIp",
+                    "varName": "本次IP",
+                    "_comment": "查询出口IP；失败ok=false就继续轮询，成功ok=true会把IP写入本次IP并退出轮询"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "ok",
+                    "equals": false
+                  },
+                  "_comment": "必须确认拿到公网IP才放行；最多额外轮询180秒，期间不启动游戏"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "本次IP"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "exists",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "✅ 随身WiFi换IP完成，已确认新出口IP：${var:本次IP}"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "⛔ 随身WiFi重启后等待超时仍未拿到出口IP，不启动游戏，停止脚本避免空跑"
+                    },
+                    {
+                      "type": "stopAllThreads"
+                    }
+                  ],
+                  "_comment": "二次闸门：轮询超时且没拿到IP就停脚本，绝不带空IP启动游戏"
                 }
               ],
               "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
