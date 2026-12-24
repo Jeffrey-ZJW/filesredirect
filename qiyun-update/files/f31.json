@@ -16280,7 +16280,9 @@
                     "璀璨秘宝",
                     "总进度",
                     "领取勋章",
-                    "累计登录1天"
+                    "累计登录1天",
+                    "成就",
+                    "累计成就大奖"
                   ],
                   "refresh": true
                 },
@@ -17816,10 +17818,10 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 113,
-                                    "y": 1370,
-                                    "w": 54,
-                                    "h": 60
+                                    "x": 120,
+                                    "y": 1302,
+                                    "w": 38,
+                                    "h": 38
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -22442,7 +22444,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点 raw(820,760,75,80) 色FF402A 容差45"
+                              "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点 raw(814,897,40,40) 色FF402A 容差45"
                             },
                             {
                               "type": "condition",
@@ -22450,10 +22452,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 820,
-                                "y": 760,
-                                "w": 75,
-                                "h": 80
+                                "x": 814,
+                                "y": 897,
+                                "w": 40,
+                                "h": 40
                               },
                               "condition": {
                                 "op": "equals",
@@ -22463,12 +22465,12 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[红点] 【狂欢入口】有红点 → 点图标(247,149)进入"
+                                  "message": "[红点] 【狂欢入口】有红点 → 点图标(290,156)进入"
                                 },
                                 {
                                   "type": "tap",
-                                  "x": 247,
-                                  "y": 149,
+                                  "x": 290,
+                                  "y": 156,
                                   "unit": "logical",
                                   "_comment": "活动网格-捕鱼狂欢"
                                 },
@@ -22552,19 +22554,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【狂欢入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【狂欢入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -24292,7 +24324,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【新手入口】检查「新手成长」图标右上红点 raw(980,363,64,64) 色FF402A 容差45"
+                              "message": "【新手入口】检查「新手成长」图标右上红点 raw(998,345,38,38) 色FF402A 容差45"
                             },
                             {
                               "type": "condition",
@@ -24300,10 +24332,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 980,
-                                "y": 363,
-                                "w": 64,
-                                "h": 64
+                                "x": 998,
+                                "y": 345,
+                                "w": 38,
+                                "h": 38
                               },
                               "condition": {
                                 "op": "equals",
@@ -24313,12 +24345,12 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[红点] 【新手入口】有红点 → 点图标(112,96)进入"
+                                  "message": "[红点] 【新手入口】有红点 → 点图标(106,95)进入"
                                 },
                                 {
                                   "type": "tap",
-                                  "x": 112,
-                                  "y": 96,
+                                  "x": 106,
+                                  "y": 95,
                                   "unit": "logical",
                                   "_comment": "活动网格-新手成长"
                                 },
@@ -24402,19 +24434,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【新手入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【新手入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -25248,23 +25310,12 @@
                                       "else": [
                                         {
                                           "type": "log",
-                                          "message": "【新手成长】7天红点均处理完/无红点 → 点右上白叉(692,44)退出"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 692,
-                                          "y": 44,
-                                          "unit": "logical",
-                                          "_comment": "新手成长-右上白叉"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.8
+                                          "message": "【新手成长】7天红点均处理完/无红点 → 进入底部积分奖励领取（100/200/350/500/700/1000档）"
                                         },
                                         {
                                           "type": "setVar",
                                           "name": "流程",
-                                          "value": "斗战_进"
+                                          "value": "新手_积分"
                                         }
                                       ]
                                     }
@@ -26003,23 +26054,53 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【斗战修行录】人在大厅 → 点「活动」展开网格(39,111)"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39.3,
-                          "y": 111.3,
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 2.2
-                        },
-                        {
-                          "type": "setVar",
-                          "name": "流程",
-                          "value": "斗战_网格"
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【斗战修行录】人在大厅 → 点「活动」展开网格(39,111)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39.3,
+                              "y": 111.3,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2.2
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "斗战_网格"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ],
                       "flow": "斗战_进"
@@ -26807,10 +26888,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 270,
-                                "w": 39,
-                                "h": 870
+                                "x": 102,
+                                "y": 2169,
+                                "w": 870,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -26828,15 +26909,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -26879,15 +26960,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -26930,15 +27011,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -26981,15 +27062,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -27032,15 +27113,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -27083,15 +27164,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -27231,10 +27312,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 363,
-                                "w": 39,
-                                "h": 777
+                                "x": 102,
+                                "y": 2169,
+                                "w": 777,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -27252,15 +27333,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -27303,15 +27384,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -27354,15 +27435,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -27405,15 +27486,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -27456,15 +27537,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -27507,15 +27588,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -27655,10 +27736,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 498,
-                                "w": 39,
-                                "h": 642
+                                "x": 102,
+                                "y": 2169,
+                                "w": 642,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -27676,15 +27757,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -27727,15 +27808,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -27778,15 +27859,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -27829,15 +27910,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -27880,15 +27961,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -27931,15 +28012,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -28079,10 +28160,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 633,
-                                "w": 39,
-                                "h": 507
+                                "x": 102,
+                                "y": 2169,
+                                "w": 507,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -28100,15 +28181,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -28151,15 +28232,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -28202,15 +28283,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -28253,15 +28334,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -28304,15 +28385,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -28355,15 +28436,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -28503,10 +28584,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 768,
-                                "w": 39,
-                                "h": 372
+                                "x": 102,
+                                "y": 2169,
+                                "w": 372,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -28524,15 +28605,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -28575,15 +28656,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -28626,15 +28707,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -28677,15 +28758,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -28728,15 +28809,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -28779,15 +28860,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -28927,10 +29008,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 903,
-                                "w": 39,
-                                "h": 237
+                                "x": 102,
+                                "y": 2169,
+                                "w": 237,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -28948,15 +29029,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -28999,15 +29080,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -29050,15 +29131,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -29101,15 +29182,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -29152,15 +29233,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -29203,15 +29284,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -29351,10 +29432,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 2169,
-                                "y": 1038,
-                                "w": 39,
-                                "h": 102
+                                "x": 102,
+                                "y": 2169,
+                                "w": 102,
+                                "h": 39
                               },
                               "condition": {
                                 "op": "equals",
@@ -29372,15 +29453,15 @@
                                     "type": "findColor",
                                     "color": "FF402A",
                                     "tolerance": 45,
-                                    "x": 2169,
-                                    "y": 270,
-                                    "w": 39,
-                                    "h": 870
+                                    "x": 102,
+                                    "y": 2169,
+                                    "w": 870,
+                                    "h": 39
                                   },
                                   "condition": {
-                                    "op": "lessOrEqual",
-                                    "field": "y",
-                                    "equals": 363
+                                    "op": "greaterOrEqual",
+                                    "field": "x",
+                                    "equals": 879
                                   },
                                   "actions": [
                                     {
@@ -29423,15 +29504,15 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2169,
-                                        "y": 270,
-                                        "w": 39,
-                                        "h": 870
+                                        "x": 102,
+                                        "y": 2169,
+                                        "w": 870,
+                                        "h": 39
                                       },
                                       "condition": {
-                                        "op": "lessOrEqual",
-                                        "field": "y",
-                                        "equals": 498
+                                        "op": "greaterOrEqual",
+                                        "field": "x",
+                                        "equals": 744
                                       },
                                       "actions": [
                                         {
@@ -29474,15 +29555,15 @@
                                             "type": "findColor",
                                             "color": "FF402A",
                                             "tolerance": 45,
-                                            "x": 2169,
-                                            "y": 270,
-                                            "w": 39,
-                                            "h": 870
+                                            "x": 102,
+                                            "y": 2169,
+                                            "w": 870,
+                                            "h": 39
                                           },
                                           "condition": {
-                                            "op": "lessOrEqual",
-                                            "field": "y",
-                                            "equals": 633
+                                            "op": "greaterOrEqual",
+                                            "field": "x",
+                                            "equals": 609
                                           },
                                           "actions": [
                                             {
@@ -29525,15 +29606,15 @@
                                                 "type": "findColor",
                                                 "color": "FF402A",
                                                 "tolerance": 45,
-                                                "x": 2169,
-                                                "y": 270,
-                                                "w": 39,
-                                                "h": 870
+                                                "x": 102,
+                                                "y": 2169,
+                                                "w": 870,
+                                                "h": 39
                                               },
                                               "condition": {
-                                                "op": "lessOrEqual",
-                                                "field": "y",
-                                                "equals": 768
+                                                "op": "greaterOrEqual",
+                                                "field": "x",
+                                                "equals": 474
                                               },
                                               "actions": [
                                                 {
@@ -29576,15 +29657,15 @@
                                                     "type": "findColor",
                                                     "color": "FF402A",
                                                     "tolerance": 45,
-                                                    "x": 2169,
-                                                    "y": 270,
-                                                    "w": 39,
-                                                    "h": 870
+                                                    "x": 102,
+                                                    "y": 2169,
+                                                    "w": 870,
+                                                    "h": 39
                                                   },
                                                   "condition": {
-                                                    "op": "lessOrEqual",
-                                                    "field": "y",
-                                                    "equals": 903
+                                                    "op": "greaterOrEqual",
+                                                    "field": "x",
+                                                    "equals": 339
                                                   },
                                                   "actions": [
                                                     {
@@ -29627,15 +29708,15 @@
                                                         "type": "findColor",
                                                         "color": "FF402A",
                                                         "tolerance": 45,
-                                                        "x": 2169,
-                                                        "y": 270,
-                                                        "w": 39,
-                                                        "h": 870
+                                                        "x": 102,
+                                                        "y": 2169,
+                                                        "w": 870,
+                                                        "h": 39
                                                       },
                                                       "condition": {
-                                                        "op": "lessOrEqual",
-                                                        "field": "y",
-                                                        "equals": 1038
+                                                        "op": "greaterOrEqual",
+                                                        "field": "x",
+                                                        "equals": 204
                                                       },
                                                       "actions": [
                                                         {
@@ -30480,10 +30561,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1058,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1058,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -30582,10 +30663,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1236,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1236,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -30684,10 +30765,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1414,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1414,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -30786,10 +30867,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1592,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1592,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -30888,10 +30969,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1771,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1771,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -30990,10 +31071,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 1949,
-                                        "y": 44,
-                                        "w": 36,
-                                        "h": 34
+                                        "x": 1164,
+                                        "y": 1949,
+                                        "w": 34,
+                                        "h": 36
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -31092,10 +31173,10 @@
                                         "type": "findColor",
                                         "color": "FF402A",
                                         "tolerance": 45,
-                                        "x": 2115,
-                                        "y": 35,
-                                        "w": 50,
-                                        "h": 45
+                                        "x": 1162,
+                                        "y": 2115,
+                                        "w": 45,
+                                        "h": 50
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -31329,7 +31410,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【聊斋入口】检查「聊斋志异」图标右上红点 raw(985,750,75,80) 色FF402A 容差45"
+                              "message": "【聊斋入口】检查「聊斋志异」图标右上红点 raw(998,713,40,40) 色FF402A 容差45"
                             },
                             {
                               "type": "condition",
@@ -31337,10 +31418,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 985,
-                                "y": 750,
-                                "w": 75,
-                                "h": 80
+                                "x": 998,
+                                "y": 713,
+                                "w": 40,
+                                "h": 40
                               },
                               "condition": {
                                 "op": "equals",
@@ -31350,12 +31431,12 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[红点] 【聊斋入口】有红点 → 点图标(244,96)进入"
+                                  "message": "[红点] 【聊斋入口】有红点 → 点图标(233,95)进入"
                                 },
                                 {
                                   "type": "tap",
-                                  "x": 244,
-                                  "y": 96,
+                                  "x": 233,
+                                  "y": 95,
                                   "unit": "logical",
                                   "_comment": "活动网格-聊斋志异"
                                 },
@@ -31439,19 +31520,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【聊斋入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【聊斋入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -32369,7 +32480,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点 raw(995,900,75,75) 色FF402A 容差45"
+                              "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点 raw(814,345,40,40) 色FF402A 容差45"
                             },
                             {
                               "type": "condition",
@@ -32377,10 +32488,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 995,
-                                "y": 900,
-                                "w": 75,
-                                "h": 75
+                                "x": 814,
+                                "y": 345,
+                                "w": 40,
+                                "h": 40
                               },
                               "condition": {
                                 "op": "equals",
@@ -32479,19 +32590,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【捕鱼争霸入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【捕鱼争霸入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -32811,18 +32952,48 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【运动嘉年华】人在大厅 → 点「活动」展开网格(39,111)"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39.3,
-                          "y": 111.3,
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 2.2
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【运动嘉年华】人在大厅 → 点「活动」展开网格(39,111)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39.3,
+                              "y": 111.3,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2.2
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ],
                       "flow": "运动_进"
@@ -33014,7 +33185,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【成长入口】检查「成长挑战」图标右上红点 raw(800,530,75,75) 色FF402A 容差45"
+                              "message": "【成长入口】检查「成长挑战」图标右上红点 raw(814,713,40,40) 色FF402A 容差45"
                             },
                             {
                               "type": "condition",
@@ -33022,10 +33193,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 800,
-                                "y": 530,
-                                "w": 75,
-                                "h": 75
+                                "x": 814,
+                                "y": 713,
+                                "w": 40,
+                                "h": 40
                               },
                               "condition": {
                                 "op": "equals",
@@ -33035,12 +33206,12 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[红点] 【成长入口】有红点 → 点图标(176,148)进入"
+                                  "message": "[红点] 【成长入口】有红点 → 点图标(228,156)进入"
                                 },
                                 {
                                   "type": "tap",
-                                  "x": 176,
-                                  "y": 148,
+                                  "x": 228,
+                                  "y": 156,
                                   "unit": "logical",
                                   "_comment": "活动网格-成长挑战"
                                 },
@@ -33124,19 +33295,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【成长入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【成长入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -33773,19 +33974,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【自选入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【自选入口】OCR确认在大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧同帧双锚点确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -40572,19 +40803,49 @@
                       ],
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "【荣耀赛车入口】OCR确认在大厅 → 点「活动」(39,111)展开网格"
-                        },
-                        {
-                          "type": "tap",
-                          "x": 39,
-                          "y": 111,
-                          "unit": "logical",
-                          "_comment": "大厅-活动"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 0.35
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【荣耀赛车入口】OCR确认在大厅 → 点「活动」(39,111)展开网格"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口/缺图标组处理"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -40616,7 +40877,7 @@
                             },
                             {
                               "type": "log",
-                              "message": "【荣耀赛车入口】检查荣耀赛车图标右上红点 raw(809,342,48,48)"
+                              "message": "【荣耀赛车入口】检查荣耀赛车图标右上红点 raw(814,529,40,40)"
                             },
                             {
                               "type": "condition",
@@ -40624,10 +40885,10 @@
                                 "type": "findColor",
                                 "color": "FF402A",
                                 "tolerance": 45,
-                                "x": 809,
-                                "y": 342,
-                                "w": 48,
-                                "h": 48
+                                "x": 814,
+                                "y": 529,
+                                "w": 40,
+                                "h": 40
                               },
                               "condition": {
                                 "op": "equals",
@@ -40637,12 +40898,12 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[红点] 【荣耀赛车入口】有红点 → 点图标(104,151)进入，等2.4秒"
+                                  "message": "[红点] 【荣耀赛车入口】有红点 → 点图标(167,156)进入，等2.4秒"
                                 },
                                 {
                                   "type": "tap",
-                                  "x": 104,
-                                  "y": 151,
+                                  "x": 167,
+                                  "y": 156,
                                   "unit": "logical",
                                   "_comment": "活动网格-荣耀赛车"
                                 },
@@ -40659,7 +40920,7 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "[检查] 【荣耀赛车入口】无红点 → 不进入，点活动收网格，结束本轮"
+                                  "message": "[检查] 【荣耀赛车入口】无红点 → 不进入，点活动收网格，转成就入口"
                                 },
                                 {
                                   "type": "tap",
@@ -40675,7 +40936,7 @@
                                 {
                                   "type": "setVar",
                                   "name": "流程",
-                                  "value": "完成"
+                                  "value": "成就_入口"
                                 }
                               ]
                             }
@@ -40714,7 +40975,7 @@
                         {
                           "type": "setVar",
                           "name": "流程",
-                          "value": "完成"
+                          "value": "成就_入口"
                         }
                       ]
                     },
@@ -41105,12 +41366,12 @@
                       "actions": [
                         {
                           "type": "log",
-                          "message": "【荣耀赛车】可领红点已处理完（汽车招募/F1常亮红点点击只加载无奖励，不碰）→ 点右上X(690,35)关闭回大厅"
+                          "message": "【荣耀赛车】可领红点已处理完（汽车招募/F1常亮红点点击只加载无奖励，不碰）→ 点右上X(707,29)关闭回大厅"
                         },
                         {
                           "type": "tap",
-                          "x": 690,
-                          "y": 35,
+                          "x": 707,
+                          "y": 29,
                           "unit": "logical",
                           "_comment": "关闭荣耀赛车"
                         },
@@ -41121,7 +41382,7 @@
                         {
                           "type": "setVar",
                           "name": "流程",
-                          "value": "完成"
+                          "value": "成就_入口"
                         }
                       ]
                     },
@@ -41156,6 +41417,1242 @@
                           "type": "setVar",
                           "name": "流程",
                           "value": "运动_进"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "运动_入口_争霸页兜底",
+                      "flow": "运动_进",
+                      "words": [
+                        "今日可点赞"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[恢复] 【运动入口】仍见捕鱼争霸榜页「今日可点赞」→ 关闭X(704,22)未生效，重试关闭后再转运动/成长"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 704,
+                          "y": 22,
+                          "unit": "logical",
+                          "_comment": "捕鱼争霸-关闭重试"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点1",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点100积分奖励图标(299,326)，有奖则由公共「点击继续」组确认"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 299,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点100积分奖励图标(299,326)，有奖则由公共「点击继续」组确认"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.0
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_点2"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点2",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点200积分奖励图标(367,326)，有奖则由公共「点击继续」组确认"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 367,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点200积分奖励图标(367,326)，有奖则由公共「点击继续」组确认"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.5
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_点3"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点3",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点350积分奖励图标(439,326)"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 439,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点350积分奖励图标(439,326)"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.9
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_点5"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点5",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点500积分奖励图标(506,326)"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 506,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点500积分奖励图标(506,326)"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.9
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_点7"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点7",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点700积分奖励图标(575,326)"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 575,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点700积分奖励图标(575,326)"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.9
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_点10"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_点10",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】点1000积分奖励图标(645,326)"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 645,
+                          "y": 326,
+                          "unit": "logical",
+                          "_comment": "新手成长-积分奖励【新手成长-积分】点1000积分奖励图标(645,326)"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.0
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "新手_积分_收尾"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "新手_积分_收尾",
+                      "flow": "新手_积分",
+                      "words": [
+                        "当前积分"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【新手成长-积分】底部积分奖励图标已全部点过 → 点右上白叉(692,44)退出，转斗战_进"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 692,
+                          "y": 44,
+                          "unit": "logical",
+                          "_comment": "新手成长-右上白叉"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.8
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "斗战_进"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_网格入口",
+                      "flow": "成就_入口",
+                      "words": [
+                        "成就"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "深海探宝",
+                              "翻牌有礼"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【成就入口】同帧网格锚点成立：成就 + 累充钜惠等 → 确认活动网格已展开"
+                            },
+                            {
+                              "type": "log",
+                              "message": "【成就入口】检查「成就」图标右上红点 raw(446,529,40,40) 色FF402A 容差45"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "findColor",
+                                "color": "FF402A",
+                                "tolerance": 45,
+                                "x": 446,
+                                "y": 529,
+                                "w": 40,
+                                "h": 40
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "found",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[红点] 【成就入口】有红点 → 点图标(167,278)进入"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 167,
+                                  "y": 278,
+                                  "unit": "logical",
+                                  "_comment": "活动网格-成就"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.8
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "成就_等页"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[检查] 【成就入口】成就图标无红点 → 不进入，点「活动」收网格，结束本轮"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 39,
+                                  "y": 111,
+                                  "unit": "logical",
+                                  "_comment": "关闭活动网格"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.35
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "完成"
+                                }
+                              ]
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【锚点校验】成就入口本帧未见网格锚点「累充钜惠/欢乐扭蛋机/深海探宝/翻牌有礼」→ 不确认网格展开，不点击，等下一帧"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_大厅展开网格",
+                      "flow": "成就_入口",
+                      "words": [
+                        "经典渔场"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "_grid_guard": true,
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累充钜惠",
+                              "欢乐扭蛋机",
+                              "翻牌有礼",
+                              "深海探宝",
+                              "自选",
+                              "成就",
+                              "荣耀赛车"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【成就入口】OCR确认纯大厅 → 点「活动」(39,111)展开网格，等0.35秒后下一帧确认"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "大厅-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【网格展开守卫】本帧OCR已见网格图标锚点 → 网格已展开，不点「活动」收网格，等下一帧网格入口组处理"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_网格缺图标",
+                      "flow": "成就_入口",
+                      "words": [
+                        "累充钜惠"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就入口】网格未见「成就」图标，但见到网格锚点「累充钜惠」→ 收网格结束"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 39,
+                          "y": 111,
+                          "unit": "logical",
+                          "_comment": "关闭活动网格"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.35
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "完成"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_等页",
+                      "flow": "成就_等页",
+                      "words": [
+                        "累计成就大奖",
+                        "资源加载中",
+                        "经典渔场"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "ocrFind",
+                            "words": [
+                              "累计成就大奖"
+                            ],
+                            "refresh": false
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "hit",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【成就入口】页面锚点「累计成就大奖」出现 → 确认进入成就系统主页"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_页"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "【成就入口】页面未出锚点「累计成就大奖」→ 只等不重复点，等0.6秒"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_页",
+                      "flow": "成就_页",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就系统】锚点「累计成就大奖」确认主页 → 从下往上扫左侧分栏红点（收藏达人→活动专家→赛场争霸→道具达人→荣耀时刻→勤劳致富→生涯成就）"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_收藏"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_收藏",
+                      "flow": "成就_查_收藏",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「收藏」分栏红点 raw(295,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 295,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「收藏」有红点 → 点该分栏(80,333)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 333,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-收藏"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_收藏"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「收藏」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_活动"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_收藏_有",
+                      "flow": "成就_领_收藏",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-收藏】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_收藏_无",
+                      "flow": "成就_领_收藏",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-收藏】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_活动"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_活动",
+                      "flow": "成就_查_活动",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「活动」分栏红点 raw(433,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 433,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「活动」有红点 → 点该分栏(80,284)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 284,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-活动"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_活动"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「活动」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_赛场"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_活动_有",
+                      "flow": "成就_领_活动",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-活动】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_活动_无",
+                      "flow": "成就_领_活动",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-活动】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_赛场"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_赛场",
+                      "flow": "成就_查_赛场",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「赛场」分栏红点 raw(580,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 580,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「赛场」有红点 → 点该分栏(80,235)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 235,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-赛场"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_赛场"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「赛场」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_道具"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_赛场_有",
+                      "flow": "成就_领_赛场",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-赛场】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_赛场_无",
+                      "flow": "成就_领_赛场",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-赛场】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_道具"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_道具",
+                      "flow": "成就_查_道具",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「道具」分栏红点 raw(728,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 728,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「道具」有红点 → 点该分栏(80,186)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 186,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-道具"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_道具"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「道具」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_荣耀"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_道具_有",
+                      "flow": "成就_领_道具",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-道具】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_道具_无",
+                      "flow": "成就_领_道具",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-道具】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_荣耀"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_荣耀",
+                      "flow": "成就_查_荣耀",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「荣耀」分栏红点 raw(821,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 821,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「荣耀」有红点 → 点该分栏(80,146)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 146,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-荣耀"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_荣耀"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「荣耀」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_勤劳"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_荣耀_有",
+                      "flow": "成就_领_荣耀",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-荣耀】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_荣耀_无",
+                      "flow": "成就_领_荣耀",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-荣耀】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_勤劳"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_勤劳",
+                      "flow": "成就_查_勤劳",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「勤劳」分栏红点 raw(920,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 920,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「勤劳」有红点 → 点该分栏(80,113)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 113,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-勤劳"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_勤劳"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「勤劳」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_查_生涯"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_勤劳_有",
+                      "flow": "成就_领_勤劳",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-勤劳】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_勤劳_无",
+                      "flow": "成就_领_勤劳",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-勤劳】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_查_生涯"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_查_生涯",
+                      "flow": "成就_查_生涯",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就分栏】检查「生涯」分栏红点 raw(1068,375,24,24) 色FF402A 容差45"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 45,
+                            "x": 1068,
+                            "y": 375,
+                            "w": 24,
+                            "h": 24
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[红点] 【成就分栏】「生涯」有红点 → 点该分栏(80,73)进入查看"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 80,
+                              "y": 73,
+                              "unit": "logical",
+                              "_comment": "成就-左栏-生涯"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_领_生涯"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就分栏】「生涯」无红点/已清 → 下一分栏"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_收尾"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_生涯_有",
+                      "flow": "成就_领_生涯",
+                      "words": [
+                        "领取"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[领取] 【成就-生涯】OCR命中精确「领取」→ 点这一条领取"
+                        },
+                        {
+                          "type": "tap",
+                          "from": "ocr",
+                          "matchText": "领取",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.1
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_领_生涯_无",
+                      "flow": "成就_领_生涯",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[检查] 【成就-生涯】本帧无精确「领取」→ 本分栏完成，转下一分栏"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "成就_收尾"
+                        }
+                      ]
+                    },
+                    {
+                      "state": "成就_收尾",
+                      "flow": "成就_收尾",
+                      "words": [
+                        "累计成就大奖"
+                      ],
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "【成就系统】左侧分栏自下而上扫完，均无红点/已领完 → 点右上X(716,22)关闭回大厅"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 716,
+                          "y": 22,
+                          "unit": "logical",
+                          "_comment": "成就系统-右上X"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.3
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "完成"
                         }
                       ]
                     }
