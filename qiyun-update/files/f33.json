@@ -1,0 +1,5992 @@
+{
+  "name": "30-大厅任务状态机",
+  "description": "大厅活动状态机：邮件→福利→盛典→狂欢→成长→斗战→集卡→聊斋→捕鱼争霸→运动→成长挑战；flow 隔开，无兜底盲点。",
+  "timeout": 900,
+  "actions": [
+    {
+      "type": "log",
+      "message": "==== 33-大厅单项-01邮件 启动 ===="
+    },
+    {
+      "type": "setVar",
+      "name": "流程",
+      "value": "启动"
+    },
+    {
+      "type": "while",
+      "timeout": 840,
+      "interval": 1.2,
+      "probe": {
+        "type": "getVar",
+        "name": "流程"
+      },
+      "condition": {
+        "op": "notEquals",
+        "field": "value",
+        "equals": "完成"
+      },
+      "actions": [
+        {
+          "type": "ocrFind",
+          "words": [
+            "点击继续",
+            "收取全部",
+            "确定",
+            "系统邮件",
+            "当前积分",
+            "图鉴达人",
+            "天天打卡",
+            "摇钱树",
+            "三日好礼",
+            "日常冲刺",
+            "补签",
+            "斗战修行",
+            "开炮次数任务",
+            "第1天",
+            "7日挑战",
+            "每周排名",
+            "今日可点赞",
+            "每日领卡",
+            "挑战达人",
+            "经典渔场",
+            "领取",
+            "暂无邮件",
+            "资源加载中",
+            "航海成就",
+            "点击签到",
+            "每日悬赏",
+            "集卡盛典",
+            "引息境",
+            "每日签到",
+            "每日任务",
+            "一键领取",
+            "修行战令",
+            "悬赏任务",
+            "已领取",
+            "去完成",
+            "日常任务",
+            "徽章礼包",
+            "海洋馈赠",
+            "找出图中所有的",
+            "邮件",
+            "福利",
+            "捕鱼盛典",
+            "捕鱼狂欢",
+            "新手成长",
+            "聊斋志异",
+            "捕鱼争霸",
+            "运动嘉年华",
+            "成长挑战",
+            "深海探宝",
+            "自选魔盒"
+          ],
+          "refresh": true
+        },
+        {
+          "type": "stateDispatch",
+          "groups": [
+            {
+              "state": "captcha",
+              "words": [
+                "海洋馈赠",
+                "找出图中所有的"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "识别到海洋馈赠验证码，自动识别目标角色并点选"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "solveCaptcha",
+                    "sim": 0.85,
+                    "interval": 0.35,
+                    "recheckDelay": 1.2,
+                    "maxHits": 6
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "ok",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "盛典入口已点",
+                      "value": 0
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "集卡入口已点",
+                      "value": 0
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "海洋馈赠验证码没认出来（目标角色或模板缺失），脚本暂停需人工处理"
+                    },
+                    {
+                      "type": "stopAllThreads",
+                      "_comment": "认不出目标/模板缺失时停脚本，不兜底乱点"
+                    }
+                  ],
+                  "_comment": "solveCaptcha：OCR 提【目标角色】→images/captcha/模板匹配找齐→逐格点→复查过关并点继续"
+                }
+              ]
+            },
+            {
+              "state": "奖励弹窗",
+              "words": [
+                "点击继续"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【公共】识别到奖励弹窗「点击继续」→ 按OCR命中条目点击"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "点击继续",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.9
+                }
+              ]
+            },
+            {
+              "state": "奖励弹窗_空白",
+              "words": [
+                "点击空白"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【公共】识别到「点击空白」→ 按OCR命中条目点击"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "点击空白",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.9
+                }
+              ]
+            },
+            {
+              "state": "奖励弹窗_任意",
+              "words": [
+                "点击任意"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【公共】识别到「点击任意」→ 按OCR命中条目点击"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "点击任意",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.9
+                }
+              ]
+            },
+            {
+              "state": "奖励收取全部",
+              "words": [
+                "收取全部"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【公共】识别到「收取全部」→ 点它(370,352)"
+                },
+                {
+                  "type": "tap",
+                  "x": 370,
+                  "y": 352,
+                  "unit": "logical",
+                  "_comment": "收取全部按钮"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                }
+              ]
+            },
+            {
+              "state": "奖励确认",
+              "words": [
+                "确定"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【公共】识别到「确定」弹窗 → 点确定"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "确定",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.0
+                }
+              ]
+            },
+            {
+              "state": "启动_已在邮件页",
+              "words": [
+                "系统邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【启动】检测到当前在邮件页 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "邮件_页"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在目标中间页",
+              "words": [
+                "当前积分"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在新手成长页 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "新手成长_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在狂欢页",
+              "words": [
+                "图鉴达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在捕鱼狂欢页 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在盛典页",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在捕鱼盛典页 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在摇钱树页",
+              "words": [
+                "摇钱树"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在挂机摇钱树 → 直接接管"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_树领"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在三日好礼页",
+              "words": [
+                "三日好礼"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在三日好礼 → 直接接管"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_三日收"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在福利页",
+              "words": [
+                "日常冲刺"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在福利中心 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在斗战签到页",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在斗战-每日签到页 → 接管去修行任务"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_签到收"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在斗战页",
+              "words": [
+                "斗战修行"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在斗战修行录 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在集卡悬赏页",
+              "words": [
+                "开炮次数任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在集卡-悬赏任务页 → 接管"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏领1"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在集卡日挑战页",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在集卡-7日挑战页 → 接管"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日1领1"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在集卡页",
+              "words": [
+                "7日挑战"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在集卡盛典 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在聊斋页",
+              "words": [
+                "每周排名"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在聊斋志异 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在争霸页",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在捕鱼争霸 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在运动页",
+              "words": [
+                "每日领卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在运动嘉年华 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "运动_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_已在成长挑战页",
+              "words": [
+                "挑战达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】检测到当前在成长挑战 → 直接接管流程"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "成长挑战_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "启动_大厅",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【启动】已在大厅 → 从邮件开始"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "邮件_进"
+                }
+              ],
+              "flow": "启动"
+            },
+            {
+              "state": "邮件_进入页",
+              "words": [
+                "系统邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【邮件】已进邮件页"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "邮件_领"
+                }
+              ],
+              "flow": "邮件_进"
+            },
+            {
+              "state": "邮件_大厅入口",
+              "words": [
+                "经典渔场",
+                "邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【邮件】本帧OCR同查「经典渔场」+「邮件」双锚点，锚点成立后再看红点",
+                  "_comment": "问题124：复用本帧OCR，不额外refresh"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "经典渔场"
+                    ],
+                    "refresh": false
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "ocrFind",
+                        "words": [
+                          "邮件"
+                        ],
+                        "refresh": false
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "hit",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[锚点] 【邮件】同帧双锚点成立：经典渔场+邮件 → 开始查邮件入口红点"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 60,
+                            "x": 66,
+                            "y": 495,
+                            "w": 55,
+                            "h": 50
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【邮件】人在大厅 → 点邮件入口(142,392)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 142,
+                              "y": 392,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.6
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【邮件】入口右上角无红点 → 跳过邮件，省时间"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "完成"
+                            }
+                          ],
+                          "_reddot_guard": true,
+                          "_comment": "红点守卫（原始截图坐标，竖屏1242x2208）：仅入口右上角有红点才进邮件"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "[等待] 【邮件】已见大厅锚点但本帧未见「邮件」图标锚点，不查红点，下帧重试"
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "[等待] 【邮件】本帧未见「经典渔场」大厅锚点，不查红点，下帧重试"
+                    }
+                  ]
+                }
+              ],
+              "flow": "邮件_进",
+              "_comment": "问题124：同帧OCR双锚点，经典渔场+邮件都命中才查红点；否则下帧重试，避免首帧漏锚点多一轮或误跳"
+            },
+            {
+              "state": "邮件_页面",
+              "words": [
+                "系统邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【邮件】已进邮件页"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "邮件_领"
+                }
+              ],
+              "flow": "邮件_页"
+            },
+            {
+              "state": "邮件_可领",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【邮件】识别到可领按钮 → 点领取"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                }
+              ],
+              "flow": "邮件_领"
+            },
+            {
+              "state": "邮件_空",
+              "words": [
+                "暂无邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【邮件】暂无邮件 → 返回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 30,
+                  "y": 20,
+                  "unit": "logical",
+                  "_comment": "邮件页左上返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "完成"
+                }
+              ],
+              "flow": "邮件_领"
+            },
+            {
+              "state": "邮件_无按钮",
+              "words": [
+                "系统邮件"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【邮件】未见可领按钮（可能已领完）→ 返回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 30,
+                  "y": 20,
+                  "unit": "logical",
+                  "_comment": "邮件页左上返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "完成"
+                }
+              ],
+              "flow": "邮件_领"
+            },
+            {
+              "state": "福利_进入页",
+              "words": [
+                "日常冲刺"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利】已进福利中心"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_领"
+                }
+              ],
+              "flow": "福利_进"
+            },
+            {
+              "state": "福利_大厅入口",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[点击] 【福利中心】人在大厅未进活动页 → 点福利入口打开",
+                  "_comment": "问题121：补齐大厅日志明面化——网格入口点击必须有日志"
+                },
+                {
+                  "type": "log",
+                  "message": "[检查] 【福利_大厅入口】本帧OCR同查「经典渔场」+「福利」双锚点，锚点成立后再查红点",
+                  "_comment": "问题125：复用同帧OCR，不额外refresh；锚点成立才判断红点"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "经典渔场"
+                    ],
+                    "refresh": false
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "ocrFind",
+                        "words": [
+                          "福利"
+                        ],
+                        "refresh": false
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "hit",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "[锚点] 【福利_大厅入口】同帧双锚点成立：经典渔场+福利 → 开始查红点"
+                        },
+                        {
+                          "type": "condition",
+                          "_reddot_guard": true,
+                          "probe": {
+                            "type": "findColor",
+                            "color": "FF402A",
+                            "tolerance": 60,
+                            "x": 69,
+                            "y": 330,
+                            "w": 47,
+                            "h": 50
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "found",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【大厅福利】人在大厅 → 点福利入口(104,391)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 104,
+                              "y": 391,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2.4
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【大厅福利】入口右上角无红点 → 跳过福利，省时间"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "盛典_进"
+                            }
+                          ],
+                          "_comment": "红点守卫（原始截图坐标，竖屏1242x2208）：仅入口右上角有红点才进福利"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "[等待] 【福利_大厅入口】已见大厅锚点但本帧未见「福利」入口锚点，不查红点，下帧重试"
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "[等待] 【福利_大厅入口】本帧未见「经典渔场」大厅锚点，不查红点，下帧重试"
+                    }
+                  ]
+                }
+              ],
+              "flow": "福利_进"
+            },
+            {
+              "state": "福利_加载中",
+              "words": [
+                "资源加载中"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利】资源加载中，等一等，不点击"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                }
+              ],
+              "flow": "福利_进"
+            },
+            {
+              "state": "福利_页面",
+              "words": [
+                "日常冲刺"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利】已进福利中心"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_领"
+                }
+              ],
+              "flow": "福利_页"
+            },
+            {
+              "state": "福利_领取",
+              "words": [
+                "日常冲刺"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【大厅福利-日常福利】开始处理本页固定领取位（仅本页锚点命中后执行）"
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-日常福利】点击固定领取位(629,209)"
+                },
+                {
+                  "type": "tap",
+                  "x": 629,
+                  "y": 209,
+                  "unit": "logical",
+                  "_comment": "大厅福利-日常福利领取位(629,209)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-日常福利】点击固定领取位(629,265)"
+                },
+                {
+                  "type": "tap",
+                  "x": 629,
+                  "y": 265,
+                  "unit": "logical",
+                  "_comment": "大厅福利-日常福利领取位(629,265)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-日常福利】点击固定领取位(629,321)"
+                },
+                {
+                  "type": "tap",
+                  "x": 629,
+                  "y": 321,
+                  "unit": "logical",
+                  "_comment": "大厅福利-日常福利领取位(629,321)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-日常福利】点击固定领取位(629,378)"
+                },
+                {
+                  "type": "tap",
+                  "x": 629,
+                  "y": 378,
+                  "unit": "logical",
+                  "_comment": "大厅福利-日常福利领取位(629,378)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "log",
+                  "message": "【大厅福利】日常福利四个可见位处理完 → 切左栏「三日好礼」(112,335)"
+                },
+                {
+                  "type": "tap",
+                  "x": 112,
+                  "y": 335,
+                  "unit": "logical",
+                  "_comment": "福利左栏-三日好礼"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_三日领"
+                }
+              ],
+              "flow": "福利_领"
+            },
+            {
+              "state": "福利_三日领_有按钮",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-三日好礼】识别到「领取」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_三日收"
+                }
+              ],
+              "flow": "福利_三日领"
+            },
+            {
+              "state": "福利_三日领_切树",
+              "words": [
+                "三日好礼"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利-三日好礼】已无可领 → 切左栏「挂机摇钱树」(112,380)"
+                },
+                {
+                  "type": "tap",
+                  "x": 112,
+                  "y": 380,
+                  "unit": "logical",
+                  "_comment": "福利左栏-挂机摇钱树"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_树领"
+                }
+              ],
+              "flow": "福利_三日领"
+            },
+            {
+              "state": "福利_三日收",
+              "words": [
+                "三日好礼"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利-三日好礼】处理完 → 切「挂机摇钱树」"
+                },
+                {
+                  "type": "tap",
+                  "x": 112,
+                  "y": 380,
+                  "unit": "logical",
+                  "_comment": "福利左栏-挂机摇钱树"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_树领"
+                }
+              ],
+              "flow": "福利_三日收"
+            },
+            {
+              "state": "福利_树_有按钮",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【大厅福利-挂机摇钱树】识别到「领取」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "福利_树收"
+                }
+              ],
+              "flow": "福利_树领"
+            },
+            {
+              "state": "福利_树_无按钮",
+              "words": [
+                "摇钱树"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【大厅福利-挂机摇钱树】未见领取 → 关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 707,
+                  "y": 40,
+                  "unit": "logical",
+                  "_comment": "7P实证：福利中心右上圆X中心 logical(707,40)（2026-12-22截图）"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                },
+                {
+                  "type": "tap",
+                  "x": 706,
+                  "y": 46,
+                  "unit": "logical",
+                  "_comment": "7P福利中心右上圆X实测中心 logical(706,46)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "经典渔场",
+                      "捕鱼秘境"
+                    ],
+                    "refresh": true,
+                    "orientation": "landscape"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "【大厅福利-摇钱树】关窗已确认成功（看到大厅锚点）"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "【大厅福利-摇钱树】首次关窗未确认 → 用校准点706,46补点一次"
+                    },
+                    {
+                      "type": "tap",
+                      "x": 706,
+                      "y": 46,
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 1.6
+                    }
+                  ]
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_进"
+                }
+              ],
+              "flow": "福利_树领"
+            },
+            {
+              "state": "福利_树收",
+              "words": [
+                "摇钱树"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【大厅福利-挂机摇钱树】点完 → 关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 707,
+                  "y": 40,
+                  "unit": "logical",
+                  "_comment": "7P实证：福利中心右上圆X中心 logical(707,40)（2026-12-22截图）"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                },
+                {
+                  "type": "tap",
+                  "x": 706,
+                  "y": 46,
+                  "unit": "logical",
+                  "_comment": "7P福利中心右上圆X实测中心 logical(706,46)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "经典渔场",
+                      "捕鱼秘境"
+                    ],
+                    "refresh": true,
+                    "orientation": "landscape"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "【大厅福利-摇钱树】关窗已确认成功（看到大厅锚点）"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "【大厅福利-摇钱树】首次关窗未确认 → 用校准点706,46补点一次"
+                    },
+                    {
+                      "type": "tap",
+                      "x": 706,
+                      "y": 46,
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 1.6
+                    }
+                  ]
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_进"
+                }
+              ],
+              "flow": "福利_树收"
+            },
+            {
+              "state": "盛典_大厅入口",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】人在大厅 → 点入口(430,380)"
+                },
+                {
+                  "type": "tap",
+                  "x": 430,
+                  "y": 380,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.6
+                }
+              ],
+              "flow": "盛典_进"
+            },
+            {
+              "state": "盛典_页面",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】已进活动 → 点左侧「天天打卡」(55,104)"
+                },
+                {
+                  "type": "tap",
+                  "x": 55,
+                  "y": 104,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_打卡"
+                }
+              ],
+              "flow": "盛典_进"
+            },
+            {
+              "state": "盛典_打卡",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-天天打卡】开始处理本页固定领取位（仅本页锚点命中后执行）"
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-天天打卡】点击固定领取位(204,312)"
+                },
+                {
+                  "type": "tap",
+                  "x": 204,
+                  "y": 312,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典-天天打卡领取位(204,312)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "点击继续"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「点击继续」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "点击继续",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.9
+                    }
+                  ],
+                  "_comment": "恭喜获得→点击继续"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "确定"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「确定」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "确定",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    }
+                  ],
+                  "_comment": "确定弹窗"
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-天天打卡】点击固定领取位(342,312)"
+                },
+                {
+                  "type": "tap",
+                  "x": 342,
+                  "y": 312,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典-天天打卡领取位(342,312)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "点击继续"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「点击继续」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "点击继续",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.9
+                    }
+                  ],
+                  "_comment": "恭喜获得→点击继续"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "确定"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「确定」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "确定",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    }
+                  ],
+                  "_comment": "确定弹窗"
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-天天打卡】点击固定领取位(481,312)"
+                },
+                {
+                  "type": "tap",
+                  "x": 481,
+                  "y": 312,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典-天天打卡领取位(481,312)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "点击继续"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「点击继续」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "点击继续",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.9
+                    }
+                  ],
+                  "_comment": "恭喜获得→点击继续"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "确定"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「确定」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "确定",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    }
+                  ],
+                  "_comment": "确定弹窗"
+                },
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-天天打卡】点击固定领取位(619,312)"
+                },
+                {
+                  "type": "tap",
+                  "x": 619,
+                  "y": 312,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典-天天打卡领取位(619,312)"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "点击继续"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「点击继续」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "点击继续",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.9
+                    }
+                  ],
+                  "_comment": "恭喜获得→点击继续"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "ocrFind",
+                    "words": [
+                      "确定"
+                    ],
+                    "refresh": true
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "hit",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "  收口：点「确定」"
+                    },
+                    {
+                      "type": "tap",
+                      "from": "ocr",
+                      "matchText": "确定",
+                      "unit": "logical"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    }
+                  ],
+                  "_comment": "确定弹窗"
+                },
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】天天打卡四位处理完 → 切「航海成就」(55,145)"
+                },
+                {
+                  "type": "tap",
+                  "x": 55,
+                  "y": 145,
+                  "unit": "logical",
+                  "_comment": "左侧-航海成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航1a"
+                }
+              ],
+              "flow": "盛典_打卡"
+            },
+            {
+              "state": "盛典_航1_切签",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典-航海成就】点子签「捕鱼成就」(395.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 395.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就子签-捕鱼成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航1a"
+                }
+              ],
+              "flow": "盛典_航1进入"
+            },
+            {
+              "state": "盛典_航1a_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-捕鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航1b"
+                }
+              ],
+              "flow": "盛典_航1a"
+            },
+            {
+              "state": "盛典_航1a_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-捕鱼成就】已无领取 → 切下一子签(465.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 465.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航2进入"
+                }
+              ],
+              "flow": "盛典_航1a"
+            },
+            {
+              "state": "盛典_航1b_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-捕鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航2进入"
+                }
+              ],
+              "flow": "盛典_航1b"
+            },
+            {
+              "state": "盛典_航1b_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-捕鱼成就】已无领取 → 切下一子签(465.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 465.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航2进入"
+                }
+              ],
+              "flow": "盛典_航1b"
+            },
+            {
+              "state": "盛典_航2a_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-黄金鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航2b"
+                }
+              ],
+              "flow": "盛典_航2a"
+            },
+            {
+              "state": "盛典_航2a_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-黄金鱼成就】已无领取 → 切下一子签(535.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 535.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航3进入"
+                }
+              ],
+              "flow": "盛典_航2a"
+            },
+            {
+              "state": "盛典_航2b_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-黄金鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航3进入"
+                }
+              ],
+              "flow": "盛典_航2b"
+            },
+            {
+              "state": "盛典_航2b_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-黄金鱼成就】已无领取 → 切下一子签(535.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 535.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航3进入"
+                }
+              ],
+              "flow": "盛典_航2b"
+            },
+            {
+              "state": "盛典_航3a_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-特殊鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航3b"
+                }
+              ],
+              "flow": "盛典_航3a"
+            },
+            {
+              "state": "盛典_航3a_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-特殊鱼成就】已无领取 → 切下一子签(605.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 605.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航4进入"
+                }
+              ],
+              "flow": "盛典_航3a"
+            },
+            {
+              "state": "盛典_航3b_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-特殊鱼成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航4进入"
+                }
+              ],
+              "flow": "盛典_航3b"
+            },
+            {
+              "state": "盛典_航3b_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-特殊鱼成就】已无领取 → 切下一子签(605.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 605.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航4进入"
+                }
+              ],
+              "flow": "盛典_航3b"
+            },
+            {
+              "state": "盛典_航4a_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-在线成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航4b"
+                }
+              ],
+              "flow": "盛典_航4a"
+            },
+            {
+              "state": "盛典_航4a_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-在线成就】已无领取 → 切下一子签(675.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 675.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航5进入"
+                }
+              ],
+              "flow": "盛典_航4a"
+            },
+            {
+              "state": "盛典_航4b_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-在线成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航5进入"
+                }
+              ],
+              "flow": "盛典_航4b"
+            },
+            {
+              "state": "盛典_航4b_无领取切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-在线成就】已无领取 → 切下一子签(675.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 675.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就下一子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航5进入"
+                }
+              ],
+              "flow": "盛典_航4b"
+            },
+            {
+              "state": "盛典_航5a_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-活动成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航5b"
+                }
+              ],
+              "flow": "盛典_航5a"
+            },
+            {
+              "state": "盛典_航5a_无领取退",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-活动成就】已无领取 → 退出"
+                },
+                {
+                  "type": "tap",
+                  "x": 22,
+                  "y": 18,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典左上返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.0
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_退_等"
+                }
+              ],
+              "flow": "盛典_航5a"
+            },
+            {
+              "state": "盛典_航5b_有领取",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼盛典-航海成就-活动成就】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_退"
+                }
+              ],
+              "flow": "盛典_航5b"
+            },
+            {
+              "state": "盛典_航5b_无领取退",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【捕鱼盛典-航海成就-活动成就】已无领取 → 退出"
+                },
+                {
+                  "type": "tap",
+                  "x": 22,
+                  "y": 18,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典左上返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.0
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_退_等"
+                }
+              ],
+              "flow": "盛典_航5b"
+            },
+            {
+              "state": "盛典_航2_切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典-航海成就】点子签「黄金鱼成就」(465.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 465.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就子签-黄金鱼成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航2a"
+                }
+              ],
+              "flow": "盛典_航2进入"
+            },
+            {
+              "state": "盛典_航3_切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典-航海成就】点子签「特殊鱼成就」(535.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 535.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就子签-特殊鱼成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航3a"
+                }
+              ],
+              "flow": "盛典_航3进入"
+            },
+            {
+              "state": "盛典_航4_切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典-航海成就】点子签「在线成就」(605.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 605.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就子签-在线成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航4a"
+                }
+              ],
+              "flow": "盛典_航4进入"
+            },
+            {
+              "state": "盛典_航5_切签",
+              "words": [
+                "航海成就"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典-航海成就】点子签「活动成就」(675.0,61)"
+                },
+                {
+                  "type": "tap",
+                  "x": 675.0,
+                  "y": 61,
+                  "unit": "logical",
+                  "_comment": "航海成就子签-活动成就"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_航5a"
+                }
+              ],
+              "flow": "盛典_航5进入"
+            },
+            {
+              "state": "盛典_退_确定",
+              "words": [
+                "确定"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】退组：点「确定」"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "确定",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.0
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_退_等"
+                }
+              ],
+              "flow": "盛典_退"
+            },
+            {
+              "state": "盛典_退_页面",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】退组：点左上返回(22,18)一次"
+                },
+                {
+                  "type": "tap",
+                  "x": 22,
+                  "y": 18,
+                  "unit": "logical",
+                  "_comment": "捕鱼盛典左上返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.0
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "盛典_退_等"
+                }
+              ],
+              "flow": "盛典_退"
+            },
+            {
+              "state": "盛典_退_大厅1",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】已回大厅 → 下一项捕鱼狂欢"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_进"
+                }
+              ],
+              "flow": "盛典_退"
+            },
+            {
+              "state": "盛典_退_等_大厅",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】等待态确认已回大厅 → 下一项捕鱼狂欢"
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_进"
+                }
+              ],
+              "flow": "盛典_退_等"
+            },
+            {
+              "state": "盛典_退_等_页面",
+              "words": [
+                "天天打卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼盛典】等待态仍见盛典页，不连点，保持等待"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.0
+                }
+              ],
+              "flow": "盛典_退_等"
+            },
+            {
+              "state": "狂欢_大厅入口",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】人在大厅 → 点入口(500,380)"
+                },
+                {
+                  "type": "tap",
+                  "x": 500,
+                  "y": 380,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.6
+                }
+              ],
+              "flow": "狂欢_进"
+            },
+            {
+              "state": "狂欢_页面",
+              "words": [
+                "图鉴达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】已进活动 → 点左侧「签到福利」(125,89)"
+                },
+                {
+                  "type": "tap",
+                  "x": 125,
+                  "y": 89,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_签到"
+                }
+              ],
+              "flow": "狂欢_进"
+            },
+            {
+              "state": "狂欢_点击签到",
+              "words": [
+                "点击签到"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】签到福利页识别到「点击签到」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "点击签到",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                }
+              ],
+              "flow": "狂欢_签到"
+            },
+            {
+              "state": "狂欢_签到已领/切图鉴",
+              "words": [
+                "图鉴达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】签到福利已签过 → 点左侧「图鉴达人」(125,131)"
+                },
+                {
+                  "type": "tap",
+                  "x": 125,
+                  "y": 131,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_图领"
+                }
+              ],
+              "flow": "狂欢_签到"
+            },
+            {
+              "state": "狂欢_图鉴页",
+              "words": [
+                "图鉴达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】图鉴达人需判绿条，当前JSON无判色能力，不盲点 → 切「每日悬赏」(125,173)"
+                },
+                {
+                  "type": "tap",
+                  "x": 125,
+                  "y": 173,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_悬赏"
+                }
+              ],
+              "flow": "狂欢_图领"
+            },
+            {
+              "state": "狂欢_切悬赏",
+              "words": [
+                "每日悬赏"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】已到每日悬赏页"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_悬领1"
+                }
+              ],
+              "flow": "狂欢_悬赏"
+            },
+            {
+              "state": "狂欢_悬赏1领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼狂欢】每日悬赏识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_悬领2"
+                }
+              ],
+              "flow": "狂欢_悬领1"
+            },
+            {
+              "state": "狂欢_悬赏1无领",
+              "words": [
+                "每日悬赏"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】每日悬赏无可领 → 关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 692,
+                  "y": 84,
+                  "unit": "logical",
+                  "_comment": "捕鱼狂欢右上红灯笼X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "新手成长_进"
+                }
+              ],
+              "flow": "狂欢_悬领1"
+            },
+            {
+              "state": "狂欢_悬赏2领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【捕鱼狂欢】每日悬赏再领一次"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "狂欢_悬赏收"
+                }
+              ],
+              "flow": "狂欢_悬领2"
+            },
+            {
+              "state": "狂欢_悬赏2无领",
+              "words": [
+                "每日悬赏"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】每日悬赏领完 → 关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 692,
+                  "y": 84,
+                  "unit": "logical",
+                  "_comment": "捕鱼狂欢右上红灯笼X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "新手成长_进"
+                }
+              ],
+              "flow": "狂欢_悬领2"
+            },
+            {
+              "state": "狂欢_悬赏收",
+              "words": [
+                "每日悬赏"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼狂欢】关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 692,
+                  "y": 84,
+                  "unit": "logical",
+                  "_comment": "捕鱼狂欢右上红灯笼X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "新手成长_进"
+                }
+              ],
+              "flow": "狂欢_悬赏收"
+            },
+            {
+              "state": "成长_页面",
+              "words": [
+                "当前积分"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【新手成长】已进新手成长计划"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "新手成长_领"
+                }
+              ],
+              "flow": "新手成长_进"
+            },
+            {
+              "state": "成长_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【新手成长】活动网格已展开 → 点「新手成长」图标(102,110)"
+                },
+                {
+                  "type": "tap",
+                  "x": 101.7,
+                  "y": 109.7,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.8
+                }
+              ],
+              "flow": "新手成长_进"
+            },
+            {
+              "state": "成长_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【新手成长】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "新手成长_进"
+            },
+            {
+              "state": "成长_领取循环",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【新手成长】识别到「领取」→ tap_ocr 领取（公共弹窗收口，循环到没有为止）"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                }
+              ],
+              "flow": "新手成长_领"
+            },
+            {
+              "state": "成长_领取完成",
+              "words": [
+                "当前积分"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【新手成长】已无领取 → 点右上白叉(692,44)"
+                },
+                {
+                  "type": "tap",
+                  "x": 692,
+                  "y": 44,
+                  "unit": "logical",
+                  "_comment": "新手成长右上白叉"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_进"
+                }
+              ],
+              "flow": "新手成长_领"
+            },
+            {
+              "state": "斗战_页面",
+              "words": [
+                "斗战修行"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录】已进主窗"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_修行点1"
+                }
+              ],
+              "flow": "斗战_进"
+            },
+            {
+              "state": "斗战_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录】活动网格已展开 → 点图标(166,109)"
+                },
+                {
+                  "type": "tap",
+                  "x": 166.3,
+                  "y": 109.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.8
+                }
+              ],
+              "flow": "斗战_进"
+            },
+            {
+              "state": "斗战_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "斗战_进"
+            },
+            {
+              "state": "斗战_修行点1",
+              "words": [
+                "引息境"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录】境界卡1层领取位(449,283)"
+                },
+                {
+                  "type": "tap",
+                  "x": 449,
+                  "y": 283,
+                  "unit": "logical",
+                  "_comment": "境界卡1层领取位"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_修行点2"
+                }
+              ],
+              "flow": "斗战_修行点1"
+            },
+            {
+              "state": "斗战_修行点2",
+              "words": [
+                "引息境"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录】境界卡2层领取位(586,283)"
+                },
+                {
+                  "type": "tap",
+                  "x": 586,
+                  "y": 283,
+                  "unit": "logical",
+                  "_comment": "境界卡2层领取位"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_修行点3"
+                }
+              ],
+              "flow": "斗战_修行点2"
+            },
+            {
+              "state": "斗战_修行点3",
+              "words": [
+                "引息境"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录】境界卡3层领取位(719,283)"
+                },
+                {
+                  "type": "tap",
+                  "x": 719,
+                  "y": 283,
+                  "unit": "logical",
+                  "_comment": "境界卡3层领取位"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_修行切签到"
+                }
+              ],
+              "flow": "斗战_修行点3"
+            },
+            {
+              "state": "斗战_修行切签到",
+              "words": [
+                "每日签到"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录】境界卡可见领取处理完 → 点左栏「每日签到」(71,207)"
+                },
+                {
+                  "type": "tap",
+                  "x": 71,
+                  "y": 207,
+                  "unit": "logical",
+                  "_comment": "左栏-每日签到"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_签到"
+                }
+              ],
+              "flow": "斗战_修行切签到"
+            },
+            {
+              "state": "斗战_签到有按钮",
+              "words": [
+                "每日签到"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录-每日签到】今日格「签到」固定位(498,317)（禁tap_ocr防误点菜单每日签到）"
+                },
+                {
+                  "type": "tap",
+                  "x": 498,
+                  "y": 317,
+                  "unit": "logical",
+                  "_comment": "每日签到-今日签到钮"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_签到收"
+                }
+              ],
+              "flow": "斗战_签到"
+            },
+            {
+              "state": "斗战_签到无按钮",
+              "words": [
+                "每日签到"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【斗战修行录-每日签到】未见签到按钮 → 切「修行任务」(71,258)"
+                },
+                {
+                  "type": "tap",
+                  "x": 71,
+                  "y": 258,
+                  "unit": "logical",
+                  "_comment": "左栏-修行任务"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_任务"
+                }
+              ],
+              "flow": "斗战_签到"
+            },
+            {
+              "state": "斗战_签到收",
+              "words": [
+                "每日签到"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录-每日签到】点完 → 切「修行任务」(71,258)"
+                },
+                {
+                  "type": "tap",
+                  "x": 71,
+                  "y": 258,
+                  "unit": "logical",
+                  "_comment": "左栏-修行任务"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_任务"
+                }
+              ],
+              "flow": "斗战_签到收"
+            },
+            {
+              "state": "斗战_任务领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录-修行任务】识别到「领取」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                }
+              ],
+              "flow": "斗战_任务"
+            },
+            {
+              "state": "斗战_任务切挑战",
+              "words": [
+                "每日任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录-修行任务】每日任务领完 → 点「挑战任务」子签(329,69)"
+                },
+                {
+                  "type": "tap",
+                  "x": 329,
+                  "y": 69,
+                  "unit": "logical",
+                  "_comment": "修行任务-挑战任务子签"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_挑战"
+                }
+              ],
+              "flow": "斗战_任务"
+            },
+            {
+              "state": "斗战_挑战领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录-挑战任务】识别到「领取」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                }
+              ],
+              "flow": "斗战_挑战"
+            },
+            {
+              "state": "斗战_挑战切战令",
+              "words": [
+                "每日任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录-挑战任务】处理完 → 点左栏「修行战令」(71,309)"
+                },
+                {
+                  "type": "tap",
+                  "x": 71,
+                  "y": 309,
+                  "unit": "logical",
+                  "_comment": "左栏-修行战令"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_战令"
+                }
+              ],
+              "flow": "斗战_挑战"
+            },
+            {
+              "state": "斗战_战令有按钮",
+              "words": [
+                "一键领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【斗战修行录-修行战令】识别到「一键领取」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "一键领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "斗战_收尾"
+                }
+              ],
+              "flow": "斗战_战令"
+            },
+            {
+              "state": "斗战_战令无按钮",
+              "words": [
+                "修行战令"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【斗战修行录-修行战令】无一键领取 → 关窗"
+                },
+                {
+                  "type": "tap",
+                  "x": 701,
+                  "y": 28,
+                  "unit": "logical",
+                  "_comment": "斗战主窗右上金圈X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_进"
+                }
+              ],
+              "flow": "斗战_战令"
+            },
+            {
+              "state": "斗战_收尾",
+              "words": [
+                "修行战令"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【斗战修行录】战令处理完 → 右上金圈X(701,28)"
+                },
+                {
+                  "type": "tap",
+                  "x": 701,
+                  "y": 28,
+                  "unit": "logical",
+                  "_comment": "斗战主窗右上金圈X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_进"
+                }
+              ],
+              "flow": "斗战_收尾"
+            },
+            {
+              "state": "集卡_主页",
+              "words": [
+                "7日挑战"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典】已进主页 → 点底部「7日挑战」(537,397)"
+                },
+                {
+                  "type": "tap",
+                  "x": 537,
+                  "y": 397,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日1领1"
+                }
+              ],
+              "flow": "集卡_进"
+            },
+            {
+              "state": "集卡_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典】活动网格已展开 → 点「集卡盛典」(230,110)"
+                },
+                {
+                  "type": "tap",
+                  "x": 230,
+                  "y": 110,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.8
+                }
+              ],
+              "flow": "集卡_进"
+            },
+            {
+              "state": "集卡_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "集卡_进"
+            },
+            {
+              "state": "集卡_日1领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第1天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日1领2"
+                }
+              ],
+              "flow": "集卡_日1领1"
+            },
+            {
+              "state": "集卡_日1领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第1天】未见领取 → 切「第2天」(684,157)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 157,
+                  "unit": "logical",
+                  "_comment": "集卡第2天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领1"
+                }
+              ],
+              "flow": "集卡_日1领1"
+            },
+            {
+              "state": "集卡_日1领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第1天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日1领3"
+                }
+              ],
+              "flow": "集卡_日1领2"
+            },
+            {
+              "state": "集卡_日1领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第1天】未见领取 → 切「第2天」(684,157)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 157,
+                  "unit": "logical",
+                  "_comment": "集卡第2天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领1"
+                }
+              ],
+              "flow": "集卡_日1领2"
+            },
+            {
+              "state": "集卡_日1领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第1天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日1收尾"
+                }
+              ],
+              "flow": "集卡_日1领3"
+            },
+            {
+              "state": "集卡_日1领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第1天】未见领取 → 切「第2天」(684,157)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 157,
+                  "unit": "logical",
+                  "_comment": "集卡第2天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领1"
+                }
+              ],
+              "flow": "集卡_日1领3"
+            },
+            {
+              "state": "集卡_日1收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第1天】收尾 → 切「第2天」(684,157)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 157,
+                  "unit": "logical",
+                  "_comment": "集卡第2天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领1"
+                }
+              ],
+              "flow": "集卡_日1收尾"
+            },
+            {
+              "state": "集卡_日2领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第2天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领2"
+                }
+              ],
+              "flow": "集卡_日2领1"
+            },
+            {
+              "state": "集卡_日2领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第2天】未见领取 → 切「第3天」(684,202)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 202,
+                  "unit": "logical",
+                  "_comment": "集卡第3天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领1"
+                }
+              ],
+              "flow": "集卡_日2领1"
+            },
+            {
+              "state": "集卡_日2领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第2天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2领3"
+                }
+              ],
+              "flow": "集卡_日2领2"
+            },
+            {
+              "state": "集卡_日2领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第2天】未见领取 → 切「第3天」(684,202)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 202,
+                  "unit": "logical",
+                  "_comment": "集卡第3天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领1"
+                }
+              ],
+              "flow": "集卡_日2领2"
+            },
+            {
+              "state": "集卡_日2领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第2天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日2收尾"
+                }
+              ],
+              "flow": "集卡_日2领3"
+            },
+            {
+              "state": "集卡_日2领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第2天】未见领取 → 切「第3天」(684,202)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 202,
+                  "unit": "logical",
+                  "_comment": "集卡第3天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领1"
+                }
+              ],
+              "flow": "集卡_日2领3"
+            },
+            {
+              "state": "集卡_日2收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第2天】收尾 → 切「第3天」(684,202)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 202,
+                  "unit": "logical",
+                  "_comment": "集卡第3天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领1"
+                }
+              ],
+              "flow": "集卡_日2收尾"
+            },
+            {
+              "state": "集卡_日3领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第3天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领2"
+                }
+              ],
+              "flow": "集卡_日3领1"
+            },
+            {
+              "state": "集卡_日3领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第3天】未见领取 → 切「第4天」(684,247)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 247,
+                  "unit": "logical",
+                  "_comment": "集卡第4天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领1"
+                }
+              ],
+              "flow": "集卡_日3领1"
+            },
+            {
+              "state": "集卡_日3领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第3天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3领3"
+                }
+              ],
+              "flow": "集卡_日3领2"
+            },
+            {
+              "state": "集卡_日3领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第3天】未见领取 → 切「第4天」(684,247)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 247,
+                  "unit": "logical",
+                  "_comment": "集卡第4天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领1"
+                }
+              ],
+              "flow": "集卡_日3领2"
+            },
+            {
+              "state": "集卡_日3领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第3天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日3收尾"
+                }
+              ],
+              "flow": "集卡_日3领3"
+            },
+            {
+              "state": "集卡_日3领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第3天】未见领取 → 切「第4天」(684,247)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 247,
+                  "unit": "logical",
+                  "_comment": "集卡第4天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领1"
+                }
+              ],
+              "flow": "集卡_日3领3"
+            },
+            {
+              "state": "集卡_日3收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第3天】收尾 → 切「第4天」(684,247)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 247,
+                  "unit": "logical",
+                  "_comment": "集卡第4天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领1"
+                }
+              ],
+              "flow": "集卡_日3收尾"
+            },
+            {
+              "state": "集卡_日4领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第4天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领2"
+                }
+              ],
+              "flow": "集卡_日4领1"
+            },
+            {
+              "state": "集卡_日4领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第4天】未见领取 → 切「第5天」(684,292)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 292,
+                  "unit": "logical",
+                  "_comment": "集卡第5天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领1"
+                }
+              ],
+              "flow": "集卡_日4领1"
+            },
+            {
+              "state": "集卡_日4领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第4天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4领3"
+                }
+              ],
+              "flow": "集卡_日4领2"
+            },
+            {
+              "state": "集卡_日4领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第4天】未见领取 → 切「第5天」(684,292)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 292,
+                  "unit": "logical",
+                  "_comment": "集卡第5天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领1"
+                }
+              ],
+              "flow": "集卡_日4领2"
+            },
+            {
+              "state": "集卡_日4领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第4天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日4收尾"
+                }
+              ],
+              "flow": "集卡_日4领3"
+            },
+            {
+              "state": "集卡_日4领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第4天】未见领取 → 切「第5天」(684,292)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 292,
+                  "unit": "logical",
+                  "_comment": "集卡第5天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领1"
+                }
+              ],
+              "flow": "集卡_日4领3"
+            },
+            {
+              "state": "集卡_日4收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第4天】收尾 → 切「第5天」(684,292)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 292,
+                  "unit": "logical",
+                  "_comment": "集卡第5天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领1"
+                }
+              ],
+              "flow": "集卡_日4收尾"
+            },
+            {
+              "state": "集卡_日5领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第5天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领2"
+                }
+              ],
+              "flow": "集卡_日5领1"
+            },
+            {
+              "state": "集卡_日5领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第5天】未见领取 → 切「第6天」(684,337)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 337,
+                  "unit": "logical",
+                  "_comment": "集卡第6天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领1"
+                }
+              ],
+              "flow": "集卡_日5领1"
+            },
+            {
+              "state": "集卡_日5领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第5天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5领3"
+                }
+              ],
+              "flow": "集卡_日5领2"
+            },
+            {
+              "state": "集卡_日5领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第5天】未见领取 → 切「第6天」(684,337)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 337,
+                  "unit": "logical",
+                  "_comment": "集卡第6天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领1"
+                }
+              ],
+              "flow": "集卡_日5领2"
+            },
+            {
+              "state": "集卡_日5领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第5天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日5收尾"
+                }
+              ],
+              "flow": "集卡_日5领3"
+            },
+            {
+              "state": "集卡_日5领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第5天】未见领取 → 切「第6天」(684,337)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 337,
+                  "unit": "logical",
+                  "_comment": "集卡第6天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领1"
+                }
+              ],
+              "flow": "集卡_日5领3"
+            },
+            {
+              "state": "集卡_日5收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第5天】收尾 → 切「第6天」(684,337)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 337,
+                  "unit": "logical",
+                  "_comment": "集卡第6天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领1"
+                }
+              ],
+              "flow": "集卡_日5收尾"
+            },
+            {
+              "state": "集卡_日6领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第6天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领2"
+                }
+              ],
+              "flow": "集卡_日6领1"
+            },
+            {
+              "state": "集卡_日6领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第6天】未见领取 → 切「第7天」(684,381)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 381,
+                  "unit": "logical",
+                  "_comment": "集卡第7天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领1"
+                }
+              ],
+              "flow": "集卡_日6领1"
+            },
+            {
+              "state": "集卡_日6领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第6天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6领3"
+                }
+              ],
+              "flow": "集卡_日6领2"
+            },
+            {
+              "state": "集卡_日6领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第6天】未见领取 → 切「第7天」(684,381)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 381,
+                  "unit": "logical",
+                  "_comment": "集卡第7天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领1"
+                }
+              ],
+              "flow": "集卡_日6领2"
+            },
+            {
+              "state": "集卡_日6领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第6天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日6收尾"
+                }
+              ],
+              "flow": "集卡_日6领3"
+            },
+            {
+              "state": "集卡_日6领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第6天】未见领取 → 切「第7天」(684,381)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 381,
+                  "unit": "logical",
+                  "_comment": "集卡第7天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领1"
+                }
+              ],
+              "flow": "集卡_日6领3"
+            },
+            {
+              "state": "集卡_日6收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第6天】收尾 → 切「第7天」(684,381)"
+                },
+                {
+                  "type": "tap",
+                  "x": 684,
+                  "y": 381,
+                  "unit": "logical",
+                  "_comment": "集卡第7天"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领1"
+                }
+              ],
+              "flow": "集卡_日6收尾"
+            },
+            {
+              "state": "集卡_日7领1_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第7天】识别到领取（第1次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领2"
+                }
+              ],
+              "flow": "集卡_日7领1"
+            },
+            {
+              "state": "集卡_日7领1_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第7天】未见领取 → 左上返回"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "集卡7日挑战返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏进"
+                }
+              ],
+              "flow": "集卡_日7领1"
+            },
+            {
+              "state": "集卡_日7领2_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第7天】识别到领取（第2次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7领3"
+                }
+              ],
+              "flow": "集卡_日7领2"
+            },
+            {
+              "state": "集卡_日7领2_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第7天】未见领取 → 左上返回"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "集卡7日挑战返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏进"
+                }
+              ],
+              "flow": "集卡_日7领2"
+            },
+            {
+              "state": "集卡_日7领3_有领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-第7天】识别到领取（第3次）→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.4
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_日7收尾"
+                }
+              ],
+              "flow": "集卡_日7领3"
+            },
+            {
+              "state": "集卡_日7领3_无领取",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-第7天】未见领取 → 左上返回"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "集卡7日挑战返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏进"
+                }
+              ],
+              "flow": "集卡_日7领3"
+            },
+            {
+              "state": "集卡_日7收尾",
+              "words": [
+                "第1天"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典-第7天】收尾 → 左上返回"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "集卡7日挑战返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏进"
+                }
+              ],
+              "flow": "集卡_日7收尾"
+            },
+            {
+              "state": "集卡_悬赏进",
+              "words": [
+                "悬赏任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典】已回主页 → 点「悬赏任务」(683,277)"
+                },
+                {
+                  "type": "tap",
+                  "x": 683,
+                  "y": 277,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏领1"
+                }
+              ],
+              "flow": "集卡_悬赏进"
+            },
+            {
+              "state": "集卡_悬赏领1_有领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-悬赏任务】识别到领取 → 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_悬赏领2"
+                }
+              ],
+              "flow": "集卡_悬赏领1"
+            },
+            {
+              "state": "集卡_悬赏领1_无领取",
+              "words": [
+                "开炮次数任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-悬赏任务】无领取 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "悬赏任务返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_收尾"
+                }
+              ],
+              "flow": "集卡_悬赏领1"
+            },
+            {
+              "state": "集卡_悬赏领2_有领取",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【集卡盛典-悬赏任务】再领一次"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_收尾"
+                }
+              ],
+              "flow": "集卡_悬赏领2"
+            },
+            {
+              "state": "集卡_悬赏领2_无领取",
+              "words": [
+                "开炮次数任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【集卡盛典-悬赏任务】领完 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "悬赏任务返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "集卡_收尾"
+                }
+              ],
+              "flow": "集卡_悬赏领2"
+            },
+            {
+              "state": "集卡_收尾",
+              "words": [
+                "7日挑战"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【集卡盛典】返回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 30,
+                  "unit": "logical",
+                  "_comment": "集卡主页返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_进"
+                }
+              ],
+              "flow": "集卡_收尾"
+            },
+            {
+              "state": "聊斋_主页",
+              "words": [
+                "每周排名"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】已进主页 → 点右下「每日签到」(670,397)"
+                },
+                {
+                  "type": "tap",
+                  "x": 670,
+                  "y": 397,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_签到1"
+                }
+              ],
+              "flow": "聊斋_进"
+            },
+            {
+              "state": "聊斋_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】活动网格已展开 → 点「聊斋志异」(292,108)"
+                },
+                {
+                  "type": "tap",
+                  "x": 292,
+                  "y": 108,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.8
+                }
+              ],
+              "flow": "聊斋_进"
+            },
+            {
+              "state": "聊斋_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "聊斋_进"
+            },
+            {
+              "state": "聊斋_签到已领",
+              "words": [
+                "已领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【聊斋志异-每日签到】今日已签到 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "聊斋签到返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_主2"
+                }
+              ],
+              "flow": "聊斋_签到1"
+            },
+            {
+              "state": "聊斋_签到1_有",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【聊斋志异-每日签到】识别到待签到 → 点exact签到"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "签到",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_签到收"
+                }
+              ],
+              "flow": "聊斋_签到1"
+            },
+            {
+              "state": "聊斋_签到1_无",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异-每日签到】未见可签 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "聊斋签到返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_主2"
+                }
+              ],
+              "flow": "聊斋_签到1"
+            },
+            {
+              "state": "聊斋_签到收",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异-每日签到】点完 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "聊斋签到返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_主2"
+                }
+              ],
+              "flow": "聊斋_签到收"
+            },
+            {
+              "state": "聊斋_主2",
+              "words": [
+                "每周排名"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】主页 → 点「妖王试炼」(345,105)"
+                },
+                {
+                  "type": "tap",
+                  "x": 345,
+                  "y": 105,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_妖王"
+                }
+              ],
+              "flow": "聊斋_主2"
+            },
+            {
+              "state": "妖王_领",
+              "words": [
+                "领取"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【聊斋志异-妖王试炼】识别到可领取 → 点领取"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "领取",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                }
+              ],
+              "flow": "聊斋_妖王"
+            },
+            {
+              "state": "妖王_无",
+              "words": [
+                "去完成"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【聊斋志异-妖王试炼】全为去完成无可领 → 返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "妖王试炼返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_主3"
+                }
+              ],
+              "flow": "聊斋_妖王"
+            },
+            {
+              "state": "聊斋_退",
+              "words": [
+                "去完成",
+                "日常任务"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】妖王试炼返回主页"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "妖王试炼返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "聊斋_主3"
+                }
+              ],
+              "flow": "聊斋_退"
+            },
+            {
+              "state": "聊斋_主3",
+              "words": [
+                "每周排名"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【聊斋志异】主页返回大厅/网格"
+                },
+                {
+                  "type": "tap",
+                  "x": 20,
+                  "y": 32,
+                  "unit": "logical",
+                  "_comment": "聊斋主页返回"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_进"
+                }
+              ],
+              "flow": "聊斋_主3"
+            },
+            {
+              "state": "捕鱼争霸_入口页",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】已进榜页"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 0.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_赞1"
+                }
+              ],
+              "flow": "捕鱼争霸_进"
+            },
+            {
+              "state": "捕鱼争霸_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】活动网格已展开 → 点图标(101,172)"
+                },
+                {
+                  "type": "tap",
+                  "x": 101,
+                  "y": 172,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.5
+                }
+              ],
+              "flow": "捕鱼争霸_进"
+            },
+            {
+              "state": "捕鱼争霸_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "捕鱼争霸_进"
+            },
+            {
+              "state": "捕鱼争霸_赞1",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】点第1个点赞固定位(697,119)"
+                },
+                {
+                  "type": "tap",
+                  "x": 697,
+                  "y": 119,
+                  "unit": "logical",
+                  "_comment": "捕鱼争霸点赞1"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_赞2"
+                }
+              ],
+              "flow": "捕鱼争霸_赞1"
+            },
+            {
+              "state": "捕鱼争霸_赞2",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】点第2个点赞固定位(697,177)"
+                },
+                {
+                  "type": "tap",
+                  "x": 697,
+                  "y": 177,
+                  "unit": "logical",
+                  "_comment": "捕鱼争霸点赞2"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_赞3"
+                }
+              ],
+              "flow": "捕鱼争霸_赞2"
+            },
+            {
+              "state": "捕鱼争霸_赞3",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】点第3个点赞固定位(697,235)"
+                },
+                {
+                  "type": "tap",
+                  "x": 697,
+                  "y": 235,
+                  "unit": "logical",
+                  "_comment": "捕鱼争霸点赞3"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_赞4"
+                }
+              ],
+              "flow": "捕鱼争霸_赞3"
+            },
+            {
+              "state": "捕鱼争霸_赞4",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】点第4个点赞固定位(697,293)"
+                },
+                {
+                  "type": "tap",
+                  "x": 697,
+                  "y": 293,
+                  "unit": "logical",
+                  "_comment": "捕鱼争霸点赞4"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.2
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "捕鱼争霸_收"
+                }
+              ],
+              "flow": "捕鱼争霸_赞4"
+            },
+            {
+              "state": "捕鱼争霸_收",
+              "words": [
+                "今日可点赞"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【捕鱼争霸】点赞处理完 → 右上白叉(705,26)"
+                },
+                {
+                  "type": "tap",
+                  "x": 705,
+                  "y": 26,
+                  "unit": "logical",
+                  "_comment": "捕鱼争霸右上白叉"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "运动_进"
+                }
+              ],
+              "flow": "捕鱼争霸_收"
+            },
+            {
+              "state": "运动_入口页",
+              "words": [
+                "每日领卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【运动嘉年华】已进主页 → 点底部「获取徽章」(125,372)"
+                },
+                {
+                  "type": "tap",
+                  "x": 125,
+                  "y": 372,
+                  "unit": "logical",
+                  "_comment": "运动-获取徽章"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "运动_任务2"
+                }
+              ],
+              "flow": "运动_进"
+            },
+            {
+              "state": "运动_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【运动嘉年华】活动网格已展开 → 点图标(168,172)"
+                },
+                {
+                  "type": "tap",
+                  "x": 168,
+                  "y": 172,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.5
+                }
+              ],
+              "flow": "运动_进"
+            },
+            {
+              "state": "运动_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【运动嘉年华】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "运动_进"
+            },
+            {
+              "state": "运动_任务2",
+              "words": [
+                "徽章礼包"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【运动嘉年华】点左侧「每日任务」(108,195)"
+                },
+                {
+                  "type": "tap",
+                  "x": 108,
+                  "y": 195,
+                  "unit": "logical",
+                  "_comment": "运动-每日任务"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.6
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "运动_检查"
+                }
+              ],
+              "flow": "运动_任务2"
+            },
+            {
+              "state": "运动_检查",
+              "words": [
+                "每日任务",
+                "去完成"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【运动嘉年华-每日任务】全为去完成无可领 → 关任务面板(681,60)"
+                },
+                {
+                  "type": "tap",
+                  "x": 681,
+                  "y": 60,
+                  "unit": "logical",
+                  "_comment": "运动-关闭任务面板"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "运动_收2"
+                }
+              ],
+              "flow": "运动_检查"
+            },
+            {
+              "state": "运动_收2",
+              "words": [
+                "每日领卡"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【运动嘉年华】关闭主窗(718,27)回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 718,
+                  "y": 27,
+                  "unit": "logical",
+                  "_comment": "运动-主窗关闭"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "成长挑战_进"
+                }
+              ],
+              "flow": "运动_收2"
+            },
+            {
+              "state": "成长挑战_入口页",
+              "words": [
+                "挑战达人"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【成长挑战】已进主页 → 点左栏「签到好礼」(71,217)"
+                },
+                {
+                  "type": "tap",
+                  "x": 71,
+                  "y": 217,
+                  "unit": "logical",
+                  "_comment": "成长挑战-签到好礼"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.0
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "成长_签到1"
+                }
+              ],
+              "flow": "成长挑战_进"
+            },
+            {
+              "state": "成长挑战_网格入口",
+              "words": [
+                "集卡盛典"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【成长挑战】活动网格已展开 → 点图标(229,172)"
+                },
+                {
+                  "type": "tap",
+                  "x": 229,
+                  "y": 172,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.5
+                }
+              ],
+              "flow": "成长挑战_进"
+            },
+            {
+              "state": "成长挑战_大厅展开网格",
+              "words": [
+                "经典渔场"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【成长挑战】人在大厅 → 点「活动」展开网格(39,111)"
+                },
+                {
+                  "type": "tap",
+                  "x": 39.3,
+                  "y": 111.3,
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 2.2
+                }
+              ],
+              "flow": "成长挑战_进"
+            },
+            {
+              "state": "成长_签到1",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[领取] 【成长挑战-签到好礼】识别到今日「签到」→ 点它"
+                },
+                {
+                  "type": "tap",
+                  "from": "ocr",
+                  "matchText": "签到",
+                  "unit": "logical"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.5
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "成长_签到2"
+                }
+              ],
+              "flow": "成长_签到1"
+            },
+            {
+              "state": "成长_签到1_无",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "【成长挑战-签到好礼】未见可签 → 关窗回大厅"
+                },
+                {
+                  "type": "tap",
+                  "x": 709,
+                  "y": 23,
+                  "unit": "logical",
+                  "_comment": "成长挑战右上X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "完成"
+                }
+              ],
+              "flow": "成长_签到1"
+            },
+            {
+              "state": "成长_签到2",
+              "words": [
+                "补签"
+              ],
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "[检查] 【成长挑战-签到好礼】点完 → 关窗回大厅（全部活动流程结束）"
+                },
+                {
+                  "type": "tap",
+                  "x": 709,
+                  "y": 23,
+                  "unit": "logical",
+                  "_comment": "成长挑战右上X"
+                },
+                {
+                  "type": "sleep",
+                  "seconds": 1.8
+                },
+                {
+                  "type": "setVar",
+                  "name": "流程",
+                  "value": "完成"
+                }
+              ],
+              "flow": "成长_签到2"
+            }
+          ],
+          "default": [
+            {
+              "type": "log",
+              "message": "【等待】当前流程=${var:流程}｜本帧OCR未命中任何大厅锚点，不点击（连续出现=卡在此流程，看相邻时间戳算停留时长）",
+              "_comment": "问题121：明确等待/卡点含义，持帧看门狗"
+            },
+            {
+              "type": "sleep",
+              "seconds": 0.3
+            }
+          ]
+        },
+        {
+          "type": "sleep",
+          "seconds": 0.2
+        }
+      ]
+    },
+    {
+      "type": "condition",
+      "_comment": "问题121：大厅总时限超时必须明面记录卡在哪个流程",
+      "probe": {
+        "type": "getVar",
+        "name": "流程"
+      },
+      "condition": {
+        "op": "notEquals",
+        "field": "value",
+        "equals": "完成"
+      },
+      "actions": [
+        {
+          "type": "log",
+          "message": "🚨[大厅超时] 大厅总时限2400秒已到，流程停在「${var:流程}」→ 看上方最后一条[检查]/[等待]日志定位卡点；随后继续收尾"
+        }
+      ]
+    },
+    {
+      "type": "log",
+      "message": "==== 33-大厅单项-01邮件 结束（已停，等指令） ===="
+    }
+  ]
+}
