@@ -1,4 +1,4 @@
-version=20261224-offline-settings4
-master_md5=8893f20584d4db2405700ebb588bb72e
-master_size=3358331
-master_file=master-8893f20584d4db24.json
+version=20261224-offline-settings5
+master_md5=d345a67cd90844ea0a5e9ea00777b94a
+master_size=3358296
+master_file=master-d345a67cd90844ea.json
