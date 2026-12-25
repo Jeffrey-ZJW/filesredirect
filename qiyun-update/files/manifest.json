@@ -1,6 +1,6 @@
 {
-  "version": "20261226-autounlock1",
-  "published_at": "2026-12-26 05:59:33",
+  "version": "20261226-smartunlock1",
+  "published_at": "2026-12-26 06:02:45",
   "files": {
     "master.json": {
       "md5": "e5c6daf6cd55f973eb0abfa45aa2bada",
@@ -11,8 +11,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-5.deb",
-    "deb_md5": "4e686ea21a250e522a44bec8e8a4e9f2",
-    "app_version": "1.0-1-40-5"
+    "deb_slot": "qiyun-1.0-1-40-6.deb",
+    "deb_md5": "841de70394889965fffa66dd1c1e537b",
+    "app_version": "1.0-1-40-6"
   }
 }
