@@ -1,6 +1,6 @@
 {
-  "version": "20261226-barkphone",
-  "published_at": "2026-12-26 04:57:42",
+  "version": "20261226-barkphone2",
+  "published_at": "2026-12-26 05:04:41",
   "files": {
     "master.json": {
       "md5": "e5c6daf6cd55f973eb0abfa45aa2bada",
@@ -11,8 +11,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-1.deb",
-    "deb_md5": "dc9dd18aac68c7b7a97fefceacbb3e05",
-    "app_version": "1.0-1-40-1"
+    "deb_slot": "qiyun-1.0-1-40-2.deb",
+    "deb_md5": "5c16763c99b80ca5a4db8a7105534e7d",
+    "app_version": "1.0-1-40-2"
   }
 }
