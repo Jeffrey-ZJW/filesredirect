@@ -319,6 +319,45 @@
       "_comment": "断点续跑前置：确保 recover-progress.json 与 recover-auto.flag 存在，避免外层 read 缺文件失败"
     },
     {
+      "type": "shell",
+      "cmd": "S=/var/mobile/Documents/IosAutoEngine\nBAD=\"\"\n[ -f \"$S/settings.json\" ] || BAD=\"$BAD settings.json\"\n[ -s \"$S/acc0.db\" ] || BAD=\"$BAD acc0.db\"\n[ -d \"$S/scripts\" ] || BAD=\"$BAD scripts目录\"\n[ -d \"$S/images\" ] || BAD=\"$BAD images目录\"\n[ -d \"$S/images/captcha\" ] || BAD=\"$BAD images/captcha目录\"\nfor n in 兵 圣诞老人 大白 孙悟空 小金龙 幸运海狮 海马 海龟 蟹将; do [ -s \"$S/images/captcha/$n.png\" ] || BAD=\"$BAD captcha/$n.png\"; done\n[ -d \"$S/tasks\" ] || BAD=\"$BAD tasks目录\"\n[ -d \"$S/results\" ] || BAD=\"$BAD results目录\"\n[ -d \"$S/tmp\" ] || BAD=\"$BAD tmp目录\"\nif [ -z \"$BAD\" ]; then printf \"OK\" > /tmp/qy_selfcheck.txt; else printf \"MISSING:%s\" \"$BAD\" > /tmp/qy_selfcheck.txt; fi\ncat /tmp/qy_selfcheck.txt",
+      "_comment": "启动自检：shell 检查缺失项到 /tmp/qy_selfcheck.txt"
+    },
+    {
+      "type": "read",
+      "path": "/tmp/qy_selfcheck.txt",
+      "varName": "启动自检结果",
+      "_comment": "启动自检：读检查结果"
+    },
+    {
+      "type": "condition",
+      "probe": {
+        "type": "getVar",
+        "name": "启动自检结果"
+      },
+      "condition": {
+        "op": "contains",
+        "field": "value",
+        "equals": "MISSING"
+      },
+      "actions": [
+        {
+          "type": "log",
+          "message": "❌ 启动自检失败，不进入流程；缺项：${var:启动自检结果}"
+        },
+        {
+          "type": "stopAllThreads"
+        }
+      ],
+      "else": [
+        {
+          "type": "log",
+          "message": "✅ 启动自检通过：settings、acc0.db、captcha 9张模板、必要目录齐全"
+        }
+      ],
+      "_comment": "启动自检闸门：缺验证码模板/账号库/目录时直接报出并停止"
+    },
+    {
       "type": "while",
       "timeout": 0,
       "interval": 0.4,
@@ -80759,6 +80798,119 @@
             }
           ],
           "_comment": "单号测试：settings.loopAccounts=false 时本号收尾后直接停止"
+        },
+        {
+          "type": "deleteVar",
+          "name": "当前电量"
+        },
+        {
+          "type": "deleteVar",
+          "name": "电量原始"
+        },
+        {
+          "type": "shell",
+          "cmd": "wget -q -T 3 -O /tmp/qy_battery.json http://127.0.0.1:9100/device/battery 2>/dev/null || true",
+          "_comment": "电量闸门：每号收尾后读取电池电量"
+        },
+        {
+          "type": "read",
+          "path": "/tmp/qy_battery.json",
+          "varName": "电量原始",
+          "_comment": "电量闸门：读电量接口原始文本"
+        },
+        {
+          "type": "jsonParse",
+          "text": "${var:电量原始}",
+          "key": "level",
+          "valueVar": "当前电量",
+          "_comment": "电量闸门：解析 level(0~1)"
+        },
+        {
+          "type": "condition",
+          "probe": {
+            "type": "getVar",
+            "name": "当前电量"
+          },
+          "condition": {
+            "op": "lessThan",
+            "field": "value",
+            "equals": 0.2
+          },
+          "actions": [
+            {
+              "type": "log",
+              "message": "🔋 电量闸门：当前电量 ${var:当前电量}（<20%），锁屏充电等待；每5分钟复查，达到60%再继续下一号"
+            },
+            {
+              "type": "write",
+              "path": "/var/mobile/Documents/IosAutoEngine/battery-charging.flag",
+              "text": "1",
+              "_comment": "电量充电等待标志：看门狗见此标志不自动解锁"
+            },
+            {
+              "type": "lock",
+              "_comment": "低电量：息屏锁屏充电"
+            },
+            {
+              "type": "while",
+              "timeout": 0,
+              "interval": 1,
+              "probe": {
+                "type": "getVar",
+                "name": "当前电量"
+              },
+              "condition": {
+                "op": "lessThan",
+                "field": "value",
+                "equals": 0.6
+              },
+              "actions": [
+                {
+                  "type": "sleep",
+                  "seconds": 300
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "当前电量"
+                },
+                {
+                  "type": "shell",
+                  "cmd": "wget -q -T 3 -O /tmp/qy_battery.json http://127.0.0.1:9100/device/battery 2>/dev/null || true"
+                },
+                {
+                  "type": "read",
+                  "path": "/tmp/qy_battery.json",
+                  "varName": "电量原始"
+                },
+                {
+                  "type": "jsonParse",
+                  "text": "${var:电量原始}",
+                  "key": "level",
+                  "valueVar": "当前电量"
+                }
+              ],
+              "_comment": "电量闸门：锁屏充电期间每300秒读一次电量，达到60%退出"
+            },
+            {
+              "type": "write",
+              "path": "/var/mobile/Documents/IosAutoEngine/battery-charging.flag",
+              "text": "0",
+              "_comment": "充电等待结束，清除标志"
+            },
+            {
+              "type": "unlock",
+              "_comment": "电量达标：亮屏解锁"
+            },
+            {
+              "type": "sleep",
+              "seconds": 3
+            },
+            {
+              "type": "log",
+              "message": "🔋 电量闸门：电量已达 ${var:当前电量}（≥60%），解锁继续下一号"
+            }
+          ],
+          "_comment": "电量闸门：低于20%才锁屏充电等待，否则直接下一号"
         }
       ]
     }

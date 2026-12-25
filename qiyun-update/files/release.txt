@@ -1,4 +1,4 @@
-version=20261225-trafficwait144e
-master_md5=ef4069fd3bd185b74824607fbf3d5414
-master_size=3857932
-master_file=master-ef4069fd3bd185b7.json
+version=20261226-battery-selfcheck
+master_md5=5a7ec3defe8459277063836ba1213a6f
+master_size=3863503
+master_file=master-5a7ec3defe845927.json
