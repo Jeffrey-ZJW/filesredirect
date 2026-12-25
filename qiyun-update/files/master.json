@@ -36756,7 +36756,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "聊斋等级页-返回主页面"
+                                  "_comment": "聊斋等级页-返回主页面",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37387,7 +37388,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "聊斋-返回大厅"
+                                  "_comment": "聊斋-返回大厅",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37456,7 +37458,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "聊斋宝库-返回"
+                                  "_comment": "聊斋宝库-返回",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37560,7 +37563,8 @@
                                   "x": 671,
                                   "y": 169,
                                   "unit": "logical",
-                                  "_comment": "妖王-日常页签"
+                                  "_comment": "妖王-日常页签",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37570,12 +37574,75 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "[检查] 【聊斋-妖王】日常页签无红点 → 转查悬赏页签"
+                                  "message": "[检查] 【聊斋-妖王】日常页签无红点 → 查悬赏页签红点"
                                 },
                                 {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "聊斋_妖王悬"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "findColor",
+                                    "color": "FF402A",
+                                    "tolerance": 45,
+                                    "x": 531,
+                                    "y": 2065,
+                                    "w": 48,
+                                    "h": 48
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "found",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[红点] 【聊斋-妖王】悬赏页签有红点 → 点(671,242)切悬赏页"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 671,
+                                      "y": 242,
+                                      "unit": "logical",
+                                      "_comment": "妖王-悬赏页签",
+                                      "channel": "both"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.0
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "聊斋_妖王悬"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "[检查] 【聊斋-妖王】悬赏页签无红点 → 点左上返回回聊斋主页"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 30,
+                                      "y": 25,
+                                      "unit": "logical",
+                                      "_comment": "妖王-返回",
+                                      "channel": "both"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.0
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋妖王已处理",
+                                      "value": "1"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "聊斋_主页"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -37585,7 +37652,7 @@
                           "state": "聊斋_妖王悬签",
                           "flow": "聊斋_妖王悬",
                           "words": [
-                            "悬赏"
+                            "悬赏任务只能完成1次"
                           ],
                           "actions": [
                             {
@@ -37637,7 +37704,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "妖王-返回"
+                                  "_comment": "妖王-返回",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37654,6 +37722,31 @@
                                   "value": "聊斋_主页"
                                 }
                               ]
+                            }
+                          ]
+                        },
+                        {
+                          "state": "聊斋_妖王悬_待锚点",
+                          "flow": "聊斋_妖王悬",
+                          "words": [
+                            "悬赏"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[等待] 【聊斋-妖王悬】本帧未确认悬赏页锚点「悬赏任务只能完成1次」→ 点悬赏页签(671,242)重切"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 671,
+                              "y": 242,
+                              "unit": "logical",
+                              "_comment": "妖王-悬赏页签(待锚点重切)",
+                              "channel": "both"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
                             }
                           ]
                         },
@@ -37776,7 +37869,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "妖窟-返回"
+                                  "_comment": "妖窟-返回",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37852,7 +37946,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "聊斋签到-返回"
+                                  "_comment": "聊斋签到-返回",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -37879,7 +37974,8 @@
                                   "x": 30,
                                   "y": 25,
                                   "unit": "logical",
-                                  "_comment": "聊斋签到-返回"
+                                  "_comment": "聊斋签到-返回",
+                                  "channel": "both"
                                 },
                                 {
                                   "type": "sleep",
@@ -78138,7 +78234,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "聊斋签到返回"
+                              "_comment": "聊斋签到返回",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
@@ -78195,7 +78292,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "聊斋签到返回"
+                              "_comment": "聊斋签到返回",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
@@ -78224,7 +78322,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "聊斋签到返回"
+                              "_comment": "聊斋签到返回",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
@@ -78304,7 +78403,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "2026-12-22实证：聊斋左上返回热区(40,25)"
+                              "_comment": "2026-12-22实证：聊斋左上返回热区(40,25)",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
@@ -78334,7 +78434,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "妖王试炼返回"
+                              "_comment": "妖王试炼返回",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
@@ -78363,7 +78464,8 @@
                               "x": 30,
                               "y": 25,
                               "unit": "logical",
-                              "_comment": "2026-12-22实证：聊斋左上返回热区(40,25)"
+                              "_comment": "2026-12-22实证：聊斋左上返回热区(40,25)",
+                              "channel": "both"
                             },
                             {
                               "type": "sleep",
