@@ -5161,7 +5161,7 @@
                             {
                               "type": "sqlRow",
                               "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                               "params": [
                                 "${var:loginStart}"
                               ],
@@ -8224,7 +8224,7 @@
                             {
                               "type": "sqlRow",
                               "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                               "params": [
                                 "${var:loginStart}"
                               ],
@@ -15824,7 +15824,7 @@
                             {
                               "type": "sqlRow",
                               "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                              "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                               "params": [
                                 "${var:loginStart}"
                               ],
@@ -49453,7 +49453,7 @@
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)) AS elapsedMs FROM \"账号表单\" LIMIT 1",
+                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)) AS elapsedMs",
                           "params": [
                             "${var:盛典退开始}"
                           ],
@@ -52717,7 +52717,7 @@
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                           "params": [
                             "${var:loginStart}"
                           ],
@@ -56350,7 +56350,7 @@
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                           "params": [
                             "${var:loginStart}"
                           ],
@@ -63897,7 +63897,7 @@
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed FROM \"账号表单\" LIMIT 1",
+                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS elapsed",
                           "params": [
                             "${var:loginStart}"
                           ],
@@ -79456,7 +79456,7 @@
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)) AS elapsedMs FROM \"账号表单\" LIMIT 1",
+                          "sql": "SELECT (strftime('%s','now')*1000 - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)) AS elapsedMs",
                           "params": [
                             "${var:盛典退开始}"
                           ],
