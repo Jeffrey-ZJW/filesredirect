@@ -1,4 +1,4 @@
-version=20261226-battery-selfcheck
-master_md5=5a7ec3defe8459277063836ba1213a6f
-master_size=3863503
-master_file=master-5a7ec3defe845927.json
+version=20261226-fastcontinue
+master_md5=fec91b059f15d1f76f90593d9d73a92d
+master_size=3995996
+master_file=master-fec91b059f15d1f7.json

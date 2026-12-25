@@ -3678,41 +3678,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
                             },
                             {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "点击继续",
-                                  "继续"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "领奖引导窗：点「继续」收口"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "继续",
-                                  "unit": "logical",
-                                  "_comment": "按 OCR 命中的继续钮中心点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "else": []
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "condition",
@@ -3852,7 +3833,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -6506,41 +6502,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
                             },
                             {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "点击继续",
-                                  "继续"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "领奖引导窗：点「继续」收口"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "继续",
-                                  "unit": "logical",
-                                  "_comment": "按 OCR 命中的继续钮中心点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "else": []
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "condition",
@@ -6680,7 +6657,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -10469,68 +10461,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
                             },
                             {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "点击继续",
-                                  "继续"
-                                ]
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "领奖引导窗：点「继续」收口"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "开炮按住"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "1"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "touchUp",
-                                      "index": 1,
-                                      "x": "${var:开炮点X}",
-                                      "y": "${var:开炮点Y}",
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "开炮按住",
-                                      "value": "0"
-                                    }
-                                  ],
-                                  "else": [],
-                                  "_comment": "挂机弹窗动作前先抬手停炮：仅当打炮手指还按着才 touchUp，没按住不补"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "继续",
-                                  "unit": "logical",
-                                  "_comment": "按 OCR 命中的继续钮中心点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "else": []
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "condition",
@@ -10808,7 +10754,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -14106,41 +14067,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
                             },
                             {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "点击继续",
-                                  "继续"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "领奖引导窗：点「继续」收口"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "继续",
-                                  "unit": "logical",
-                                  "_comment": "按 OCR 命中的继续钮中心点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "else": []
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "condition",
@@ -14280,7 +14222,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -18068,68 +18025,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
                             },
                             {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "点击继续",
-                                  "继续"
-                                ]
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "领奖引导窗：点「继续」收口"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "开炮按住"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "1"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "touchUp",
-                                      "index": 1,
-                                      "x": "${var:开炮点X}",
-                                      "y": "${var:开炮点Y}",
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "开炮按住",
-                                      "value": "0"
-                                    }
-                                  ],
-                                  "else": [],
-                                  "_comment": "挂机弹窗动作前先抬手停炮：仅当打炮手指还按着才 touchUp，没按住不补"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "继续",
-                                  "unit": "logical",
-                                  "_comment": "按 OCR 命中的继续钮中心点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "else": []
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "condition",
@@ -18407,7 +18318,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 2.0
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -21993,7 +21919,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "邮件_领"
@@ -22358,7 +22299,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -22444,7 +22400,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -23176,7 +23147,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.8
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "match": "equals",
@@ -28150,32 +28136,22 @@
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 1.2
+                                  "seconds": 0.5
                                 },
                                 {
-                                  "type": "while",
-                                  "timeout": 3,
-                                  "interval": 0.3,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "点击继续"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "tap",
-                                      "from": "ocr",
-                                      "matchText": "点击继续",
-                                      "unit": "logical"
-                                    }
-                                  ]
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
                                 },
                                 {
                                   "type": "sleep",
@@ -31848,7 +31824,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "斗战_任务"
@@ -31900,7 +31891,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "斗战_挑战"
@@ -31952,7 +31958,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -35397,12 +35418,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35492,12 +35528,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35587,12 +35638,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35682,12 +35748,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35777,12 +35858,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35872,12 +35968,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -35967,12 +36078,27 @@
                                       "unit": "logical"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 1.0
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已点领取，等奖励弹窗/刷新"
                                     },
                                     {
                                       "type": "log",
@@ -37823,7 +37949,22 @@
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.9
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
                                 },
                                 {
                                   "type": "setVar",
@@ -39858,7 +39999,22 @@
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 1.5
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
                                 },
                                 {
                                   "type": "log",
@@ -41314,12 +41470,27 @@
                                   "_comment": "集字-第一行金色领取按钮"
                                 },
                                 {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
                                   "type": "log",
-                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.96
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                 }
                               ],
                               "else": [
@@ -42406,12 +42577,27 @@
                                   "_comment": "悬赏进度-档位3礼盒"
                                 },
                                 {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
                                   "type": "log",
-                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.9
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                 },
                                 {
                                   "type": "log",
@@ -42840,12 +43026,27 @@
                                   "_comment": "悬赏活跃-第1行领取"
                                 },
                                 {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
                                   "type": "log",
-                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.9
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                 }
                               ],
                               "else": [
@@ -42886,12 +43087,27 @@
                                       "_comment": "悬赏活跃-第2行领取"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.9
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     }
                                   ],
                                   "else": [
@@ -42932,12 +43148,27 @@
                                           "_comment": "悬赏活跃-第3行领取"
                                         },
                                         {
+                                          "type": "sleep",
+                                          "seconds": 0.5
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 370.0,
+                                          "y": 335.0,
+                                          "unit": "logical",
+                                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                        },
+                                        {
                                           "type": "log",
-                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                         },
                                         {
                                           "type": "sleep",
-                                          "seconds": 0.9
+                                          "seconds": 1.2
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                         }
                                       ],
                                       "else": [
@@ -43051,12 +43282,27 @@
                                   "_comment": "悬赏捕获-左卡领取"
                                 },
                                 {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
                                   "type": "log",
-                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.9
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                 }
                               ],
                               "else": [
@@ -43097,12 +43343,27 @@
                                       "_comment": "悬赏捕获-中卡领取"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.9
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     }
                                   ],
                                   "else": [
@@ -43143,12 +43404,27 @@
                                           "_comment": "悬赏捕获-右卡领取"
                                         },
                                         {
+                                          "type": "sleep",
+                                          "seconds": 0.5
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 370.0,
+                                          "y": 335.0,
+                                          "unit": "logical",
+                                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                        },
+                                        {
                                           "type": "log",
-                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                         },
                                         {
                                           "type": "sleep",
-                                          "seconds": 0.9
+                                          "seconds": 1.2
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                         }
                                       ],
                                       "else": [
@@ -43262,12 +43538,27 @@
                                   "_comment": "悬赏BOSS-左卡领取"
                                 },
                                 {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
                                   "type": "log",
-                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 0.9
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                 }
                               ],
                               "else": [
@@ -43308,12 +43599,27 @@
                                       "_comment": "悬赏BOSS-中卡领取"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.9
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     }
                                   ],
                                   "else": [
@@ -43354,12 +43660,27 @@
                                           "_comment": "悬赏BOSS-右卡领取"
                                         },
                                         {
+                                          "type": "sleep",
+                                          "seconds": 0.5
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 370.0,
+                                          "y": 335.0,
+                                          "unit": "logical",
+                                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                        },
+                                        {
                                           "type": "log",
-                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                         },
                                         {
                                           "type": "sleep",
-                                          "seconds": 0.9
+                                          "seconds": 1.2
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                         }
                                       ],
                                       "else": [
@@ -43518,12 +43839,27 @@
                                       "_comment": "冲刺-领取按钮"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.96
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     }
                                   ]
                                 }
@@ -46563,12 +46899,27 @@
                                       "_comment": "秘宝-累计5次奖励礼盒"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.96
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     },
                                     {
                                       "type": "log",
@@ -46690,12 +47041,27 @@
                                       "_comment": "秘宝-累计10次奖励礼盒"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.96
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     },
                                     {
                                       "type": "log",
@@ -46817,12 +47183,27 @@
                                       "_comment": "秘宝-累计20次奖励礼盒"
                                     },
                                     {
+                                      "type": "sleep",
+                                      "seconds": 0.5
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 370.0,
+                                      "y": 335.0,
+                                      "unit": "logical",
+                                      "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                    },
+                                    {
                                       "type": "log",
-                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
+                                      "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
                                     },
                                     {
                                       "type": "sleep",
-                                      "seconds": 0.96
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "【点击回执】已发出本次单次点击，随后等待画面刷新"
                                     },
                                     {
                                       "type": "log",
@@ -47972,7 +48353,22 @@
                                 },
                                 {
                                   "type": "sleep",
-                                  "seconds": 1.0
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370.0,
+                                  "y": 335.0,
+                                  "unit": "logical",
+                                  "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
                                 },
                                 {
                                   "type": "setVar",
@@ -48886,7 +49282,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -48990,7 +49401,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -49094,7 +49520,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -49198,7 +49639,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -49302,7 +49758,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -49406,7 +49877,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -49510,7 +49996,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.1
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ]
                         },
@@ -52254,7 +52755,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 0.8
+                          "seconds": 0.5
+                        },
+                        {
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         }
                       ]
                     },
@@ -54704,41 +55220,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
                         },
                         {
-                          "type": "condition",
-                          "probe": {
-                            "type": "ocrFind",
-                            "words": [
-                              "点击继续",
-                              "继续"
-                            ],
-                            "refresh": true
-                          },
-                          "condition": {
-                            "op": "equals",
-                            "field": "hit",
-                            "equals": true
-                          },
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "领奖引导窗：点「继续」收口"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "继续",
-                              "unit": "logical",
-                              "_comment": "按 OCR 命中的继续钮中心点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            }
-                          ],
-                          "else": []
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         },
                         {
                           "type": "condition",
@@ -54878,7 +55375,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
+                        },
+                        {
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         }
                       ]
                     },
@@ -58612,68 +59124,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
                         },
                         {
-                          "type": "condition",
-                          "probe": {
-                            "type": "ocrFind",
-                            "words": [
-                              "点击继续",
-                              "继续"
-                            ]
-                          },
-                          "condition": {
-                            "op": "equals",
-                            "field": "hit",
-                            "equals": true
-                          },
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "领奖引导窗：点「继续」收口"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "getVar",
-                                "name": "开炮按住"
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "value",
-                                "equals": "1"
-                              },
-                              "actions": [
-                                {
-                                  "type": "touchUp",
-                                  "index": 1,
-                                  "x": "${var:开炮点X}",
-                                  "y": "${var:开炮点Y}",
-                                  "unit": "logical"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "开炮按住",
-                                  "value": "0"
-                                }
-                              ],
-                              "else": [],
-                              "_comment": "挂机弹窗动作前先抬手停炮：仅当打炮手指还按着才 touchUp，没按住不补"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "继续",
-                              "unit": "logical",
-                              "_comment": "按 OCR 命中的继续钮中心点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            }
-                          ],
-                          "else": []
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         },
                         {
                           "type": "condition",
@@ -58951,7 +59417,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
+                        },
+                        {
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         }
                       ]
                     },
@@ -62251,41 +62732,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
                         },
                         {
-                          "type": "condition",
-                          "probe": {
-                            "type": "ocrFind",
-                            "words": [
-                              "点击继续",
-                              "继续"
-                            ],
-                            "refresh": true
-                          },
-                          "condition": {
-                            "op": "equals",
-                            "field": "hit",
-                            "equals": true
-                          },
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "领奖引导窗：点「继续」收口"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "继续",
-                              "unit": "logical",
-                              "_comment": "按 OCR 命中的继续钮中心点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            }
-                          ],
-                          "else": []
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         },
                         {
                           "type": "condition",
@@ -62425,7 +62887,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
+                        },
+                        {
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         }
                       ]
                     },
@@ -66158,68 +66635,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
                         },
                         {
-                          "type": "condition",
-                          "probe": {
-                            "type": "ocrFind",
-                            "words": [
-                              "点击继续",
-                              "继续"
-                            ]
-                          },
-                          "condition": {
-                            "op": "equals",
-                            "field": "hit",
-                            "equals": true
-                          },
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "领奖引导窗：点「继续」收口"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "getVar",
-                                "name": "开炮按住"
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "value",
-                                "equals": "1"
-                              },
-                              "actions": [
-                                {
-                                  "type": "touchUp",
-                                  "index": 1,
-                                  "x": "${var:开炮点X}",
-                                  "y": "${var:开炮点Y}",
-                                  "unit": "logical"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "开炮按住",
-                                  "value": "0"
-                                }
-                              ],
-                              "else": [],
-                              "_comment": "挂机弹窗动作前先抬手停炮：仅当打炮手指还按着才 touchUp，没按住不补"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "继续",
-                              "unit": "logical",
-                              "_comment": "按 OCR 命中的继续钮中心点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            }
-                          ],
-                          "else": []
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         },
                         {
                           "type": "condition",
@@ -66497,7 +66928,22 @@
                         },
                         {
                           "type": "sleep",
-                          "seconds": 2.0
+                          "seconds": 0.5
+                        },
+                        {
+                          "type": "tap",
+                          "x": 370.0,
+                          "y": 335.0,
+                          "unit": "logical",
+                          "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
                         }
                       ]
                     },
@@ -69895,7 +70341,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "邮件_领"
@@ -70260,7 +70721,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -70346,7 +70822,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -71078,7 +71569,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.8
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "match": "equals",
@@ -75472,7 +75978,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -75534,7 +76055,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -75808,7 +76344,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "新手成长_领"
@@ -76313,7 +76864,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "斗战_任务"
@@ -76365,7 +76931,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "斗战_挑战"
@@ -76417,7 +76998,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -76689,7 +77285,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -76746,7 +77357,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -76803,7 +77429,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -76889,7 +77530,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -76946,7 +77602,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77003,7 +77674,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77089,7 +77775,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77146,7 +77847,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77203,7 +77919,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77289,7 +78020,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77346,7 +78092,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77403,7 +78164,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77489,7 +78265,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77546,7 +78337,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77603,7 +78409,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77689,7 +78510,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77746,7 +78582,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77803,7 +78654,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77889,7 +78755,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -77946,7 +78827,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -78003,7 +78899,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.4
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -78117,7 +79028,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -78174,7 +79100,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.5
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "setVar",
@@ -78618,7 +79559,22 @@
                             },
                             {
                               "type": "sleep",
-                              "seconds": 1.6
+                              "seconds": 0.5
+                            },
+                            {
+                              "type": "tap",
+                              "x": 370.0,
+                              "y": 335.0,
+                              "unit": "logical",
+                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             }
                           ],
                           "flow": "聊斋_妖王"
