@@ -8649,7 +8649,7 @@
                   "probe": {
                     "type": "sqlRow",
                     "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                    "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed FROM \"账号表单\" LIMIT 1",
+                    "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed",
                     "params": [
                       "${var:nezhaStart}"
                     ],
@@ -16248,7 +16248,7 @@
                   "probe": {
                     "type": "sqlRow",
                     "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                    "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed FROM \"账号表单\" LIMIT 1",
+                    "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed",
                     "params": [
                       "${var:longnStart}"
                     ],
@@ -56754,7 +56754,7 @@
               "probe": {
                 "type": "sqlRow",
                 "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed FROM \"账号表单\" LIMIT 1",
+                "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed",
                 "params": [
                   "${var:nezhaStart}"
                 ],
@@ -64300,7 +64300,7 @@
               "probe": {
                 "type": "sqlRow",
                 "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed FROM \"账号表单\" LIMIT 1",
+                "sql": "SELECT (strftime('%s','now') - CAST(? AS INTEGER)/1000.0) AS elapsed",
                 "params": [
                   "${var:longnStart}"
                 ],
