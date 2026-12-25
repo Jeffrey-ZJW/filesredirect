@@ -1382,6 +1382,55 @@
                         {
                           "type": "log",
                           "message": "飞行模式已关，等待流量重新注册"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "本次IP",
+                          "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 150,
+                          "interval": 3.0,
+                          "probe": {
+                            "type": "publicIp",
+                            "varName": "本次IP",
+                            "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ],
+                          "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                         }
                       ],
                       "_comment": "代理软件模式：装了酷熊走一键换IP；没装则降级流量卡飞行模式"
@@ -1444,6 +1493,55 @@
                         {
                           "type": "log",
                           "message": "飞行模式已关，等待流量重新注册"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "本次IP",
+                          "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 150,
+                          "interval": 3.0,
+                          "probe": {
+                            "type": "publicIp",
+                            "varName": "本次IP",
+                            "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ],
+                          "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                         }
                       ],
                       "_comment": "wifi 走随身WiFi重启；其余（traffic/空/旧值）统一走流量卡飞行模式"
@@ -50903,6 +51001,55 @@
                     {
                       "type": "log",
                       "message": "飞行模式已关，等待流量重新注册"
+                    },
+                    {
+                      "type": "deleteVar",
+                      "name": "本次IP",
+                      "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                    },
+                    {
+                      "type": "while",
+                      "timeout": 150,
+                      "interval": 3.0,
+                      "probe": {
+                        "type": "publicIp",
+                        "varName": "本次IP",
+                        "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": false
+                      },
+                      "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "本次IP"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "exists",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                        },
+                        {
+                          "type": "stopAllThreads"
+                        }
+                      ],
+                      "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                     }
                   ],
                   "_comment": "代理软件模式：装了酷熊走一键换IP；没装则降级流量卡飞行模式"
@@ -50965,6 +51112,55 @@
                     {
                       "type": "log",
                       "message": "飞行模式已关，等待流量重新注册"
+                    },
+                    {
+                      "type": "deleteVar",
+                      "name": "本次IP",
+                      "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                    },
+                    {
+                      "type": "while",
+                      "timeout": 150,
+                      "interval": 3.0,
+                      "probe": {
+                        "type": "publicIp",
+                        "varName": "本次IP",
+                        "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": false
+                      },
+                      "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "本次IP"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "exists",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                        },
+                        {
+                          "type": "stopAllThreads"
+                        }
+                      ],
+                      "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                     }
                   ],
                   "_comment": "wifi 走随身WiFi重启；其余（traffic/空/旧值）统一走流量卡飞行模式"
