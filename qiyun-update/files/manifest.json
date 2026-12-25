@@ -1,12 +1,18 @@
 {
-    "version":  "20261226-fastcontinue",
-    "published_at":  "2026-12-26 04:06:21",
-    "files":  {
-                  "master.json":  {
-                                      "md5":  "fec91b059f15d1f76f90593d9d73a92d",
-                                      "size":  3995996,
-                                      "url":  "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-                                      "unique_url":  "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-fec91b059f15d1f7.json"
-                                  }
-              }
+  "version": "20261226-nodbauto",
+  "published_at": "2026-12-26 04:16:53",
+  "files": {
+    "master.json": {
+      "md5": "e5c6daf6cd55f973eb0abfa45aa2bada",
+      "size": 4818000,
+      "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e5c6daf6cd55f973.json"
+    }
+  },
+  "app": {
+    "release": "app_release.txt",
+    "deb_slot": "qiyun-1.0-1-39-1.deb",
+    "deb_md5": "6f83d1dc6b363dc3e0d0c8b7a63fe5ab",
+    "app_version": "1.0-1-39-1"
+  }
 }
