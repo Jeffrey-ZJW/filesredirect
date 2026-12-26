@@ -1,4 +1,4 @@
-version=20261226-fix168-captcha
-master_md5=a7ca764b7117d3f12c44f3be1aa16f2e
-master_size=4972271
-master_file=master-a7ca764b7117d3f1.json
+version=20261226-fix169-shop
+master_md5=f2226d1807a4d615155a08d5a180b06a
+master_size=4997529
+master_file=master-f2226d1807a4d615.json
