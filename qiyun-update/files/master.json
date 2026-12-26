@@ -391,6 +391,29 @@
           "type": "setVolume",
           "level": 0.0,
           "_comment": "仅启动时设置一次：音量调到 0（静音）"
+        },
+        {
+          "type": "shell",
+          "cmd": "/bin/cat /var/mobile/Documents/IosAutoEngine/phone_name.txt 2>/dev/null || true",
+          "varName": "手机名原文",
+          "_comment": "问题157：读取手机设置脚本写入的 Bark 手机名（缺失不报错）"
+        },
+        {
+          "type": "setVar",
+          "name": "手机名",
+          "value": "未知",
+          "_comment": "问题157：手机名文件缺失兜底"
+        },
+        {
+          "type": "regex",
+          "text": "${var:手机名原文}",
+          "pattern": "(\\S+)",
+          "varName": "手机名",
+          "_comment": "问题157：去掉 phone_name.txt 末尾换行，仅取手机名"
+        },
+        {
+          "type": "log",
+          "message": "启动设置：告警 Bark 手机名 → ${var:手机名}"
         }
       ],
       "_comment": "启动自检闸门：缺配置/验证码模板/目录时直接报出并停止；acc0.db 缺省由 while 头部 sqlCreate 自动新建"
@@ -3106,6 +3129,26 @@
                                 ""
                               ],
                               "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 30,
+                              "interval": 3,
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "封号Bark结果",
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "actions": []
                             },
                             {
                               "type": "log",
@@ -5929,6 +5972,26 @@
                                 ""
                               ],
                               "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 30,
+                              "interval": 3,
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "封号Bark结果",
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "actions": []
                             },
                             {
                               "type": "log",
@@ -9299,6 +9362,26 @@
                                 ""
                               ],
                               "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 30,
+                              "interval": 3,
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "封号Bark结果",
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "actions": []
                             },
                             {
                               "type": "log",
@@ -13494,6 +13577,26 @@
                               "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
                             },
                             {
+                              "type": "while",
+                              "timeout": 30,
+                              "interval": 3,
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "封号Bark结果",
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "actions": []
+                            },
+                            {
                               "type": "log",
                               "message": "封禁现场：先关闭游戏，再清理账号与环境"
                             },
@@ -16861,6 +16964,26 @@
                                 ""
                               ],
                               "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 30,
+                              "interval": 3,
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "封号Bark结果",
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "actions": []
                             },
                             {
                               "type": "log",
@@ -50541,6 +50664,26 @@
                           "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
                         },
                         {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                            "sound": "alarm",
+                            "level": "critical",
+                            "timeout": 10,
+                            "varName": "封号Bark结果",
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
+                        },
+                        {
                           "type": "log",
                           "message": "封禁现场：先关闭游戏，再清理账号与环境"
                         },
@@ -53026,6 +53169,26 @@
                             ""
                           ],
                           "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                            "sound": "alarm",
+                            "level": "critical",
+                            "timeout": 10,
+                            "varName": "封号Bark结果",
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
                         },
                         {
                           "type": "log",
@@ -56341,6 +56504,26 @@
                             ""
                           ],
                           "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                            "sound": "alarm",
+                            "level": "critical",
+                            "timeout": 10,
+                            "varName": "封号Bark结果",
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
                         },
                         {
                           "type": "log",
@@ -60538,6 +60721,26 @@
                           "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
                         },
                         {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                            "sound": "alarm",
+                            "level": "critical",
+                            "timeout": 10,
+                            "varName": "封号Bark结果",
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
+                        },
+                        {
                           "type": "log",
                           "message": "封禁现场：先关闭游戏，再清理账号与环境"
                         },
@@ -63850,6 +64053,26 @@
                             ""
                           ],
                           "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                            "sound": "alarm",
+                            "level": "critical",
+                            "timeout": 10,
+                            "varName": "封号Bark结果",
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
                         },
                         {
                           "type": "log",

@@ -1,12 +1,12 @@
 {
-  "version": "20261226-switchoff4",
-  "published_at": "2026-12-26 13:34:19",
+  "version": "20261226-banbark1",
+  "published_at": "2026-12-26 14:50:56",
   "files": {
     "master.json": {
-      "md5": "8aa802b7e7326d85c70652ed965bd6bc",
-      "size": 4832510,
+      "md5": "16b82fe8b0ff7610f4621ae90a6bd326",
+      "size": 4843593,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-8aa802b7e7326d85.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-16b82fe8b0ff7610.json"
     }
   },
   "app": {
