@@ -3,6 +3,20 @@
   "actions": [
     {
       "type": "log",
+      "message": "⛔ 启动第一步：先杀掉游戏进程，再从干净界面开始"
+    },
+    {
+      "type": "killApp",
+      "bundleId": "com.gzlj.fishdecisive",
+      "_comment": "脚本一启动就先杀游戏；失败不影响后续，外层每号准备还会再杀一次"
+    },
+    {
+      "type": "sleep",
+      "seconds": 1.0,
+      "_comment": "等游戏进程退出稳定"
+    },
+    {
+      "type": "log",
       "message": "启运总控启动：取号→养号判定上交；无号→注册。可随时停止。"
     },
     {
@@ -362,6 +376,34 @@
       "timeout": 0,
       "interval": 0.4,
       "actions": [
+        {
+          "type": "condition",
+          "probe": {
+            "type": "checkScriptUpdate",
+            "name": "master.json"
+          },
+          "condition": {
+            "op": "greaterThan",
+            "field": "updated",
+            "equals": 0
+          },
+          "actions": [
+            {
+              "type": "log",
+              "message": "🔄 每号更新检测：发现在线新版 master，已下载校验并覆盖本地文件 → 重启脚本加载新版"
+            },
+            {
+              "type": "restartScript"
+            }
+          ],
+          "else": [
+            {
+              "type": "log",
+              "message": "✅ 每号更新检测：master 已是最新，继续运行本号"
+            }
+          ],
+          "_comment": "每个号开始前做一次轻量版本探测；有新版原子替换后整脚本重启，没有则继续当前号"
+        },
         {
           "type": "read",
           "path": "/var/mobile/Documents/IosAutoEngine/recover-progress.json",
@@ -21270,6 +21312,35 @@
                             {
                               "type": "sleep",
                               "seconds": 1.0
+                            }
+                          ]
+                        },
+                        {
+                          "state": "全局弹窗_每日超值连购",
+                          "words": [
+                            "每日超值连购"
+                          ],
+                          "box": {
+                            "x": 250,
+                            "y": 25,
+                            "w": 250,
+                            "h": 80
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🚫 常驻弹窗组：顶部标题框内识别到「每日超值连购」→ 点右上×关闭"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 688.0,
+                              "y": 45.0,
+                              "unit": "logical",
+                              "_comment": "弹窗右上白×（横屏 logical）"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.8
                             }
                           ]
                         },
@@ -68180,6 +68251,35 @@
                             {
                               "type": "sleep",
                               "seconds": 1.0
+                            }
+                          ]
+                        },
+                        {
+                          "state": "全局弹窗_每日超值连购",
+                          "words": [
+                            "每日超值连购"
+                          ],
+                          "box": {
+                            "x": 250,
+                            "y": 25,
+                            "w": 250,
+                            "h": 80
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🚫 常驻弹窗组：顶部标题框内识别到「每日超值连购」→ 点右上×关闭"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 688.0,
+                              "y": 45.0,
+                              "unit": "logical",
+                              "_comment": "弹窗右上白×（横屏 logical）"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.8
                             }
                           ]
                         },

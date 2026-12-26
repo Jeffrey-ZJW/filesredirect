@@ -1,18 +1,18 @@
 {
-  "version": "20261226-smartunlock1",
-  "published_at": "2026-12-26 06:02:45",
+  "version": "20261226-killupdate",
+  "published_at": "2026-12-26 12:42:10",
   "files": {
     "master.json": {
-      "md5": "e5c6daf6cd55f973eb0abfa45aa2bada",
-      "size": 4818000,
+      "md5": "d542d9b0beba79b8c3ef32b3d08e9924",
+      "size": 4821914,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e5c6daf6cd55f973.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d542d9b0beba79b8.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-6.deb",
-    "deb_md5": "841de70394889965fffa66dd1c1e537b",
-    "app_version": "1.0-1-40-6"
+    "deb_slot": "qiyun-1.0-1-40-8.deb",
+    "deb_md5": "6b60ad8d1b38eded69e0a0b17f678693",
+    "app_version": "1.0-1-40-8"
   }
 }
