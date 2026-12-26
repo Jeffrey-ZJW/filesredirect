@@ -1,13 +1,13 @@
 {
-  "version": "20261226-fix167-reconnect",
-  "published_at": "2026-12-26 22:33:18",
-  "published_epoch": 1798295598,
+  "version": "20261226-fix168-captcha",
+  "published_at": "2026-12-26 23:33:08",
+  "published_epoch": 1798299188,
   "files": {
     "master.json": {
-      "md5": "cbcdd1ed54987b6fa6ea82ecf5c8d77a",
-      "size": 4986295,
+      "md5": "a7ca764b7117d3f12c44f3be1aa16f2e",
+      "size": 4972271,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-cbcdd1ed54987b6f.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-a7ca764b7117d3f1.json"
     }
   },
   "app": {

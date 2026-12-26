@@ -9127,253 +9127,24 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "海洋馈赠验证码通过 → 渔场内换房一次"
+                                  "message": "海洋馈赠验证码通过 → 不再依赖房内换房按钮，标记退房回大厅后重新进入哪吒闹海"
                                 },
                                 {
-                                  "type": "log",
-                                  "message": "换房：点右侧箭头展开菜单 (711.0,102.1)"
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "1",
+                                  "_comment": "问题168：验证码通过后暂停开炮，直到回大厅重进原场次成功"
                                 },
                                 {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "FISH_MENU_ARROW 7P logical"
+                                  "type": "setVar",
+                                  "name": "目标场次",
+                                  "value": "哪吒"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "换房：点菜单「换房」钮 (630.3,113.2)"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 630.3,
-                                  "y": 113.2,
-                                  "unit": "logical",
-                                  "_comment": "FISH_ROOM 7P logical 兜底/实测落点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 2.0
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "换房：点箭头收起顶部菜单并复查"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "toggle 收起菜单"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 3.5,
-                                  "interval": 1.1,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical",
-                                      "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单仍残留，交主状态机继续收尾"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单已收起"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 8,
-                                  "interval": 1.0,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": false
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "ocrFind",
-                                        "words": [
-                                          "图鉴",
-                                          "设置",
-                                          "换房",
-                                          "现房",
-                                          "換房",
-                                          "退出",
-                                          "返出"
-                                        ],
-                                        "refresh": false
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "hit",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "换房收尾：菜单残留 → 点箭头收起"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 711.0,
-                                          "y": 102.1,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "condition",
-                                          "probe": {
-                                            "type": "ocrFind",
-                                            "words": [
-                                              "绑定领奖",
-                                              "绑定手机号",
-                                              "获得额外奖励"
-                                            ],
-                                            "refresh": false
-                                          },
-                                          "condition": {
-                                            "op": "equals",
-                                            "field": "hit",
-                                            "equals": true
-                                          },
-                                          "actions": [
-                                            {
-                                              "type": "log",
-                                              "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                            },
-                                            {
-                                              "type": "tap",
-                                              "x": 596.3,
-                                              "y": 83.3,
-                                              "unit": "logical"
-                                            },
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.2
-                                            }
-                                          ],
-                                          "else": [
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.0
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ],
-                                  "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾干净，已回渔场桌面"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房后8秒未确认回渔场桌面 → 交主状态机继续收尾"
-                                    }
-                                  ]
+                                  "type": "setVar",
+                                  "name": "验证码退房中",
+                                  "value": "1",
+                                  "_comment": "问题168：挂机场内命中时走退房动作，成功后 hangHall/hangArena 清 0"
                                 }
                               ],
                               "else": [
@@ -9388,7 +9159,8 @@
                               ],
                               "_comment": "solveCaptcha：OCR 提【目标角色】→images/captcha/模板匹配找齐→逐格点→复查过关并点继续"
                             }
-                          ]
+                          ],
+                          "_comment": "；问题168：验证码通过后改为退出房间回大厅→hangHall/hangArena 重进原场次"
                         },
                         {
                           "state": "bindWin",
@@ -12915,6 +12687,12 @@
                               "value": "哪吒"
                             },
                             {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
+                            },
+                            {
                               "type": "tap",
                               "x": 478,
                               "y": 145.3,
@@ -12977,6 +12755,12 @@
                               "type": "setVar",
                               "name": "目标场次",
                               "value": "哪吒"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                             },
                             {
                               "type": "tap",
@@ -13048,6 +12832,12 @@
                               "type": "setVar",
                               "name": "目标场次",
                               "value": "哪吒"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                             },
                             {
                               "type": "touchDown",
@@ -13138,7 +12928,7 @@
                               "type": "condition",
                               "probe": {
                                 "type": "getVar",
-                                "name": "挂机重进中"
+                                "name": "验证码退房中"
                               },
                               "condition": {
                                 "op": "equals",
@@ -13148,18 +12938,136 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                                  "message": "[海洋馈赠] 验证码已通过 → 退出当前房间回大厅，再由状态机重新进入哪吒闹海"
                                 },
                                 {
-                                  "type": "setVar",
-                                  "name": "挂机重进中",
-                                  "value": "0"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "退出",
+                                      "返出",
+                                      "图鉴",
+                                      "设置",
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": false,
+                                    "_comment": "问题168：复用本轮 stateDispatch 的同一帧 OCR，不额外截图"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 当前帧已在房间菜单 → 直接点退出固定落点(669.0,113.7)"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 669.0,
+                                      "y": 113.7,
+                                      "unit": "logical",
+                                      "_comment": "问题168：退出按钮兜底/实测落点 FISH_EXIT 669.0,113.7"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 2.5
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "tap",
+                                      "x": 711.0,
+                                      "y": 102.1,
+                                      "unit": "logical",
+                                      "_comment": "FISH_MENU_ARROW 7P logical：展开房间顶部菜单"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "退出",
+                                          "返出",
+                                          "图鉴",
+                                          "设置",
+                                          "换房",
+                                          "现房",
+                                          "換房"
+                                        ],
+                                        "refresh": false,
+                                        "_comment": "问题168：上一步 tap 已被引擎标脏缓存，refresh:false 会按新帧重扫；不新增 refresh:true"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "[海洋馈赠] 房间菜单已展开 → 点退出固定落点(669.0,113.7)回大厅"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 669.0,
+                                          "y": 113.7,
+                                          "unit": "logical",
+                                          "_comment": "问题168：退出按钮兜底/实测落点，同 legacy ui_actions FISH_EXIT(606*1.104,103*1.104)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 2.5
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "[海洋馈赠] 展开菜单后OCR仍未确认菜单 → 本轮不盲点，下一轮重试退出"
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 }
                               ],
-                              "else": []
+                              "else": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "挂机重进中"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "value",
+                                    "equals": "1"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "挂机重进中",
+                                      "value": "0"
+                                    }
+                                  ],
+                                  "else": []
+                                }
+                              ],
+                              "_comment": "问题168：海洋馈赠后先退房回大厅→重进原场次；普通掉线重进仍走原 挂机重进中 清标记逻辑"
                             }
                           ],
-                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作；问题168：验证码退房中每帧尝试退房，退到大厅后由 hangHall 清标记并重进"
                         },
                         {
                           "state": "tomorrowEntry",
@@ -17120,253 +17028,24 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "海洋馈赠验证码通过 → 渔场内换房一次"
+                                  "message": "海洋馈赠验证码通过 → 不再依赖房内换房按钮，标记退房回大厅后重新进入龙女赐福"
                                 },
                                 {
-                                  "type": "log",
-                                  "message": "换房：点右侧箭头展开菜单 (711.0,102.1)"
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "1",
+                                  "_comment": "问题168：验证码通过后暂停开炮，直到回大厅重进原场次成功"
                                 },
                                 {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "FISH_MENU_ARROW 7P logical"
+                                  "type": "setVar",
+                                  "name": "目标场次",
+                                  "value": "龙女"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "换房：点菜单「换房」钮 (630.3,113.2)"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 630.3,
-                                  "y": 113.2,
-                                  "unit": "logical",
-                                  "_comment": "FISH_ROOM 7P logical 兜底/实测落点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 2.0
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "换房：点箭头收起顶部菜单并复查"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "toggle 收起菜单"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 3.5,
-                                  "interval": 1.1,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical",
-                                      "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单仍残留，交主状态机继续收尾"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单已收起"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 8,
-                                  "interval": 1.0,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": false
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "ocrFind",
-                                        "words": [
-                                          "图鉴",
-                                          "设置",
-                                          "换房",
-                                          "现房",
-                                          "換房",
-                                          "退出",
-                                          "返出"
-                                        ],
-                                        "refresh": false
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "hit",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "换房收尾：菜单残留 → 点箭头收起"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 711.0,
-                                          "y": 102.1,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "condition",
-                                          "probe": {
-                                            "type": "ocrFind",
-                                            "words": [
-                                              "绑定领奖",
-                                              "绑定手机号",
-                                              "获得额外奖励"
-                                            ],
-                                            "refresh": false
-                                          },
-                                          "condition": {
-                                            "op": "equals",
-                                            "field": "hit",
-                                            "equals": true
-                                          },
-                                          "actions": [
-                                            {
-                                              "type": "log",
-                                              "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                            },
-                                            {
-                                              "type": "tap",
-                                              "x": 596.3,
-                                              "y": 83.3,
-                                              "unit": "logical"
-                                            },
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.2
-                                            }
-                                          ],
-                                          "else": [
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.0
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ],
-                                  "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾干净，已回渔场桌面"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房后8秒未确认回渔场桌面 → 交主状态机继续收尾"
-                                    }
-                                  ]
+                                  "type": "setVar",
+                                  "name": "验证码退房中",
+                                  "value": "1",
+                                  "_comment": "问题168：挂机场内命中时走退房动作，成功后 hangHall/hangArena 清 0"
                                 }
                               ],
                               "else": [
@@ -17381,7 +17060,8 @@
                               ],
                               "_comment": "solveCaptcha：OCR 提【目标角色】→images/captcha/模板匹配找齐→逐格点→复查过关并点继续"
                             }
-                          ]
+                          ],
+                          "_comment": "；问题168：验证码通过后改为退出房间回大厅→hangHall/hangArena 重进原场次"
                         },
                         {
                           "state": "bindWin",
@@ -20908,6 +20588,12 @@
                               "value": "龙女"
                             },
                             {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
+                            },
+                            {
                               "type": "tap",
                               "x": 478,
                               "y": 145.3,
@@ -20970,6 +20656,12 @@
                               "type": "setVar",
                               "name": "目标场次",
                               "value": "龙女"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                             },
                             {
                               "type": "tap",
@@ -21040,6 +20732,12 @@
                               "type": "setVar",
                               "name": "目标场次",
                               "value": "龙女"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "0",
+                              "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                             },
                             {
                               "type": "touchDown",
@@ -21130,7 +20828,7 @@
                               "type": "condition",
                               "probe": {
                                 "type": "getVar",
-                                "name": "挂机重进中"
+                                "name": "验证码退房中"
                               },
                               "condition": {
                                 "op": "equals",
@@ -21140,18 +20838,136 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                                  "message": "[海洋馈赠] 验证码已通过 → 退出当前房间回大厅，再由状态机重新进入龙女赐福"
                                 },
                                 {
-                                  "type": "setVar",
-                                  "name": "挂机重进中",
-                                  "value": "0"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "退出",
+                                      "返出",
+                                      "图鉴",
+                                      "设置",
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": false,
+                                    "_comment": "问题168：复用本轮 stateDispatch 的同一帧 OCR，不额外截图"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 当前帧已在房间菜单 → 直接点退出固定落点(669.0,113.7)"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 669.0,
+                                      "y": 113.7,
+                                      "unit": "logical",
+                                      "_comment": "问题168：退出按钮兜底/实测落点 FISH_EXIT 669.0,113.7"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 2.5
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "tap",
+                                      "x": 711.0,
+                                      "y": 102.1,
+                                      "unit": "logical",
+                                      "_comment": "FISH_MENU_ARROW 7P logical：展开房间顶部菜单"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "退出",
+                                          "返出",
+                                          "图鉴",
+                                          "设置",
+                                          "换房",
+                                          "现房",
+                                          "換房"
+                                        ],
+                                        "refresh": false,
+                                        "_comment": "问题168：上一步 tap 已被引擎标脏缓存，refresh:false 会按新帧重扫；不新增 refresh:true"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "[海洋馈赠] 房间菜单已展开 → 点退出固定落点(669.0,113.7)回大厅"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 669.0,
+                                          "y": 113.7,
+                                          "unit": "logical",
+                                          "_comment": "问题168：退出按钮兜底/实测落点，同 legacy ui_actions FISH_EXIT(606*1.104,103*1.104)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 2.5
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "[海洋馈赠] 展开菜单后OCR仍未确认菜单 → 本轮不盲点，下一轮重试退出"
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 }
                               ],
-                              "else": []
+                              "else": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "挂机重进中"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "value",
+                                    "equals": "1"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "挂机重进中",
+                                      "value": "0"
+                                    }
+                                  ],
+                                  "else": []
+                                }
+                              ],
+                              "_comment": "问题168：海洋馈赠后先退房回大厅→重进原场次；普通掉线重进仍走原 挂机重进中 清标记逻辑"
                             }
                           ],
-                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作；问题168：验证码退房中每帧尝试退房，退到大厅后由 hangHall 清标记并重进"
                         },
                         {
                           "state": "tomorrowEntry",
@@ -57729,253 +57545,24 @@
                             },
                             {
                               "type": "log",
-                              "message": "海洋馈赠验证码通过 → 渔场内换房一次"
+                              "message": "海洋馈赠验证码通过 → 不再依赖房内换房按钮，标记退房回大厅后重新进入哪吒闹海"
                             },
                             {
-                              "type": "log",
-                              "message": "换房：点右侧箭头展开菜单 (711.0,102.1)"
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1",
+                              "_comment": "问题168：验证码通过后暂停开炮，直到回大厅重进原场次成功"
                             },
                             {
-                              "type": "tap",
-                              "x": 711.0,
-                              "y": 102.1,
-                              "unit": "logical",
-                              "_comment": "FISH_MENU_ARROW 7P logical"
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "哪吒"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            },
-                            {
-                              "type": "log",
-                              "message": "换房：点菜单「换房」钮 (630.3,113.2)"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 630.3,
-                              "y": 113.2,
-                              "unit": "logical",
-                              "_comment": "FISH_ROOM 7P logical 兜底/实测落点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 2.0
-                            },
-                            {
-                              "type": "log",
-                              "message": "换房：点箭头收起顶部菜单并复查"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 711.0,
-                              "y": 102.1,
-                              "unit": "logical",
-                              "_comment": "toggle 收起菜单"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 3.5,
-                              "interval": 1.1,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "图鉴",
-                                  "设置",
-                                  "换房",
-                                  "现房",
-                                  "換房",
-                                  "退出",
-                                  "返出"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "图鉴",
-                                  "设置",
-                                  "换房",
-                                  "现房",
-                                  "換房",
-                                  "退出",
-                                  "返出"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单仍残留，交主状态机继续收尾"
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单已收起"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 8,
-                              "interval": 1.0,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": false
-                              },
-                              "actions": [
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾：菜单残留 → 点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "ocrFind",
-                                        "words": [
-                                          "绑定领奖",
-                                          "绑定手机号",
-                                          "获得额外奖励"
-                                        ],
-                                        "refresh": false
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "hit",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 596.3,
-                                          "y": 83.3,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.0
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ],
-                              "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房收尾干净，已回渔场桌面"
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房后8秒未确认回渔场桌面 → 交主状态机继续收尾"
-                                }
-                              ]
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "1",
+                              "_comment": "问题168：挂机场内命中时走退房动作，成功后 hangHall/hangArena 清 0"
                             }
                           ],
                           "else": [
@@ -57990,7 +57577,8 @@
                           ],
                           "_comment": "solveCaptcha：OCR 提【目标角色】→images/captcha/模板匹配找齐→逐格点→复查过关并点继续"
                         }
-                      ]
+                      ],
+                      "_comment": "；问题168：验证码通过后改为退出房间回大厅→hangHall/hangArena 重进原场次"
                     },
                     {
                       "state": "ban",
@@ -61511,6 +61099,12 @@
                           "value": "哪吒"
                         },
                         {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
+                        },
+                        {
                           "type": "tap",
                           "x": 478,
                           "y": 145.3,
@@ -61573,6 +61167,12 @@
                           "type": "setVar",
                           "name": "目标场次",
                           "value": "哪吒"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                         },
                         {
                           "type": "tap",
@@ -61644,6 +61244,12 @@
                           "type": "setVar",
                           "name": "目标场次",
                           "value": "哪吒"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                         },
                         {
                           "type": "touchDown",
@@ -61734,7 +61340,7 @@
                           "type": "condition",
                           "probe": {
                             "type": "getVar",
-                            "name": "挂机重进中"
+                            "name": "验证码退房中"
                           },
                           "condition": {
                             "op": "equals",
@@ -61744,18 +61350,136 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                              "message": "[海洋馈赠] 验证码已通过 → 退出当前房间回大厅，再由状态机重新进入哪吒闹海"
                             },
                             {
-                              "type": "setVar",
-                              "name": "挂机重进中",
-                              "value": "0"
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "退出",
+                                  "返出",
+                                  "图鉴",
+                                  "设置",
+                                  "换房",
+                                  "现房",
+                                  "換房"
+                                ],
+                                "refresh": false,
+                                "_comment": "问题168：复用本轮 stateDispatch 的同一帧 OCR，不额外截图"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[海洋馈赠] 当前帧已在房间菜单 → 直接点退出固定落点(669.0,113.7)"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 669.0,
+                                  "y": 113.7,
+                                  "unit": "logical",
+                                  "_comment": "问题168：退出按钮兜底/实测落点 FISH_EXIT 669.0,113.7"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 2.5
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "tap",
+                                  "x": 711.0,
+                                  "y": 102.1,
+                                  "unit": "logical",
+                                  "_comment": "FISH_MENU_ARROW 7P logical：展开房间顶部菜单"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "退出",
+                                      "返出",
+                                      "图鉴",
+                                      "设置",
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": false,
+                                    "_comment": "问题168：上一步 tap 已被引擎标脏缓存，refresh:false 会按新帧重扫；不新增 refresh:true"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 房间菜单已展开 → 点退出固定落点(669.0,113.7)回大厅"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 669.0,
+                                      "y": 113.7,
+                                      "unit": "logical",
+                                      "_comment": "问题168：退出按钮兜底/实测落点，同 legacy ui_actions FISH_EXIT(606*1.104,103*1.104)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 2.5
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 展开菜单后OCR仍未确认菜单 → 本轮不盲点，下一轮重试退出"
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ],
-                          "else": []
+                          "else": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "挂机重进中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "问题168：海洋馈赠后先退房回大厅→重进原场次；普通掉线重进仍走原 挂机重进中 清标记逻辑"
                         }
                       ],
-                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作；问题168：验证码退房中每帧尝试退房，退到大厅后由 hangHall 清标记并重进"
                     },
                     {
                       "state": "tomorrowEntry",
@@ -65669,253 +65393,24 @@
                             },
                             {
                               "type": "log",
-                              "message": "海洋馈赠验证码通过 → 渔场内换房一次"
+                              "message": "海洋馈赠验证码通过 → 不再依赖房内换房按钮，标记退房回大厅后重新进入龙女赐福"
                             },
                             {
-                              "type": "log",
-                              "message": "换房：点右侧箭头展开菜单 (711.0,102.1)"
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1",
+                              "_comment": "问题168：验证码通过后暂停开炮，直到回大厅重进原场次成功"
                             },
                             {
-                              "type": "tap",
-                              "x": 711.0,
-                              "y": 102.1,
-                              "unit": "logical",
-                              "_comment": "FISH_MENU_ARROW 7P logical"
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "龙女"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            },
-                            {
-                              "type": "log",
-                              "message": "换房：点菜单「换房」钮 (630.3,113.2)"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 630.3,
-                              "y": 113.2,
-                              "unit": "logical",
-                              "_comment": "FISH_ROOM 7P logical 兜底/实测落点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 2.0
-                            },
-                            {
-                              "type": "log",
-                              "message": "换房：点箭头收起顶部菜单并复查"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 711.0,
-                              "y": 102.1,
-                              "unit": "logical",
-                              "_comment": "toggle 收起菜单"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 3.5,
-                              "interval": 1.1,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "图鉴",
-                                  "设置",
-                                  "换房",
-                                  "现房",
-                                  "換房",
-                                  "退出",
-                                  "返出"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 711.0,
-                                  "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ],
-                              "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "图鉴",
-                                  "设置",
-                                  "换房",
-                                  "现房",
-                                  "換房",
-                                  "退出",
-                                  "返出"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单仍残留，交主状态机继续收尾"
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单已收起"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 8,
-                              "interval": 1.0,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": false
-                              },
-                              "actions": [
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾：菜单残留 → 点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "ocrFind",
-                                        "words": [
-                                          "绑定领奖",
-                                          "绑定手机号",
-                                          "获得额外奖励"
-                                        ],
-                                        "refresh": false
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "hit",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 596.3,
-                                          "y": 83.3,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.0
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ],
-                              "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房收尾干净，已回渔场桌面"
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房后8秒未确认回渔场桌面 → 交主状态机继续收尾"
-                                }
-                              ]
+                              "type": "setVar",
+                              "name": "验证码退房中",
+                              "value": "1",
+                              "_comment": "问题168：挂机场内命中时走退房动作，成功后 hangHall/hangArena 清 0"
                             }
                           ],
                           "else": [
@@ -65930,7 +65425,8 @@
                           ],
                           "_comment": "solveCaptcha：OCR 提【目标角色】→images/captcha/模板匹配找齐→逐格点→复查过关并点继续"
                         }
-                      ]
+                      ],
+                      "_comment": "；问题168：验证码通过后改为退出房间回大厅→hangHall/hangArena 重进原场次"
                     },
                     {
                       "state": "ban",
@@ -69451,6 +68947,12 @@
                           "value": "龙女"
                         },
                         {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
+                        },
+                        {
                           "type": "tap",
                           "x": 478,
                           "y": 145.3,
@@ -69513,6 +69015,12 @@
                           "type": "setVar",
                           "name": "目标场次",
                           "value": "龙女"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                         },
                         {
                           "type": "tap",
@@ -69583,6 +69091,12 @@
                           "type": "setVar",
                           "name": "目标场次",
                           "value": "龙女"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "验证码退房中",
+                          "value": "0",
+                          "_comment": "问题168：已到大厅/场次列表/轮播页，说明退房成功，清退房中标记"
                         },
                         {
                           "type": "touchDown",
@@ -69673,7 +69187,7 @@
                           "type": "condition",
                           "probe": {
                             "type": "getVar",
-                            "name": "挂机重进中"
+                            "name": "验证码退房中"
                           },
                           "condition": {
                             "op": "equals",
@@ -69683,18 +69197,136 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                              "message": "[海洋馈赠] 验证码已通过 → 退出当前房间回大厅，再由状态机重新进入龙女赐福"
                             },
                             {
-                              "type": "setVar",
-                              "name": "挂机重进中",
-                              "value": "0"
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "退出",
+                                  "返出",
+                                  "图鉴",
+                                  "设置",
+                                  "换房",
+                                  "现房",
+                                  "換房"
+                                ],
+                                "refresh": false,
+                                "_comment": "问题168：复用本轮 stateDispatch 的同一帧 OCR，不额外截图"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[海洋馈赠] 当前帧已在房间菜单 → 直接点退出固定落点(669.0,113.7)"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 669.0,
+                                  "y": 113.7,
+                                  "unit": "logical",
+                                  "_comment": "问题168：退出按钮兜底/实测落点 FISH_EXIT 669.0,113.7"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 2.5
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "tap",
+                                  "x": 711.0,
+                                  "y": 102.1,
+                                  "unit": "logical",
+                                  "_comment": "FISH_MENU_ARROW 7P logical：展开房间顶部菜单"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "退出",
+                                      "返出",
+                                      "图鉴",
+                                      "设置",
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": false,
+                                    "_comment": "问题168：上一步 tap 已被引擎标脏缓存，refresh:false 会按新帧重扫；不新增 refresh:true"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 房间菜单已展开 → 点退出固定落点(669.0,113.7)回大厅"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 669.0,
+                                      "y": 113.7,
+                                      "unit": "logical",
+                                      "_comment": "问题168：退出按钮兜底/实测落点，同 legacy ui_actions FISH_EXIT(606*1.104,103*1.104)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 2.5
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "[海洋馈赠] 展开菜单后OCR仍未确认菜单 → 本轮不盲点，下一轮重试退出"
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ],
-                          "else": []
+                          "else": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "挂机重进中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "问题168：海洋馈赠后先退房回大厅→重进原场次；普通掉线重进仍走原 挂机重进中 清标记逻辑"
                         }
                       ],
-                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作；问题168：验证码退房中每帧尝试退房，退到大厅后由 hangHall 清标记并重进"
                     },
                     {
                       "state": "tomorrowEntry",
