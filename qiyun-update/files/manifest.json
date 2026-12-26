@@ -1,13 +1,13 @@
 {
-  "version": "20261227-fix170-bark",
-  "published_at": "2026-12-27 00:19:22",
-  "published_epoch": 1798301962,
+  "version": "20261227-fix171-hangfire",
+  "published_at": "2026-12-27 00:46:51",
+  "published_epoch": 1798303611,
   "files": {
     "master.json": {
-      "md5": "74c8aa63e6e192e55c1f6d29cdfc179e",
-      "size": 4998271,
+      "md5": "650e869534182977d20563fe77b0bb4b",
+      "size": 4998761,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-74c8aa63e6e192e5.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-650e869534182977.json"
     }
   },
   "app": {
