@@ -1,6 +1,6 @@
 {
-  "version": "20261226-killupdate",
-  "published_at": "2026-12-26 12:42:10",
+  "version": "20261226-switchoff",
+  "published_at": "2026-12-26 12:52:08",
   "files": {
     "master.json": {
       "md5": "d542d9b0beba79b8c3ef32b3d08e9924",
@@ -11,8 +11,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-8.deb",
-    "deb_md5": "6b60ad8d1b38eded69e0a0b17f678693",
-    "app_version": "1.0-1-40-8"
+    "deb_slot": "qiyun-1.0-1-40-9.deb",
+    "deb_md5": "f18839cd3a1491807b59a75e3bd14e05",
+    "app_version": "1.0-1-40-9"
   }
 }
