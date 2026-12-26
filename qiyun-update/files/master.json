@@ -427,7 +427,8 @@
           "type": "condition",
           "probe": {
             "type": "checkScriptUpdate",
-            "name": "master.json"
+            "name": "master.json",
+            "varName": "每号更新结果"
           },
           "condition": {
             "op": "greaterThan",
@@ -445,11 +446,97 @@
           ],
           "else": [
             {
-              "type": "log",
-              "message": "✅ 每号更新检测：master 已是最新，继续运行本号"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "每号更新结果"
+              },
+              "condition": {
+                "op": "equals",
+                "field": "value",
+                "equals": "failed"
+              },
+              "actions": [
+                {
+                  "type": "while",
+                  "name": "每号更新检测-失败重试",
+                  "timeout": 120,
+                  "interval": 2,
+                  "probe": {
+                    "type": "checkScriptUpdate",
+                    "name": "master.json",
+                    "varName": "每号更新结果"
+                  },
+                  "condition": {
+                    "op": "greaterThan",
+                    "field": "failed",
+                    "equals": 0
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "⚠️ 每号更新检测失败（在线清单/下载校验未完成）→ 2秒后自动重试"
+                    }
+                  ],
+                  "_comment": "问题159：必须自动更新。manifest 拿不到或下载校验失败都返回 failed>0；脚本层最多再重试 120 秒"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "每号更新结果"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "value",
+                    "equals": "updated"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "🔄 每号更新检测：发现在线新版 master，已下载校验并覆盖本地文件 → 重启脚本加载新版"
+                    },
+                    {
+                      "type": "restartScript"
+                    }
+                  ],
+                  "else": []
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "每号更新结果"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "value",
+                    "equals": "failed"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "❌ 每号更新检测：重试后仍失败（在线清单/下载校验未完成）→ 不冒充已最新；记警告后继续当前号，下个号再自动重试"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "✅ 每号更新检测：master 已是最新，继续运行本号"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "log",
+                  "message": "✅ 每号更新检测：master 已是最新，继续运行本号"
+                }
+              ],
+              "_comment": "问题159：首次失败才进重试；首次即 same 不重复探测网络；旧版 App 无结果变量时落 else 日志，不阻断脚本"
             }
           ],
-          "_comment": "每个号开始前做一次轻量版本探测；有新版原子替换后整脚本重启，没有则继续当前号"
+          "_comment": "每个号开始前做一次轻量版本探测；有新版原子替换后整脚本重启；失败重试后再定性，不再把失败冒充已最新"
         },
         {
           "type": "read",
@@ -4626,7 +4713,6 @@
                         {
                           "state": "popup",
                           "words": [
-                            "点券",
                             "免费赠送",
                             "超值返还",
                             "豪礼",
@@ -7475,7 +7561,6 @@
                         {
                           "state": "popup",
                           "words": [
-                            "点券",
                             "免费赠送",
                             "超值返还",
                             "豪礼",
@@ -10249,6 +10334,30 @@
                                   "_comment": "上限换房 30 秒冷却，对齐旧 fish_idle ROOM_SWITCH_COOLDOWN=30"
                                 },
                                 {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "上限"
+                                    ],
+                                    "refresh": false,
+                                    "varName": "上限提示原文"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房触发原文：${var:上限提示原文}"
+                                    }
+                                  ],
+                                  "else": [],
+                                  "_comment": "问题159日志：同一帧回查上限命中原文，分清是个人子弹上限还是别的上限提示"
+                                },
+                                {
                                   "type": "log",
                                   "message": "画面出现「上限」提示 → 渔场内换房（30秒冷却）"
                                 },
@@ -10266,6 +10375,37 @@
                                 {
                                   "type": "sleep",
                                   "seconds": 1.2
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": true,
+                                    "varName": "换房OCR命中"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房：菜单OCR命中「${var:换房OCR命中}」→ 点固定落点 (630.3,113.2)"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房：菜单OCR未见换房词（可能未展开/被合并）→ 仍按固定落点 (630.3,113.2) 兜底"
+                                    }
+                                  ],
+                                  "_comment": "问题159日志：先刷一帧确认菜单是否真展开并记录 OCR 原文，不改点击坐标"
                                 },
                                 {
                                   "type": "log",
@@ -10299,8 +10439,9 @@
                                 },
                                 {
                                   "type": "while",
-                                  "timeout": 3.5,
-                                  "interval": 1.1,
+                                  "name": "换房-收菜单",
+                                  "timeout": 10,
+                                  "interval": 1.0,
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
@@ -10312,7 +10453,8 @@
                                       "退出",
                                       "返出"
                                     ],
-                                    "refresh": true
+                                    "refresh": true,
+                                    "varName": "菜单残留原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -10322,21 +10464,55 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
+                                      "message": "换房收尾：顶部菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 补点箭头收起"
                                     },
                                     {
                                       "type": "tap",
                                       "x": 711.0,
                                       "y": 102.1,
-                                      "unit": "logical",
-                                      "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
+                                      "unit": "logical"
                                     },
                                     {
                                       "type": "sleep",
                                       "seconds": 1.2
                                     }
                                   ],
-                                  "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
+                                  "_comment": "问题159：以菜单词命中为循环条件（refresh:true），不再用 HUD 词语代替菜单检查；timeout 10 覆盖 2~3 轮 OCR 耗时"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "绑定领奖",
+                                      "绑定手机号",
+                                      "获得额外奖励"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 596.3,
+                                      "y": 83.3,
+                                      "unit": "logical"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    }
+                                  ],
+                                  "else": [],
+                                  "_comment": "菜单收完后顺带处理换房常见的绑定推广窗；不命中不动"
                                 },
                                 {
                                   "type": "condition",
@@ -10351,7 +10527,8 @@
                                       "退出",
                                       "返出"
                                     ],
-                                    "refresh": false
+                                    "refresh": true,
+                                    "varName": "菜单残留原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -10361,46 +10538,17 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "换房：菜单仍残留，交主状态机继续收尾"
+                                      "message": "换房收尾：10秒后菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 本轮不用道具，交主状态机继续收尾"
                                     }
                                   ],
                                   "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单已收起"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 8,
-                                  "interval": 1.0,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": false
-                                  },
-                                  "actions": [
                                     {
                                       "type": "condition",
                                       "probe": {
                                         "type": "ocrFind",
                                         "words": [
-                                          "图鉴",
-                                          "设置",
-                                          "换房",
-                                          "现房",
-                                          "換房",
-                                          "退出",
-                                          "返出"
+                                          "自动开炮",
+                                          "炮台升级"
                                         ],
                                         "refresh": false
                                       },
@@ -10411,31 +10559,15 @@
                                       },
                                       "actions": [
                                         {
-                                          "type": "log",
-                                          "message": "换房收尾：菜单残留 → 点箭头收起"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 711.0,
-                                          "y": 102.1,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
                                           "type": "condition",
                                           "probe": {
                                             "type": "ocrFind",
                                             "words": [
-                                              "绑定领奖",
-                                              "绑定手机号",
-                                              "获得额外奖励"
+                                              "个人子弹数量已达到上限",
+                                              "子弹数量已达到上限"
                                             ],
-                                            "refresh": false
+                                            "refresh": false,
+                                            "varName": "换房后上限原文"
                                           },
                                           "condition": {
                                             "op": "equals",
@@ -10445,80 +10577,49 @@
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                            },
-                                            {
-                                              "type": "tap",
-                                              "x": 596.3,
-                                              "y": 83.3,
-                                              "unit": "logical"
-                                            },
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.2
+                                              "message": "换房收尾：菜单已收起，但仍见「${var:换房后上限原文}」提示（可能是toast残留或换房未生效，交30秒冷却后再判）"
                                             }
                                           ],
-                                          "else": [
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.0
-                                            }
-                                          ]
+                                          "else": [],
+                                          "_comment": "问题159日志：换房后仍见上限提示只记日志不改流程，供下一轮日志判断换房是否真生效"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "换房收尾干净（已确认菜单收起）→ 按顺序用道具（冰冻→瞄准）"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 323.3,
+                                          "y": 376.7,
+                                          "unit": "logical",
+                                          "_comment": "冰冻 7P logical(323.3,376.7)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 0.8
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 362.3,
+                                          "y": 380.0,
+                                          "unit": "logical",
+                                          "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 0.8
                                         }
-                                      ]
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "换房后未确认回渔场桌面（未识别到自动开炮/炮台升级）→ 跳过道具，交主状态机继续收尾"
+                                        }
+                                      ],
+                                      "_comment": "问题159：先确认菜单已收起，再在新鲜帧里确认渔场 HUD，避免把“菜单展开但 HUD 仍可见”误判成收尾干净"
                                     }
                                   ],
-                                  "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾干净 → 按顺序用道具（冰冻→瞄准）"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 323.3,
-                                      "y": 376.7,
-                                      "unit": "logical",
-                                      "_comment": "冰冻 7P logical(323.3,376.7)"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 0.8
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 362.3,
-                                      "y": 380.0,
-                                      "unit": "logical",
-                                      "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 0.8
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房后8秒未确认回渔场桌面 → 跳过道具，交主状态机继续收尾"
-                                    }
-                                  ]
+                                  "_comment": "问题159：用新鲜 OCR 复查菜单是否真的收起；不靠 HUD 词语代替菜单状态"
                                 }
                               ],
                               "else": [],
@@ -11898,7 +11999,6 @@
                         {
                           "state": "popup",
                           "words": [
-                            "点券",
                             "免费赠送",
                             "超值返还",
                             "豪礼",
@@ -15127,7 +15227,6 @@
                         {
                           "state": "popup",
                           "words": [
-                            "点券",
                             "免费赠送",
                             "超值返还",
                             "豪礼",
@@ -17900,6 +17999,30 @@
                                   "_comment": "上限换房 30 秒冷却，对齐旧 fish_idle ROOM_SWITCH_COOLDOWN=30"
                                 },
                                 {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "上限"
+                                    ],
+                                    "refresh": false,
+                                    "varName": "上限提示原文"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房触发原文：${var:上限提示原文}"
+                                    }
+                                  ],
+                                  "else": [],
+                                  "_comment": "问题159日志：同一帧回查上限命中原文，分清是个人子弹上限还是别的上限提示"
+                                },
+                                {
                                   "type": "log",
                                   "message": "画面出现「上限」提示 → 渔场内换房（30秒冷却）"
                                 },
@@ -17917,6 +18040,37 @@
                                 {
                                   "type": "sleep",
                                   "seconds": 1.2
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "换房",
+                                      "现房",
+                                      "換房"
+                                    ],
+                                    "refresh": true,
+                                    "varName": "换房OCR命中"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房：菜单OCR命中「${var:换房OCR命中}」→ 点固定落点 (630.3,113.2)"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房：菜单OCR未见换房词（可能未展开/被合并）→ 仍按固定落点 (630.3,113.2) 兜底"
+                                    }
+                                  ],
+                                  "_comment": "问题159日志：先刷一帧确认菜单是否真展开并记录 OCR 原文，不改点击坐标"
                                 },
                                 {
                                   "type": "log",
@@ -17950,8 +18104,9 @@
                                 },
                                 {
                                   "type": "while",
-                                  "timeout": 3.5,
-                                  "interval": 1.1,
+                                  "name": "换房-收菜单",
+                                  "timeout": 10,
+                                  "interval": 1.0,
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
@@ -17963,7 +18118,8 @@
                                       "退出",
                                       "返出"
                                     ],
-                                    "refresh": true
+                                    "refresh": true,
+                                    "varName": "菜单残留原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -17973,21 +18129,55 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
+                                      "message": "换房收尾：顶部菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 补点箭头收起"
                                     },
                                     {
                                       "type": "tap",
                                       "x": 711.0,
                                       "y": 102.1,
-                                      "unit": "logical",
-                                      "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
+                                      "unit": "logical"
                                     },
                                     {
                                       "type": "sleep",
                                       "seconds": 1.2
                                     }
                                   ],
-                                  "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
+                                  "_comment": "问题159：以菜单词命中为循环条件（refresh:true），不再用 HUD 词语代替菜单检查；timeout 10 覆盖 2~3 轮 OCR 耗时"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "绑定领奖",
+                                      "绑定手机号",
+                                      "获得额外奖励"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 596.3,
+                                      "y": 83.3,
+                                      "unit": "logical"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    }
+                                  ],
+                                  "else": [],
+                                  "_comment": "菜单收完后顺带处理换房常见的绑定推广窗；不命中不动"
                                 },
                                 {
                                   "type": "condition",
@@ -18002,7 +18192,8 @@
                                       "退出",
                                       "返出"
                                     ],
-                                    "refresh": false
+                                    "refresh": true,
+                                    "varName": "菜单残留原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -18012,46 +18203,17 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "换房：菜单仍残留，交主状态机继续收尾"
+                                      "message": "换房收尾：10秒后菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 本轮不用道具，交主状态机继续收尾"
                                     }
                                   ],
                                   "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房：菜单已收起"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 8,
-                                  "interval": 1.0,
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": true
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": false
-                                  },
-                                  "actions": [
                                     {
                                       "type": "condition",
                                       "probe": {
                                         "type": "ocrFind",
                                         "words": [
-                                          "图鉴",
-                                          "设置",
-                                          "换房",
-                                          "现房",
-                                          "換房",
-                                          "退出",
-                                          "返出"
+                                          "自动开炮",
+                                          "炮台升级"
                                         ],
                                         "refresh": false
                                       },
@@ -18062,31 +18224,15 @@
                                       },
                                       "actions": [
                                         {
-                                          "type": "log",
-                                          "message": "换房收尾：菜单残留 → 点箭头收起"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 711.0,
-                                          "y": 102.1,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
-                                        }
-                                      ],
-                                      "else": [
-                                        {
                                           "type": "condition",
                                           "probe": {
                                             "type": "ocrFind",
                                             "words": [
-                                              "绑定领奖",
-                                              "绑定手机号",
-                                              "获得额外奖励"
+                                              "个人子弹数量已达到上限",
+                                              "子弹数量已达到上限"
                                             ],
-                                            "refresh": false
+                                            "refresh": false,
+                                            "varName": "换房后上限原文"
                                           },
                                           "condition": {
                                             "op": "equals",
@@ -18096,80 +18242,49 @@
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                            },
-                                            {
-                                              "type": "tap",
-                                              "x": 596.3,
-                                              "y": 83.3,
-                                              "unit": "logical"
-                                            },
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.2
+                                              "message": "换房收尾：菜单已收起，但仍见「${var:换房后上限原文}」提示（可能是toast残留或换房未生效，交30秒冷却后再判）"
                                             }
                                           ],
-                                          "else": [
-                                            {
-                                              "type": "sleep",
-                                              "seconds": 1.0
-                                            }
-                                          ]
+                                          "else": [],
+                                          "_comment": "问题159日志：换房后仍见上限提示只记日志不改流程，供下一轮日志判断换房是否真生效"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "换房收尾干净（已确认菜单收起）→ 按顺序用道具（冰冻→瞄准）"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 323.3,
+                                          "y": 376.7,
+                                          "unit": "logical",
+                                          "_comment": "冰冻 7P logical(323.3,376.7)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 0.8
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 362.3,
+                                          "y": 380.0,
+                                          "unit": "logical",
+                                          "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 0.8
                                         }
-                                      ]
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "换房后未确认回渔场桌面（未识别到自动开炮/炮台升级）→ 跳过道具，交主状态机继续收尾"
+                                        }
+                                      ],
+                                      "_comment": "问题159：先确认菜单已收起，再在新鲜帧里确认渔场 HUD，避免把“菜单展开但 HUD 仍可见”误判成收尾干净"
                                     }
                                   ],
-                                  "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "ocrFind",
-                                    "words": [
-                                      "自动开炮",
-                                      "炮台升级"
-                                    ],
-                                    "refresh": false
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "hit",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房收尾干净 → 按顺序用道具（冰冻→瞄准）"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 323.3,
-                                      "y": 376.7,
-                                      "unit": "logical",
-                                      "_comment": "冰冻 7P logical(323.3,376.7)"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 0.8
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 362.3,
-                                      "y": 380.0,
-                                      "unit": "logical",
-                                      "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 0.8
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "换房后8秒未确认回渔场桌面 → 跳过道具，交主状态机继续收尾"
-                                    }
-                                  ]
+                                  "_comment": "问题159：用新鲜 OCR 复查菜单是否真的收起；不靠 HUD 词语代替菜单状态"
                                 }
                               ],
                               "else": [],
@@ -19549,7 +19664,6 @@
                         {
                           "state": "popup",
                           "words": [
-                            "点券",
                             "免费赠送",
                             "超值返还",
                             "豪礼",
@@ -51387,7 +51501,6 @@
                     {
                       "state": "popup",
                       "words": [
-                        "点券",
                         "免费赠送",
                         "超值返还",
                         "豪礼",
@@ -54796,7 +54909,6 @@
                     {
                       "state": "popup",
                       "words": [
-                        "点券",
                         "免费赠送",
                         "超值返还",
                         "豪礼",
@@ -57489,6 +57601,30 @@
                               "_comment": "上限换房 30 秒冷却，对齐旧 fish_idle ROOM_SWITCH_COOLDOWN=30"
                             },
                             {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "上限"
+                                ],
+                                "refresh": false,
+                                "varName": "上限提示原文"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房触发原文：${var:上限提示原文}"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "问题159日志：同一帧回查上限命中原文，分清是个人子弹上限还是别的上限提示"
+                            },
+                            {
                               "type": "log",
                               "message": "画面出现「上限」提示 → 渔场内换房（30秒冷却）"
                             },
@@ -57506,6 +57642,37 @@
                             {
                               "type": "sleep",
                               "seconds": 1.2
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "换房",
+                                  "现房",
+                                  "換房"
+                                ],
+                                "refresh": true,
+                                "varName": "换房OCR命中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房：菜单OCR命中「${var:换房OCR命中}」→ 点固定落点 (630.3,113.2)"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "换房：菜单OCR未见换房词（可能未展开/被合并）→ 仍按固定落点 (630.3,113.2) 兜底"
+                                }
+                              ],
+                              "_comment": "问题159日志：先刷一帧确认菜单是否真展开并记录 OCR 原文，不改点击坐标"
                             },
                             {
                               "type": "log",
@@ -57539,8 +57706,9 @@
                             },
                             {
                               "type": "while",
-                              "timeout": 3.5,
-                              "interval": 1.1,
+                              "name": "换房-收菜单",
+                              "timeout": 10,
+                              "interval": 1.0,
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
@@ -57552,7 +57720,8 @@
                                   "退出",
                                   "返出"
                                 ],
-                                "refresh": true
+                                "refresh": true,
+                                "varName": "菜单残留原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -57562,21 +57731,55 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
+                                  "message": "换房收尾：顶部菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 补点箭头收起"
                                 },
                                 {
                                   "type": "tap",
                                   "x": 711.0,
                                   "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
+                                  "unit": "logical"
                                 },
                                 {
                                   "type": "sleep",
                                   "seconds": 1.2
                                 }
                               ],
-                              "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
+                              "_comment": "问题159：以菜单词命中为循环条件（refresh:true），不再用 HUD 词语代替菜单检查；timeout 10 覆盖 2~3 轮 OCR 耗时"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "绑定领奖",
+                                  "绑定手机号",
+                                  "获得额外奖励"
+                                ],
+                                "refresh": false
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 596.3,
+                                  "y": 83.3,
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "菜单收完后顺带处理换房常见的绑定推广窗；不命中不动"
                             },
                             {
                               "type": "condition",
@@ -57591,7 +57794,8 @@
                                   "退出",
                                   "返出"
                                 ],
-                                "refresh": false
+                                "refresh": true,
+                                "varName": "菜单残留原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -57601,46 +57805,17 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "换房：菜单仍残留，交主状态机继续收尾"
+                                  "message": "换房收尾：10秒后菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 本轮不用道具，交主状态机继续收尾"
                                 }
                               ],
                               "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单已收起"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 8,
-                              "interval": 1.0,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": false
-                              },
-                              "actions": [
                                 {
                                   "type": "condition",
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
+                                      "自动开炮",
+                                      "炮台升级"
                                     ],
                                     "refresh": false
                                   },
@@ -57651,31 +57826,15 @@
                                   },
                                   "actions": [
                                     {
-                                      "type": "log",
-                                      "message": "换房收尾：菜单残留 → 点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "else": [
-                                    {
                                       "type": "condition",
                                       "probe": {
                                         "type": "ocrFind",
                                         "words": [
-                                          "绑定领奖",
-                                          "绑定手机号",
-                                          "获得额外奖励"
+                                          "个人子弹数量已达到上限",
+                                          "子弹数量已达到上限"
                                         ],
-                                        "refresh": false
+                                        "refresh": false,
+                                        "varName": "换房后上限原文"
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -57685,80 +57844,49 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 596.3,
-                                          "y": 83.3,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
+                                          "message": "换房收尾：菜单已收起，但仍见「${var:换房后上限原文}」提示（可能是toast残留或换房未生效，交30秒冷却后再判）"
                                         }
                                       ],
-                                      "else": [
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.0
-                                        }
-                                      ]
+                                      "else": [],
+                                      "_comment": "问题159日志：换房后仍见上限提示只记日志不改流程，供下一轮日志判断换房是否真生效"
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "换房收尾干净（已确认菜单收起）→ 按顺序用道具（冰冻→瞄准）"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 323.3,
+                                      "y": 376.7,
+                                      "unit": "logical",
+                                      "_comment": "冰冻 7P logical(323.3,376.7)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.8
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 362.3,
+                                      "y": 380.0,
+                                      "unit": "logical",
+                                      "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.8
                                     }
-                                  ]
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房后未确认回渔场桌面（未识别到自动开炮/炮台升级）→ 跳过道具，交主状态机继续收尾"
+                                    }
+                                  ],
+                                  "_comment": "问题159：先确认菜单已收起，再在新鲜帧里确认渔场 HUD，避免把“菜单展开但 HUD 仍可见”误判成收尾干净"
                                 }
                               ],
-                              "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房收尾干净 → 按顺序用道具（冰冻→瞄准）"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 323.3,
-                                  "y": 376.7,
-                                  "unit": "logical",
-                                  "_comment": "冰冻 7P logical(323.3,376.7)"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.8
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 362.3,
-                                  "y": 380.0,
-                                  "unit": "logical",
-                                  "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.8
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房后8秒未确认回渔场桌面 → 跳过道具，交主状态机继续收尾"
-                                }
-                              ]
+                              "_comment": "问题159：用新鲜 OCR 复查菜单是否真的收起；不靠 HUD 词语代替菜单状态"
                             }
                           ],
                           "else": [],
@@ -59192,7 +59320,6 @@
                     {
                       "state": "popup",
                       "words": [
-                        "点券",
                         "免费赠送",
                         "超值返还",
                         "豪礼",
@@ -62395,7 +62522,6 @@
                     {
                       "state": "popup",
                       "words": [
-                        "点券",
                         "免费赠送",
                         "超值返还",
                         "豪礼",
@@ -65087,6 +65213,30 @@
                               "_comment": "上限换房 30 秒冷却，对齐旧 fish_idle ROOM_SWITCH_COOLDOWN=30"
                             },
                             {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "上限"
+                                ],
+                                "refresh": false,
+                                "varName": "上限提示原文"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房触发原文：${var:上限提示原文}"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "问题159日志：同一帧回查上限命中原文，分清是个人子弹上限还是别的上限提示"
+                            },
+                            {
                               "type": "log",
                               "message": "画面出现「上限」提示 → 渔场内换房（30秒冷却）"
                             },
@@ -65104,6 +65254,37 @@
                             {
                               "type": "sleep",
                               "seconds": 1.2
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "换房",
+                                  "现房",
+                                  "換房"
+                                ],
+                                "refresh": true,
+                                "varName": "换房OCR命中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房：菜单OCR命中「${var:换房OCR命中}」→ 点固定落点 (630.3,113.2)"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "换房：菜单OCR未见换房词（可能未展开/被合并）→ 仍按固定落点 (630.3,113.2) 兜底"
+                                }
+                              ],
+                              "_comment": "问题159日志：先刷一帧确认菜单是否真展开并记录 OCR 原文，不改点击坐标"
                             },
                             {
                               "type": "log",
@@ -65137,8 +65318,9 @@
                             },
                             {
                               "type": "while",
-                              "timeout": 3.5,
-                              "interval": 1.1,
+                              "name": "换房-收菜单",
+                              "timeout": 10,
+                              "interval": 1.0,
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
@@ -65150,7 +65332,8 @@
                                   "退出",
                                   "返出"
                                 ],
-                                "refresh": true
+                                "refresh": true,
+                                "varName": "菜单残留原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -65160,21 +65343,55 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "换房：收起菜单后复查仍有残留 → 补点箭头收起"
+                                  "message": "换房收尾：顶部菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 补点箭头收起"
                                 },
                                 {
                                   "type": "tap",
                                   "x": 711.0,
                                   "y": 102.1,
-                                  "unit": "logical",
-                                  "_comment": "7P logical 右侧箭头(644,92.5)*1.104"
+                                  "unit": "logical"
                                 },
                                 {
                                   "type": "sleep",
                                   "seconds": 1.2
                                 }
                               ],
-                              "_comment": "仅在 OCR 仍见菜单专属词时补点箭头，避免把已收起菜单重新呼出"
+                              "_comment": "问题159：以菜单词命中为循环条件（refresh:true），不再用 HUD 词语代替菜单检查；timeout 10 覆盖 2~3 轮 OCR 耗时"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "绑定领奖",
+                                  "绑定手机号",
+                                  "获得额外奖励"
+                                ],
+                                "refresh": false
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 596.3,
+                                  "y": 83.3,
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "菜单收完后顺带处理换房常见的绑定推广窗；不命中不动"
                             },
                             {
                               "type": "condition",
@@ -65189,7 +65406,8 @@
                                   "退出",
                                   "返出"
                                 ],
-                                "refresh": false
+                                "refresh": true,
+                                "varName": "菜单残留原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -65199,46 +65417,17 @@
                               "actions": [
                                 {
                                   "type": "log",
-                                  "message": "换房：菜单仍残留，交主状态机继续收尾"
+                                  "message": "换房收尾：10秒后菜单仍残留（OCR命中「${var:菜单残留原文}」）→ 本轮不用道具，交主状态机继续收尾"
                                 }
                               ],
                               "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房：菜单已收起"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "while",
-                              "timeout": 8,
-                              "interval": 1.0,
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": true
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": false
-                              },
-                              "actions": [
                                 {
                                   "type": "condition",
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
-                                      "图鉴",
-                                      "设置",
-                                      "换房",
-                                      "现房",
-                                      "換房",
-                                      "退出",
-                                      "返出"
+                                      "自动开炮",
+                                      "炮台升级"
                                     ],
                                     "refresh": false
                                   },
@@ -65249,31 +65438,15 @@
                                   },
                                   "actions": [
                                     {
-                                      "type": "log",
-                                      "message": "换房收尾：菜单残留 → 点箭头收起"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 711.0,
-                                      "y": 102.1,
-                                      "unit": "logical"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    }
-                                  ],
-                                  "else": [
-                                    {
                                       "type": "condition",
                                       "probe": {
                                         "type": "ocrFind",
                                         "words": [
-                                          "绑定领奖",
-                                          "绑定手机号",
-                                          "获得额外奖励"
+                                          "个人子弹数量已达到上限",
+                                          "子弹数量已达到上限"
                                         ],
-                                        "refresh": false
+                                        "refresh": false,
+                                        "varName": "换房后上限原文"
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -65283,80 +65456,49 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "换房收尾：绑定推广窗 → 点白叉 (596.3,83.3)"
-                                        },
-                                        {
-                                          "type": "tap",
-                                          "x": 596.3,
-                                          "y": 83.3,
-                                          "unit": "logical"
-                                        },
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.2
+                                          "message": "换房收尾：菜单已收起，但仍见「${var:换房后上限原文}」提示（可能是toast残留或换房未生效，交30秒冷却后再判）"
                                         }
                                       ],
-                                      "else": [
-                                        {
-                                          "type": "sleep",
-                                          "seconds": 1.0
-                                        }
-                                      ]
+                                      "else": [],
+                                      "_comment": "问题159日志：换房后仍见上限提示只记日志不改流程，供下一轮日志判断换房是否真生效"
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "换房收尾干净（已确认菜单收起）→ 按顺序用道具（冰冻→瞄准）"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 323.3,
+                                      "y": 376.7,
+                                      "unit": "logical",
+                                      "_comment": "冰冻 7P logical(323.3,376.7)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.8
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 362.3,
+                                      "y": 380.0,
+                                      "unit": "logical",
+                                      "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.8
                                     }
-                                  ]
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "换房后未确认回渔场桌面（未识别到自动开炮/炮台升级）→ 跳过道具，交主状态机继续收尾"
+                                    }
+                                  ],
+                                  "_comment": "问题159：先确认菜单已收起，再在新鲜帧里确认渔场 HUD，避免把“菜单展开但 HUD 仍可见”误判成收尾干净"
                                 }
                               ],
-                              "_comment": "换房后最多8秒剥窗/收菜单，直到看到渔场HUD强锚点"
-                            },
-                            {
-                              "type": "condition",
-                              "probe": {
-                                "type": "ocrFind",
-                                "words": [
-                                  "自动开炮",
-                                  "炮台升级"
-                                ],
-                                "refresh": false
-                              },
-                              "condition": {
-                                "op": "equals",
-                                "field": "hit",
-                                "equals": true
-                              },
-                              "actions": [
-                                {
-                                  "type": "log",
-                                  "message": "换房收尾干净 → 按顺序用道具（冰冻→瞄准）"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 323.3,
-                                  "y": 376.7,
-                                  "unit": "logical",
-                                  "_comment": "冰冻 7P logical(323.3,376.7)"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.8
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 362.3,
-                                  "y": 380.0,
-                                  "unit": "logical",
-                                  "_comment": "瞄准/锁定 7P logical(362.3,380.0)"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.8
-                                }
-                              ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "换房后8秒未确认回渔场桌面 → 跳过道具，交主状态机继续收尾"
-                                }
-                              ]
+                              "_comment": "问题159：用新鲜 OCR 复查菜单是否真的收起；不靠 HUD 词语代替菜单状态"
                             }
                           ],
                           "else": [],
@@ -66790,7 +66932,6 @@
                     {
                       "state": "popup",
                       "words": [
-                        "点券",
                         "免费赠送",
                         "超值返还",
                         "豪礼",

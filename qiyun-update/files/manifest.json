@@ -1,18 +1,18 @@
 {
-  "version": "20261226-wheelclose1",
-  "published_at": "2026-12-26 15:16:08",
+  "version": "20261226-autoupdate159",
+  "published_at": "2026-12-26 15:44:04",
   "files": {
     "master.json": {
-      "md5": "bb1a3eaae525b5f81a729deb89399409",
-      "size": 4853504,
+      "md5": "8a274e9cd72e502fee0319ce8f5d7599",
+      "size": 4864166,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-bb1a3eaae525b5f8.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-8a274e9cd72e502f.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-10.deb",
-    "deb_md5": "ab5ef0b34f646c9243a5feb9b7b8ec74",
-    "app_version": "1.0-1-40-10"
+    "deb_slot": "qiyun-1.0-1-40-11.deb",
+    "deb_md5": "fa643082596351dc75b71f532d7083b6",
+    "app_version": "1.0-1-40-11"
   }
 }
