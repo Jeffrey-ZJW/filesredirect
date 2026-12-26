@@ -53561,6 +53561,169 @@
                       "_comment": "换票时间首次记为注册给票时刻(seed 毫秒戳)；下次登录按此判断是否满 100000 秒"
                     },
                     {
+                      "type": "condition",
+                      "probe": {
+                        "type": "http",
+                        "method": "POST",
+                        "url": "http://113.47.10.70:8091/sjk/add_newcsh",
+                        "headers": {
+                          "Content-Type": "application/json"
+                        },
+                        "body": {
+                          "appid": "${var:当前账号}",
+                          "account": "${var:手机号}",
+                          "sms": "",
+                          "phonepass": "",
+                          "password": "",
+                          "nickname": "${var:昵称}",
+                          "refreshtoken": "${var:refreshtoken}",
+                          "token": "${var:token}",
+                          "openid": "${var:openid}",
+                          "seed": "${var:seed}",
+                          "device_name": "${var:手机名}",
+                          "fetched": "0"
+                        },
+                        "timeout": 8,
+                        "_comment": "上传 NEWCSH 初始号库备份：字段对齐按键精灵 add_newcsh，带 device_name=手机名"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "text",
+                        "equals": "ok"
+                      },
+                      "actions": [
+                        {
+                          "type": "setVar",
+                          "name": "NEWCSH上传结果",
+                          "value": "ok"
+                        },
+                        {
+                          "type": "log",
+                          "message": "✅ 新注册账号已上传 NEWCSH 备份：${var:当前账号}（设备 ${var:手机名}，seed ${var:seed}）；本地行保留继续养号"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⚠️ NEWCSH 第1次上传未回 ok，2秒后重试：${var:当前账号}"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 2
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "POST",
+                            "url": "http://113.47.10.70:8091/sjk/add_newcsh",
+                            "headers": {
+                              "Content-Type": "application/json"
+                            },
+                            "body": {
+                              "appid": "${var:当前账号}",
+                              "account": "${var:手机号}",
+                              "sms": "",
+                              "phonepass": "",
+                              "password": "",
+                              "nickname": "${var:昵称}",
+                              "refreshtoken": "${var:refreshtoken}",
+                              "token": "${var:token}",
+                              "openid": "${var:openid}",
+                              "seed": "${var:seed}",
+                              "device_name": "${var:手机名}",
+                              "fetched": "0"
+                            },
+                            "timeout": 8,
+                            "_comment": "上传 NEWCSH 初始号库备份：字段对齐按键精灵 add_newcsh，带 device_name=手机名"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "text",
+                            "equals": "ok"
+                          },
+                          "actions": [
+                            {
+                              "type": "setVar",
+                              "name": "NEWCSH上传结果",
+                              "value": "ok"
+                            },
+                            {
+                              "type": "log",
+                              "message": "✅ 新注册账号已上传 NEWCSH 备份：${var:当前账号}（设备 ${var:手机名}，seed ${var:seed}）；本地行保留继续养号"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⚠️ NEWCSH 第2次上传未回 ok，2秒后重试：${var:当前账号}"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "POST",
+                                "url": "http://113.47.10.70:8091/sjk/add_newcsh",
+                                "headers": {
+                                  "Content-Type": "application/json"
+                                },
+                                "body": {
+                                  "appid": "${var:当前账号}",
+                                  "account": "${var:手机号}",
+                                  "sms": "",
+                                  "phonepass": "",
+                                  "password": "",
+                                  "nickname": "${var:昵称}",
+                                  "refreshtoken": "${var:refreshtoken}",
+                                  "token": "${var:token}",
+                                  "openid": "${var:openid}",
+                                  "seed": "${var:seed}",
+                                  "device_name": "${var:手机名}",
+                                  "fetched": "0"
+                                },
+                                "timeout": 8,
+                                "_comment": "上传 NEWCSH 初始号库备份：字段对齐按键精灵 add_newcsh，带 device_name=手机名"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "text",
+                                "equals": "ok"
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "NEWCSH上传结果",
+                                  "value": "ok"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "✅ 新注册账号已上传 NEWCSH 备份：${var:当前账号}（设备 ${var:手机名}，seed ${var:seed}）；本地行保留继续养号"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "setVar",
+                                  "name": "NEWCSH上传结果",
+                                  "value": "failed"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "❌ NEWCSH 三次上传未回 ok，已保留本地账号行继续养号：${var:当前账号}（设备 ${var:手机名}）"
+                                }
+                              ],
+                              "_comment": "问题164：注册写入本地库后同步 NEWCSH 备份（第3次尝试）"
+                            }
+                          ],
+                          "_comment": "问题164：注册写入本地库后同步 NEWCSH 备份（第2次尝试）"
+                        }
+                      ],
+                      "_comment": "问题164：注册写入本地库后同步 NEWCSH 备份（第1次尝试）"
+                    },
+                    {
                       "type": "setVar",
                       "name": "fromRegister",
                       "value": "1",
