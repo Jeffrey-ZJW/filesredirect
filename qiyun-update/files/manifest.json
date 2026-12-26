@@ -1,13 +1,13 @@
 {
-  "version": "20261226-fix169-shop",
-  "published_at": "2026-12-27 00:02:51",
-  "published_epoch": 1798300971,
+  "version": "20261227-fix170-bark",
+  "published_at": "2026-12-27 00:19:22",
+  "published_epoch": 1798301962,
   "files": {
     "master.json": {
-      "md5": "f2226d1807a4d615155a08d5a180b06a",
-      "size": 4997529,
+      "md5": "74c8aa63e6e192e55c1f6d29cdfc179e",
+      "size": 4998271,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-f2226d1807a4d615.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-74c8aa63e6e192e5.json"
     }
   },
   "app": {

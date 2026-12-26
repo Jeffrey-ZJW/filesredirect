@@ -3265,7 +3265,7 @@
                                 "level": "critical",
                                 "timeout": 10,
                                 "varName": "封号Bark结果",
-                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                               },
                               "condition": {
                                 "op": "equals",
@@ -6173,7 +6173,7 @@
                                 "level": "critical",
                                 "timeout": 10,
                                 "varName": "封号Bark结果",
-                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                               },
                               "condition": {
                                 "op": "equals",
@@ -9400,7 +9400,7 @@
                                 "level": "critical",
                                 "timeout": 10,
                                 "varName": "封号Bark结果",
-                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                               },
                               "condition": {
                                 "op": "equals",
@@ -14187,7 +14187,7 @@
                                 "level": "critical",
                                 "timeout": 10,
                                 "varName": "封号Bark结果",
-                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                               },
                               "condition": {
                                 "op": "equals",
@@ -17413,7 +17413,7 @@
                                 "level": "critical",
                                 "timeout": 10,
                                 "varName": "封号Bark结果",
-                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                               },
                               "condition": {
                                 "op": "equals",
@@ -51064,9 +51064,9 @@
                             "stones": "${var:强化石}",
                             "coins": "${var:金币}",
                             "sound": "alarm",
-                            "level": "critical",
+                            "level": "passive",
                             "varName": "Bark结果",
-                            "_comment": "原生中文Bark：账号----强化石:N----金币:X.XX万，原生格式化+URL编码（对齐fish_finish.py）"
+                            "_comment": "问题170：收尾上报改静音（Bark官方 level=passive，仅进通知列表、不响铃不亮屏；引擎固定拼 sound/level，空值会回落 alarm/critical，不能靠删字段）"
                           },
                           "condition": {
                             "op": "equals",
@@ -52137,7 +52137,7 @@
                             "level": "critical",
                             "timeout": 10,
                             "varName": "封号Bark结果",
-                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                           },
                           "condition": {
                             "op": "equals",
@@ -54810,7 +54810,7 @@
                             "level": "critical",
                             "timeout": 10,
                             "varName": "封号Bark结果",
-                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                           },
                           "condition": {
                             "op": "equals",
@@ -57982,7 +57982,7 @@
                             "level": "critical",
                             "timeout": 10,
                             "varName": "封号Bark结果",
-                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                           },
                           "condition": {
                             "op": "equals",
@@ -62771,7 +62771,7 @@
                             "level": "critical",
                             "timeout": 10,
                             "varName": "封号Bark结果",
-                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                           },
                           "condition": {
                             "op": "equals",
@@ -65942,7 +65942,7 @@
                             "level": "critical",
                             "timeout": 10,
                             "varName": "封号Bark结果",
-                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）；问题170核定为有声（sound=alarm&level=critical）"
                           },
                           "condition": {
                             "op": "equals",
@@ -99639,9 +99639,9 @@
                             "stones": "${var:强化石}",
                             "coins": "${var:金币}",
                             "sound": "alarm",
-                            "level": "critical",
+                            "level": "passive",
                             "varName": "Bark结果",
-                            "_comment": "原生中文Bark：账号----强化石:N----金币:X.XX万，原生格式化+URL编码（对齐fish_finish.py）"
+                            "_comment": "问题170：收尾上报改静音（Bark官方 level=passive，仅进通知列表、不响铃不亮屏；引擎固定拼 sound/level，空值会回落 alarm/critical，不能靠删字段）"
                           },
                           "condition": {
                             "op": "equals",
