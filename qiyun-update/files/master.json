@@ -367,6 +367,30 @@
         {
           "type": "log",
           "message": "✅ 启动自检通过：settings、captcha 9张模板、必要目录齐全（acc0.db 缺省时由 sqlCreate 自动新建）"
+        },
+        {
+          "type": "log",
+          "message": "启动设置：关闭自动亮度 → 亮度调到绝对最低 0.0 → 音量调到 0（仅启动时设置一次，后续保持）"
+        },
+        {
+          "type": "shell",
+          "cmd": "/usr/local/bin/qiyunsetup brightness-off 2>&1 || true",
+          "varName": "自动亮度关闭结果",
+          "_comment": "启动时关闭系统自动亮度（写法同手机设置 brightness-off）"
+        },
+        {
+          "type": "log",
+          "message": "启动设置：自动亮度关闭结果 → ${var:自动亮度关闭结果}"
+        },
+        {
+          "type": "setBrightness",
+          "level": 0.0,
+          "_comment": "仅启动时设置一次：屏幕亮度调到绝对最低（0.0，最低最低）"
+        },
+        {
+          "type": "setVolume",
+          "level": 0.0,
+          "_comment": "仅启动时设置一次：音量调到 0（静音）"
         }
       ],
       "_comment": "启动自检闸门：缺配置/验证码模板/目录时直接报出并停止；acc0.db 缺省由 while 头部 sqlCreate 自动新建"
@@ -1087,23 +1111,8 @@
                   "_comment": "断点续跑：保持不息屏"
                 },
                 {
-                  "type": "setVolume",
-                  "level": 0.0,
-                  "_comment": "断点续跑：先静音"
-                },
-                {
-                  "type": "setBrightness",
-                  "level": 1.0,
-                  "_comment": "断点续跑：先调亮屏幕"
-                },
-                {
                   "type": "unlock",
                   "_comment": "断点续跑：亮屏解锁（不重启 SpringBoard、不杀游戏）"
-                },
-                {
-                  "type": "setBrightness",
-                  "level": 0.0,
-                  "_comment": "断点续跑：解锁后降到绝对最低亮度（0.0）"
                 },
                 {
                   "type": "sleep",
@@ -1118,21 +1127,11 @@
               "else": [
                 {
                   "type": "log",
-                  "message": "准备：禁止息屏、最低亮度、静音、关闭游戏"
+                  "message": "准备：禁止息屏、关闭游戏"
                 },
                 {
                   "type": "setIdleTimer",
                   "enabled": true
-                },
-                {
-                  "type": "setBrightness",
-                  "level": 0.0,
-                  "_comment": "屏幕亮度调到绝对最低（0.0，最低最低）"
-                },
-                {
-                  "type": "setVolume",
-                  "level": 0.0,
-                  "_comment": "音量调到 0（静音）"
                 },
                 {
                   "type": "killApp",
@@ -49625,22 +49624,12 @@
             },
             {
               "type": "log",
-              "message": "准备：禁止息屏、最低亮度、静音、关闭游戏"
+              "message": "准备：禁止息屏、关闭游戏"
             },
             {
               "type": "setIdleTimer",
               "enabled": true,
               "_comment": "禁止系统自动锁屏、息屏"
-            },
-            {
-              "type": "setBrightness",
-              "level": 0.0,
-              "_comment": "屏幕亮度调到绝对最低（0.0，最低最低）"
-            },
-            {
-              "type": "setVolume",
-              "level": 0.0,
-              "_comment": "音量调到 0（静音）"
             },
             {
               "type": "killApp",
