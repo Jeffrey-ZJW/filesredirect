@@ -37501,7 +37501,8 @@
                             "深海探宝",
                             "获取经验",
                             "购买等级",
-                            "解锁至尊奖励"
+                            "解锁至尊奖励",
+                            "资源加载中"
                           ],
                           "actions": [
                             {
@@ -37509,11 +37510,10 @@
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
-                                  "获取经验",
-                                  "购买等级",
-                                  "解锁至尊奖励"
+                                  "资源加载中"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "varName": "聊斋等页加载中原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -37522,45 +37522,41 @@
                               },
                               "actions": [
                                 {
-                                  "type": "log",
-                                  "message": "【聊斋入口】点图标落到等级奖励页（见获取经验/购买等级/解锁至尊奖励）→ 点左上返回(20,30)回聊斋主页面"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 30,
-                                  "y": 25,
-                                  "unit": "logical",
-                                  "_comment": "聊斋等级页-返回主页面",
-                                  "channel": "both"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋妖王已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋宝库已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋妖窟已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋签到已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "聊斋_主页"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "sqlRow",
+                                    "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                    "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                    "params": [
+                                      "${var:聊斋等页开始}"
+                                    ],
+                                    "map": {
+                                      "waitMs": "聊斋等页等待Ms"
+                                    }
+                                  },
+                                  "condition": {
+                                    "op": "lessThan",
+                                    "field": "row.waitMs",
+                                    "equals": 60000
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【聊斋等页】OCR命中「${var:聊斋等页加载中原文}」且已等 ${var:聊斋等页等待Ms}ms (<60000ms) → 页面仍在加载，不点击不切流程，继续等下一帧"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【聊斋等页】OCR命中「${var:聊斋等页加载中原文}」但已等 ${var:聊斋等页等待Ms}ms (>=60000ms) → 加载超时，回 聊斋_入口 重试"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "聊斋_入口"
+                                    }
+                                  ],
+                                  "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
                                 }
                               ],
                               "else": [
@@ -37569,9 +37565,12 @@
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
-                                      "每周排名"
+                                      "获取经验",
+                                      "购买等级",
+                                      "解锁至尊奖励"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "varName": "聊斋等页等级页原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -37581,7 +37580,39 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "【聊斋入口】等页成功：锚点「每周排名」出现"
+                                      "message": "【聊斋入口】点图标落到等级奖励页（见获取经验/购买等级/解锁至尊奖励）→ 点左上返回(20,30)回聊斋主页面"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 30,
+                                      "y": 25,
+                                      "unit": "logical",
+                                      "_comment": "聊斋等级页-返回主页面",
+                                      "channel": "both"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋妖王已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋宝库已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋妖窟已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋签到已处理",
+                                      "value": "0"
                                     },
                                     {
                                       "type": "setVar",
@@ -37591,17 +37622,80 @@
                                   ],
                                   "else": [
                                     {
-                                      "type": "log",
-                                      "message": "【聊斋入口】点图标后目标页未出现（回大厅/还在网格）→ 回入口重试"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "聊斋_入口"
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "每周排名"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "【聊斋入口】等页成功：锚点「每周排名」出现"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_主页"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "【聊斋等页】本帧未见目标页锚点（每周排名/获取经验等），检查是否仍在加载与已等待时长"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "sqlRow",
+                                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                            "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                            "params": [
+                                              "${var:聊斋等页开始}"
+                                            ],
+                                            "map": {
+                                              "waitMs": "聊斋等页等待Ms"
+                                            }
+                                          },
+                                          "condition": {
+                                            "op": "lessThan",
+                                            "field": "row.waitMs",
+                                            "equals": 30000
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<30000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms (>=30000ms)仍未见目标页 → 回 聊斋_入口 重试"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "聊斋_入口"
+                                            }
+                                          ],
+                                          "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
+                                        }
+                                      ],
+                                      "_comment": "问题160：原单帧失败回退改为加载中/30s容忍后回退"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "保留问题143原有等级奖励页识别分支；仅补 varName 方便日志"
                                 }
-                              ]
+                              ],
+                              "_comment": "问题160：JP1 15:22:06 日志见「资源加载中...」，此时不能判失败回入口；同时设 60s 加载上限"
                             }
                           ]
                         },
@@ -37668,6 +37762,11 @@
                                       "seconds": 1.6
                                     },
                                     {
+                                      "type": "timestamp",
+                                      "name": "聊斋等页开始",
+                                      "_comment": "问题160：记录点击聊斋图标时刻(ms)，供 聊斋_等页 慢加载30s容忍判断"
+                                    },
+                                    {
                                       "type": "setVar",
                                       "name": "流程",
                                       "value": "聊斋_等页"
@@ -37714,24 +37813,54 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[检查] 【聊斋入口】网格未见目标「聊斋志异」，但见到网格锚点「深海探宝」→ 收网格并跳过到 捕鱼争霸_入口"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "捕鱼争霸_入口"
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "资源加载中"
+                                ],
+                                "refresh": false,
+                                "varName": "网格缺图标加载中原文"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "【聊斋入口】网格未见「聊斋志异」但 OCR 命中「${var:网格缺图标加载中原文}」→ 判定点击已触发加载，切回 聊斋_等页 继续等（不点活动/不跳过）"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "聊斋_等页"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[检查] 【聊斋入口】网格未见目标「聊斋志异」，但见到网格锚点「深海探宝」→ 收网格并跳过到 捕鱼争霸_入口"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 39,
+                                  "y": 111,
+                                  "unit": "logical",
+                                  "_comment": "关闭活动网格"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.35
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "捕鱼争霸_入口"
+                                }
+                              ],
+                              "_comment": "问题160：加载中时不能把流程跳去 捕鱼争霸_入口，否则聊斋页加载出来后 flow 错位空等"
                             }
                           ]
                         },
@@ -48869,6 +48998,45 @@
                               "seconds": 1.2
                             }
                           ]
+                        },
+                        {
+                          "state": "聊斋_误入恢复",
+                          "flow": "捕鱼争霸_入口",
+                          "words": [
+                            "每周排名"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【恢复】当前流程=捕鱼争霸_入口，但 OCR 见聊斋主页锚点「每周排名」→ 判定流程错位，纠正为 聊斋_主页（不点击）"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋妖王已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋宝库已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋妖窟已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋签到已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "聊斋_主页"
+                            }
+                          ],
+                          "_comment": "问题160：JP1 15:22:44 聊斋主页已出现但 flow=捕鱼争霸_入口，原状态机无命中组干等30分钟；本组兜底纠偏"
                         }
                       ],
                       "default": [
@@ -84767,7 +84935,8 @@
                             "深海探宝",
                             "获取经验",
                             "购买等级",
-                            "解锁至尊奖励"
+                            "解锁至尊奖励",
+                            "资源加载中"
                           ],
                           "actions": [
                             {
@@ -84775,11 +84944,10 @@
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
-                                  "获取经验",
-                                  "购买等级",
-                                  "解锁至尊奖励"
+                                  "资源加载中"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "varName": "聊斋等页加载中原文"
                               },
                               "condition": {
                                 "op": "equals",
@@ -84788,45 +84956,41 @@
                               },
                               "actions": [
                                 {
-                                  "type": "log",
-                                  "message": "【聊斋入口】点图标落到等级奖励页（见获取经验/购买等级/解锁至尊奖励）→ 点左上返回(20,30)回聊斋主页面"
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 30,
-                                  "y": 25,
-                                  "unit": "logical",
-                                  "_comment": "聊斋等级页-返回主页面",
-                                  "channel": "both"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋妖王已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋宝库已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋妖窟已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "聊斋签到已处理",
-                                  "value": "0"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "聊斋_主页"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "sqlRow",
+                                    "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                    "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                    "params": [
+                                      "${var:聊斋等页开始}"
+                                    ],
+                                    "map": {
+                                      "waitMs": "聊斋等页等待Ms"
+                                    }
+                                  },
+                                  "condition": {
+                                    "op": "lessThan",
+                                    "field": "row.waitMs",
+                                    "equals": 60000
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【聊斋等页】OCR命中「${var:聊斋等页加载中原文}」且已等 ${var:聊斋等页等待Ms}ms (<60000ms) → 页面仍在加载，不点击不切流程，继续等下一帧"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【聊斋等页】OCR命中「${var:聊斋等页加载中原文}」但已等 ${var:聊斋等页等待Ms}ms (>=60000ms) → 加载超时，回 聊斋_入口 重试"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "聊斋_入口"
+                                    }
+                                  ],
+                                  "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
                                 }
                               ],
                               "else": [
@@ -84835,9 +84999,12 @@
                                   "probe": {
                                     "type": "ocrFind",
                                     "words": [
-                                      "每周排名"
+                                      "获取经验",
+                                      "购买等级",
+                                      "解锁至尊奖励"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "varName": "聊斋等页等级页原文"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -84847,7 +85014,39 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "【聊斋入口】等页成功：锚点「每周排名」出现"
+                                      "message": "【聊斋入口】点图标落到等级奖励页（见获取经验/购买等级/解锁至尊奖励）→ 点左上返回(20,30)回聊斋主页面"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "x": 30,
+                                      "y": 25,
+                                      "unit": "logical",
+                                      "_comment": "聊斋等级页-返回主页面",
+                                      "channel": "both"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 1.2
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋妖王已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋宝库已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋妖窟已处理",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋签到已处理",
+                                      "value": "0"
                                     },
                                     {
                                       "type": "setVar",
@@ -84857,17 +85056,80 @@
                                   ],
                                   "else": [
                                     {
-                                      "type": "log",
-                                      "message": "【聊斋入口】点图标后目标页未出现（回大厅/还在网格）→ 回入口重试"
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "聊斋_入口"
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "每周排名"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "【聊斋入口】等页成功：锚点「每周排名」出现"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_主页"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "【聊斋等页】本帧未见目标页锚点（每周排名/获取经验等），检查是否仍在加载与已等待时长"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "sqlRow",
+                                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                            "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                            "params": [
+                                              "${var:聊斋等页开始}"
+                                            ],
+                                            "map": {
+                                              "waitMs": "聊斋等页等待Ms"
+                                            }
+                                          },
+                                          "condition": {
+                                            "op": "lessThan",
+                                            "field": "row.waitMs",
+                                            "equals": 30000
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<30000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms (>=30000ms)仍未见目标页 → 回 聊斋_入口 重试"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "聊斋_入口"
+                                            }
+                                          ],
+                                          "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
+                                        }
+                                      ],
+                                      "_comment": "问题160：原单帧失败回退改为加载中/30s容忍后回退"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "保留问题143原有等级奖励页识别分支；仅补 varName 方便日志"
                                 }
-                              ]
+                              ],
+                              "_comment": "问题160：JP1 15:22:06 日志见「资源加载中...」，此时不能判失败回入口；同时设 60s 加载上限"
                             }
                           ]
                         },
@@ -84934,6 +85196,11 @@
                                       "seconds": 1.6
                                     },
                                     {
+                                      "type": "timestamp",
+                                      "name": "聊斋等页开始",
+                                      "_comment": "问题160：记录点击聊斋图标时刻(ms)，供 聊斋_等页 慢加载30s容忍判断"
+                                    },
+                                    {
                                       "type": "setVar",
                                       "name": "流程",
                                       "value": "聊斋_等页"
@@ -84980,24 +85247,54 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[检查] 【聊斋入口】网格未见目标「聊斋志异」，但见到网格锚点「深海探宝」→ 收网格并跳过到 捕鱼争霸_入口"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "捕鱼争霸_入口"
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "资源加载中"
+                                ],
+                                "refresh": false,
+                                "varName": "网格缺图标加载中原文"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "【聊斋入口】网格未见「聊斋志异」但 OCR 命中「${var:网格缺图标加载中原文}」→ 判定点击已触发加载，切回 聊斋_等页 继续等（不点活动/不跳过）"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "聊斋_等页"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[检查] 【聊斋入口】网格未见目标「聊斋志异」，但见到网格锚点「深海探宝」→ 收网格并跳过到 捕鱼争霸_入口"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 39,
+                                  "y": 111,
+                                  "unit": "logical",
+                                  "_comment": "关闭活动网格"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.35
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "捕鱼争霸_入口"
+                                }
+                              ],
+                              "_comment": "问题160：加载中时不能把流程跳去 捕鱼争霸_入口，否则聊斋页加载出来后 flow 错位空等"
                             }
                           ]
                         },
@@ -96135,6 +96432,45 @@
                               "seconds": 1.2
                             }
                           ]
+                        },
+                        {
+                          "state": "聊斋_误入恢复",
+                          "flow": "捕鱼争霸_入口",
+                          "words": [
+                            "每周排名"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【恢复】当前流程=捕鱼争霸_入口，但 OCR 见聊斋主页锚点「每周排名」→ 判定流程错位，纠正为 聊斋_主页（不点击）"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋妖王已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋宝库已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋妖窟已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "聊斋签到已处理",
+                              "value": "0"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "聊斋_主页"
+                            }
+                          ],
+                          "_comment": "问题160：JP1 15:22:44 聊斋主页已出现但 flow=捕鱼争霸_入口，原状态机无命中组干等30分钟；本组兜底纠偏"
                         }
                       ],
                       "default": [
