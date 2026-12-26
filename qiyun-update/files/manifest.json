@@ -1,13 +1,13 @@
 {
-  "version": "20261226-fix161-restart",
-  "published_at": "2026-12-26 16:30:24",
-  "published_epoch": 1798273824,
+  "version": "20261226-fix163-popup",
+  "published_at": "2026-12-26 19:52:04",
+  "published_epoch": 1798285924,
   "files": {
     "master.json": {
-      "md5": "6802ac9e18181bdd8ce29b18addc1942",
-      "size": 4885074,
+      "md5": "dbe2e0e8865924ae6a447f71bb81e4c8",
+      "size": 4900740,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-6802ac9e18181bdd.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-dbe2e0e8865924ae.json"
     }
   },
   "app": {
