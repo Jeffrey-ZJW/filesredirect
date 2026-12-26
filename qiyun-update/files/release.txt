@@ -1,4 +1,4 @@
-version=20261226-switchoff2
-master_md5=c0ebc044720ba8061c3992146eed1390
-master_size=4832872
-master_file=master-c0ebc044720ba806.json
+version=20261226-switchoff3
+master_md5=6e6b166604f9333fd98374d0edff177a
+master_size=4832847
+master_file=master-6e6b166604f9333f.json

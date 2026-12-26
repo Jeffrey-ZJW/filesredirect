@@ -1102,8 +1102,8 @@
                 },
                 {
                   "type": "setBrightness",
-                  "level": 0.15,
-                  "_comment": "断点续跑：解锁后降到可见低亮度（0.15）"
+                  "level": 0.0,
+                  "_comment": "断点续跑：解锁后降到绝对最低亮度（0.0）"
                 },
                 {
                   "type": "sleep",
@@ -1126,8 +1126,8 @@
                 },
                 {
                   "type": "setBrightness",
-                  "level": 0.15,
-                  "_comment": "屏幕亮度调到可见低亮度（0.15，原0会背光全黑）"
+                  "level": 0.0,
+                  "_comment": "屏幕亮度调到绝对最低（0.0，最低最低）"
                 },
                 {
                   "type": "setVolume",
@@ -49634,8 +49634,8 @@
             },
             {
               "type": "setBrightness",
-              "level": 0.15,
-              "_comment": "屏幕亮度调到可见低亮度（0.15，原0会背光全黑）"
+              "level": 0.0,
+              "_comment": "屏幕亮度调到绝对最低（0.0，最低最低）"
             },
             {
               "type": "setVolume",
