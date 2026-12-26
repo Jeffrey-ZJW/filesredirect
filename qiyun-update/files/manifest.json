@@ -1,13 +1,13 @@
 {
-  "version": "20261226-fix164-newcsh",
-  "published_at": "2026-12-26 20:33:57",
-  "published_epoch": 1798288437,
+  "version": "20261226-fix165-liaozhai",
+  "published_at": "2026-12-26 21:08:01",
+  "published_epoch": 1798290481,
   "files": {
     "master.json": {
-      "md5": "e35d984bc87bb5e94d423a6dd6acade6",
-      "size": 4909155,
+      "md5": "bb0fe89f80677c656ccb0b4a493c9a6f",
+      "size": 4920127,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e35d984bc87bb5e9.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-bb0fe89f80677c65.json"
     }
   },
   "app": {
