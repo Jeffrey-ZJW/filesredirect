@@ -1,7 +1,7 @@
 {
-  "version": "20261226-fix160-liaozhai-log",
-  "published_at": "2026-12-26 16:11:07",
-  "published_epoch": 1798272667,
+  "version": "20261226-fix161-restart",
+  "published_at": "2026-12-26 16:30:24",
+  "published_epoch": 1798273824,
   "files": {
     "master.json": {
       "md5": "6802ac9e18181bdd8ce29b18addc1942",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-12.deb",
-    "deb_md5": "98abbdc6309e798f61f37d5623e44507",
-    "app_version": "1.0-1-40-12"
+    "deb_slot": "qiyun-1.0-1-40-13.deb",
+    "deb_md5": "11b2e3a07d21e6762326d9dd72c73eaa",
+    "app_version": "1.0-1-40-13"
   }
 }
