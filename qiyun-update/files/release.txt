@@ -1,4 +1,4 @@
-version=20261226-fix166-mail
-master_md5=7e37cefcb4c6b204203904570bb3b24e
-master_size=4924913
-master_file=master-7e37cefcb4c6b204.json
+version=20261226-fix167-reconnect
+master_md5=cbcdd1ed54987b6fa6ea82ecf5c8d77a
+master_size=4986295
+master_file=master-cbcdd1ed54987b6f.json

@@ -3459,7 +3459,11 @@
                             "重新登录",
                             "登录失效",
                             "超时",
-                            "超時"
+                            "超時",
+                            "网络信号不佳",
+                            "尝试重新连接",
+                            "重新连接游戏",
+                            "重新连接"
                           ],
                           "actions": [
                             {
@@ -6307,7 +6311,11 @@
                             "重新登录",
                             "登录失效",
                             "超时",
-                            "超時"
+                            "超時",
+                            "网络信号不佳",
+                            "尝试重新连接",
+                            "重新连接游戏",
+                            "重新连接"
                           ],
                           "actions": [
                             {
@@ -9702,7 +9710,11 @@
                             "重新登录",
                             "登录失效",
                             "超时",
-                            "超時"
+                            "超時",
+                            "网络信号不佳",
+                            "尝试重新连接",
+                            "重新连接游戏",
+                            "重新连接"
                           ],
                           "actions": [
                             {
@@ -12852,6 +12864,304 @@
                           "_comment": "红包能量已满：#10"
                         },
                         {
+                          "state": "hangHall",
+                          "words": [
+                            "捕鱼秘境",
+                            "山海异兽",
+                            "时空乱斗",
+                            "青丘猎场"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线恢复前先抬手停炮：仅当打炮手指还按着才 touchUp"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 挂机画面已掉回大厅 → 停炮，重新点经典渔场找哪吒闹海"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "哪吒"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 478,
+                              "y": 145.3,
+                              "unit": "logical",
+                              "_comment": "实证安全固定点：竖屏raw805x1434/3=(478,145.3)，不依赖OCR是否认出经典渔场"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 3.0,
+                              "_comment": "点完经典渔场等切到列表页再让下一轮 OCR（原 1.0 太短会连点）"
+                            }
+                          ],
+                          "_comment": "问题167：挂机中途掉线/网络不稳定回大厅，停炮并重走经典渔场→场次列表；必须排在明日礼包前"
+                        },
+                        {
+                          "state": "hangArena",
+                          "words": [
+                            "哪吒闹海",
+                            "哪吒"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线到场次列表后点目标场次前先抬手停炮"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 已到场次列表 → 点哪吒闹海回场"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "哪吒"
+                            },
+                            {
+                              "type": "tap",
+                              "unit": "logical",
+                              "from": "ocr",
+                              "matchText": "哪吒闹海"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 3.0,
+                              "_comment": "点完哪吒闹海后进游戏慢，单独延时 3 秒（其他点击不加）"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "进渔场",
+                              "_comment": "场次列表/房内，渔场段"
+                            }
+                          ],
+                          "_comment": "问题167：挂机掉线重进时识别目标场次并点击"
+                        },
+                        {
+                          "state": "hangCarousel",
+                          "words": [
+                            "经典场",
+                            "限时渔场",
+                            "星空战纪",
+                            "福马贺岁"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线到轮播找场次前先抬手停炮"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 场次轮播页未看到哪吒闹海 → 向右滑动轮播找场次"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "哪吒"
+                            },
+                            {
+                              "type": "touchDown",
+                              "index": 0,
+                              "x": 200.0,
+                              "y": 210.0,
+                              "unit": "logical",
+                              "_comment": "问题32：经典场轮播右滑（手指左→右，把左侧场次卡拖进屏），只滑动不点击"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.08
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 290.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 380.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 470.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 560.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchUp",
+                              "index": 0,
+                              "x": 560.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2,
+                              "_comment": "等轮播停稳，下一轮OCR再看哪吒/龙女是否露出来"
+                            }
+                          ],
+                          "_comment": "问题167：挂机掉线重进时场次卡在屏外则右滑"
+                        },
+                        {
+                          "state": "hangInField",
+                          "words": [
+                            "自动开炮",
+                            "炮台升级"
+                          ],
+                          "notWords": [
+                            "捕鱼秘境",
+                            "经典渔场",
+                            "新手任务",
+                            "等待加入",
+                            "快速开始"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "挂机重进中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                        },
+                        {
                           "state": "tomorrowEntry",
                           "words": [
                             "明日礼包"
@@ -12976,7 +13286,7 @@
                       "type": "condition",
                       "probe": {
                         "type": "getVar",
-                        "name": "开炮按住"
+                        "name": "挂机重进中"
                       },
                       "condition": {
                         "op": "notEquals",
@@ -12985,122 +13295,17 @@
                       },
                       "actions": [
                         {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
-                          "map": {
-                            "sx": "开炮点X",
-                            "sy": "开炮点Y",
-                            "dur": "开炮段长"
-                          },
-                          "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
-                          "map": {
-                            "segEnd": "段结束"
-                          }
-                        },
-                        {
-                          "type": "touchDown",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "setVar",
-                          "name": "开炮按住",
-                          "value": "1"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
-                          "map": {
-                            "n": "开炮次数"
-                          }
-                        },
-                        {
-                          "type": "log",
-                          "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
-                        }
-                      ],
-                      "else": [
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
-                          "map": {
-                            "step": "开炮步"
-                          },
-                          "_comment": "步间隔 0.10~0.16 秒随机"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": "${var:开炮步}"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
-                          "map": {
-                            "mx": "开炮点X",
-                            "my": "开炮点Y"
-                          },
-                          "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
-                        },
-                        {
-                          "type": "touchMove",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
                           "type": "condition",
                           "probe": {
-                            "type": "sqlRow",
-                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                            "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                            "type": "getVar",
+                            "name": "开炮按住"
                           },
                           "condition": {
-                            "op": "lessThan",
-                            "field": "row.leftMs",
-                            "equals": 0
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "1"
                           },
                           "actions": [
-                            {
-                              "type": "touchUp",
-                              "index": 1,
-                              "x": "${var:开炮点X}",
-                              "y": "${var:开炮点Y}",
-                              "unit": "logical"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "开炮按住",
-                              "value": "0"
-                            },
-                            {
-                              "type": "sqlRow",
-                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
-                              "map": {
-                                "pause": "开炮歇"
-                              },
-                              "_comment": "段间抬手停顿 0.10~0.40 秒随机"
-                            },
-                            {
-                              "type": "log",
-                              "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": "${var:开炮歇}"
-                            },
                             {
                               "type": "sqlRow",
                               "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
@@ -13110,7 +13315,7 @@
                                 "sy": "开炮点Y",
                                 "dur": "开炮段长"
                               },
-                              "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                              "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
                             },
                             {
                               "type": "sqlRow",
@@ -13145,10 +13350,137 @@
                               "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
                             }
                           ],
-                          "else": []
+                          "else": [
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
+                              "map": {
+                                "step": "开炮步"
+                              },
+                              "_comment": "步间隔 0.10~0.16 秒随机"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": "${var:开炮步}"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
+                              "map": {
+                                "mx": "开炮点X",
+                                "my": "开炮点Y"
+                              },
+                              "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "sqlRow",
+                                "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                              },
+                              "condition": {
+                                "op": "lessThan",
+                                "field": "row.leftMs",
+                                "equals": 0
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
+                                  "map": {
+                                    "pause": "开炮歇"
+                                  },
+                                  "_comment": "段间抬手停顿 0.10~0.40 秒随机"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": "${var:开炮歇}"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
+                                  "map": {
+                                    "sx": "开炮点X",
+                                    "sy": "开炮点Y",
+                                    "dur": "开炮段长"
+                                  },
+                                  "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
+                                  "map": {
+                                    "segEnd": "段结束"
+                                  }
+                                },
+                                {
+                                  "type": "touchDown",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
+                                  "map": {
+                                    "n": "开炮次数"
+                                  }
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
                         }
                       ],
-                      "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
+                      "else": [
+                        {
+                          "type": "sleep",
+                          "seconds": 0.2,
+                          "_comment": "问题167：掉线重进期间暂停开炮，避免在大厅/加载页触屏乱拖"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进中暂停开炮；回场后由 hangInField 清标记恢复原开炮逻辑"
                     }
                   ]
                 },
@@ -13973,7 +14305,11 @@
                             "重新登录",
                             "登录失效",
                             "超时",
-                            "超時"
+                            "超時",
+                            "网络信号不佳",
+                            "尝试重新连接",
+                            "重新连接游戏",
+                            "重新连接"
                           ],
                           "actions": [
                             {
@@ -17367,7 +17703,11 @@
                             "重新登录",
                             "登录失效",
                             "超时",
-                            "超時"
+                            "超時",
+                            "网络信号不佳",
+                            "尝试重新连接",
+                            "重新连接游戏",
+                            "重新连接"
                           ],
                           "actions": [
                             {
@@ -20517,6 +20857,303 @@
                           "_comment": "红包能量已满：#10"
                         },
                         {
+                          "state": "hangHall",
+                          "words": [
+                            "捕鱼秘境",
+                            "山海异兽",
+                            "时空乱斗",
+                            "青丘猎场"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线恢复前先抬手停炮：仅当打炮手指还按着才 touchUp"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 挂机画面已掉回大厅 → 停炮，重新点经典渔场找龙女赐福"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "龙女"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 478,
+                              "y": 145.3,
+                              "unit": "logical",
+                              "_comment": "实证安全固定点：竖屏raw805x1434/3=(478,145.3)，不依赖OCR是否认出经典渔场"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 3.0,
+                              "_comment": "点完经典渔场等切到列表页再让下一轮 OCR（原 1.0 太短会连点）"
+                            }
+                          ],
+                          "_comment": "问题167：挂机中途掉线/网络不稳定回大厅，停炮并重走经典渔场→场次列表；必须排在明日礼包前"
+                        },
+                        {
+                          "state": "hangArena",
+                          "words": [
+                            "龙女赐福",
+                            "龙女"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线到场次列表后点目标场次前先抬手停炮"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 已到场次列表 → 点龙女赐福回场"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "龙女"
+                            },
+                            {
+                              "type": "tap",
+                              "unit": "logical",
+                              "from": "ocr",
+                              "matchText": "龙女赐福"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "进渔场",
+                              "_comment": "场次列表/房内，渔场段"
+                            }
+                          ],
+                          "_comment": "问题167：挂机掉线重进时识别目标场次并点击"
+                        },
+                        {
+                          "state": "hangCarousel",
+                          "words": [
+                            "经典场",
+                            "限时渔场",
+                            "星空战纪",
+                            "福马贺岁"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "开炮按住"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": [],
+                              "_comment": "挂机掉线到轮播找场次前先抬手停炮"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 场次轮播页未看到龙女赐福 → 向右滑动轮播找场次"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "1"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "目标场次",
+                              "value": "龙女"
+                            },
+                            {
+                              "type": "touchDown",
+                              "index": 0,
+                              "x": 200.0,
+                              "y": 210.0,
+                              "unit": "logical",
+                              "_comment": "问题32：经典场轮播右滑（手指左→右，把左侧场次卡拖进屏），只滑动不点击"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.08
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 290.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 380.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 470.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 0,
+                              "x": 560.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.055
+                            },
+                            {
+                              "type": "touchUp",
+                              "index": 0,
+                              "x": 560.0,
+                              "y": 210.0,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2,
+                              "_comment": "等轮播停稳，下一轮OCR再看哪吒/龙女是否露出来"
+                            }
+                          ],
+                          "_comment": "问题167：挂机掉线重进时场次卡在屏外则右滑"
+                        },
+                        {
+                          "state": "hangInField",
+                          "words": [
+                            "自动开炮",
+                            "炮台升级"
+                          ],
+                          "notWords": [
+                            "捕鱼秘境",
+                            "经典渔场",
+                            "新手任务",
+                            "等待加入",
+                            "快速开始"
+                          ],
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "挂机重进中"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "挂机重进中",
+                                  "value": "0"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                        },
+                        {
                           "state": "tomorrowEntry",
                           "words": [
                             "明日礼包"
@@ -20641,7 +21278,7 @@
                       "type": "condition",
                       "probe": {
                         "type": "getVar",
-                        "name": "开炮按住"
+                        "name": "挂机重进中"
                       },
                       "condition": {
                         "op": "notEquals",
@@ -20650,122 +21287,17 @@
                       },
                       "actions": [
                         {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
-                          "map": {
-                            "sx": "开炮点X",
-                            "sy": "开炮点Y",
-                            "dur": "开炮段长"
-                          },
-                          "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
-                          "map": {
-                            "segEnd": "段结束"
-                          }
-                        },
-                        {
-                          "type": "touchDown",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "setVar",
-                          "name": "开炮按住",
-                          "value": "1"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
-                          "map": {
-                            "n": "开炮次数"
-                          }
-                        },
-                        {
-                          "type": "log",
-                          "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
-                        }
-                      ],
-                      "else": [
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
-                          "map": {
-                            "step": "开炮步"
-                          },
-                          "_comment": "步间隔 0.10~0.16 秒随机"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": "${var:开炮步}"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
-                          "map": {
-                            "mx": "开炮点X",
-                            "my": "开炮点Y"
-                          },
-                          "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
-                        },
-                        {
-                          "type": "touchMove",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
                           "type": "condition",
                           "probe": {
-                            "type": "sqlRow",
-                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                            "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                            "type": "getVar",
+                            "name": "开炮按住"
                           },
                           "condition": {
-                            "op": "lessThan",
-                            "field": "row.leftMs",
-                            "equals": 0
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "1"
                           },
                           "actions": [
-                            {
-                              "type": "touchUp",
-                              "index": 1,
-                              "x": "${var:开炮点X}",
-                              "y": "${var:开炮点Y}",
-                              "unit": "logical"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "开炮按住",
-                              "value": "0"
-                            },
-                            {
-                              "type": "sqlRow",
-                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
-                              "map": {
-                                "pause": "开炮歇"
-                              },
-                              "_comment": "段间抬手停顿 0.10~0.40 秒随机"
-                            },
-                            {
-                              "type": "log",
-                              "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": "${var:开炮歇}"
-                            },
                             {
                               "type": "sqlRow",
                               "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
@@ -20775,7 +21307,7 @@
                                 "sy": "开炮点Y",
                                 "dur": "开炮段长"
                               },
-                              "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                              "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
                             },
                             {
                               "type": "sqlRow",
@@ -20810,10 +21342,137 @@
                               "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
                             }
                           ],
-                          "else": []
+                          "else": [
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
+                              "map": {
+                                "step": "开炮步"
+                              },
+                              "_comment": "步间隔 0.10~0.16 秒随机"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": "${var:开炮步}"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
+                              "map": {
+                                "mx": "开炮点X",
+                                "my": "开炮点Y"
+                              },
+                              "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
+                            },
+                            {
+                              "type": "touchMove",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "sqlRow",
+                                "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                              },
+                              "condition": {
+                                "op": "lessThan",
+                                "field": "row.leftMs",
+                                "equals": 0
+                              },
+                              "actions": [
+                                {
+                                  "type": "touchUp",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
+                                  "map": {
+                                    "pause": "开炮歇"
+                                  },
+                                  "_comment": "段间抬手停顿 0.10~0.40 秒随机"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": "${var:开炮歇}"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
+                                  "map": {
+                                    "sx": "开炮点X",
+                                    "sy": "开炮点Y",
+                                    "dur": "开炮段长"
+                                  },
+                                  "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
+                                  "map": {
+                                    "segEnd": "段结束"
+                                  }
+                                },
+                                {
+                                  "type": "touchDown",
+                                  "index": 1,
+                                  "x": "${var:开炮点X}",
+                                  "y": "${var:开炮点Y}",
+                                  "unit": "logical"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "开炮按住",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
+                                  "map": {
+                                    "n": "开炮次数"
+                                  }
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
+                                }
+                              ],
+                              "else": []
+                            }
+                          ],
+                          "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
                         }
                       ],
-                      "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
+                      "else": [
+                        {
+                          "type": "sleep",
+                          "seconds": 0.2,
+                          "_comment": "问题167：掉线重进期间暂停开炮，避免在大厅/加载页触屏乱拖"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进中暂停开炮；回场后由 hangInField 清标记恢复原开炮逻辑"
                     }
                   ]
                 },
@@ -51576,7 +52235,11 @@
                         "重新登录",
                         "登录失效",
                         "超时",
-                        "超時"
+                        "超時",
+                        "网络信号不佳",
+                        "尝试重新连接",
+                        "重新连接游戏",
+                        "重新连接"
                       ],
                       "actions": [
                         {
@@ -54245,7 +54908,11 @@
                         "重新登录",
                         "登录失效",
                         "超时",
-                        "超時"
+                        "超時",
+                        "网络信号不佳",
+                        "尝试重新连接",
+                        "重新连接游戏",
+                        "重新连接"
                       ],
                       "actions": [
                         {
@@ -57585,7 +58252,11 @@
                         "重新登录",
                         "登录失效",
                         "超时",
-                        "超時"
+                        "超時",
+                        "网络信号不佳",
+                        "尝试重新连接",
+                        "重新连接游戏",
+                        "重新连接"
                       ],
                       "actions": [
                         {
@@ -60789,6 +61460,304 @@
                       "_comment": "红包能量已满：#10"
                     },
                     {
+                      "state": "hangHall",
+                      "words": [
+                        "捕鱼秘境",
+                        "山海异兽",
+                        "时空乱斗",
+                        "青丘猎场"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线恢复前先抬手停炮：仅当打炮手指还按着才 touchUp"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 挂机画面已掉回大厅 → 停炮，重新点经典渔场找哪吒闹海"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "哪吒"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 478,
+                          "y": 145.3,
+                          "unit": "logical",
+                          "_comment": "实证安全固定点：竖屏raw805x1434/3=(478,145.3)，不依赖OCR是否认出经典渔场"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 3.0,
+                          "_comment": "点完经典渔场等切到列表页再让下一轮 OCR（原 1.0 太短会连点）"
+                        }
+                      ],
+                      "_comment": "问题167：挂机中途掉线/网络不稳定回大厅，停炮并重走经典渔场→场次列表；必须排在明日礼包前"
+                    },
+                    {
+                      "state": "hangArena",
+                      "words": [
+                        "哪吒闹海",
+                        "哪吒"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线到场次列表后点目标场次前先抬手停炮"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 已到场次列表 → 点哪吒闹海回场"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "哪吒"
+                        },
+                        {
+                          "type": "tap",
+                          "unit": "logical",
+                          "from": "ocr",
+                          "matchText": "哪吒闹海"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 3.0,
+                          "_comment": "点完哪吒闹海后进游戏慢，单独延时 3 秒（其他点击不加）"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "进渔场",
+                          "_comment": "场次列表/房内，渔场段"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进时识别目标场次并点击"
+                    },
+                    {
+                      "state": "hangCarousel",
+                      "words": [
+                        "经典场",
+                        "限时渔场",
+                        "星空战纪",
+                        "福马贺岁"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线到轮播找场次前先抬手停炮"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 场次轮播页未看到哪吒闹海 → 向右滑动轮播找场次"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "哪吒"
+                        },
+                        {
+                          "type": "touchDown",
+                          "index": 0,
+                          "x": 200.0,
+                          "y": 210.0,
+                          "unit": "logical",
+                          "_comment": "问题32：经典场轮播右滑（手指左→右，把左侧场次卡拖进屏），只滑动不点击"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.08
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 290.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 380.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 470.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 560.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchUp",
+                          "index": 0,
+                          "x": 560.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2,
+                          "_comment": "等轮播停稳，下一轮OCR再看哪吒/龙女是否露出来"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进时场次卡在屏外则右滑"
+                    },
+                    {
+                      "state": "hangInField",
+                      "words": [
+                        "自动开炮",
+                        "炮台升级"
+                      ],
+                      "notWords": [
+                        "捕鱼秘境",
+                        "经典渔场",
+                        "新手任务",
+                        "等待加入",
+                        "快速开始"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "挂机重进中"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 已重新进入哪吒闹海 → 清除重进标记，恢复正常开炮挂机"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "0"
+                            }
+                          ],
+                          "else": []
+                        }
+                      ],
+                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                    },
+                    {
                       "state": "tomorrowEntry",
                       "words": [
                         "明日礼包"
@@ -60913,7 +61882,7 @@
                   "type": "condition",
                   "probe": {
                     "type": "getVar",
-                    "name": "开炮按住"
+                    "name": "挂机重进中"
                   },
                   "condition": {
                     "op": "notEquals",
@@ -60922,122 +61891,17 @@
                   },
                   "actions": [
                     {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
-                      "map": {
-                        "sx": "开炮点X",
-                        "sy": "开炮点Y",
-                        "dur": "开炮段长"
-                      },
-                      "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
-                      "map": {
-                        "segEnd": "段结束"
-                      }
-                    },
-                    {
-                      "type": "touchDown",
-                      "index": 1,
-                      "x": "${var:开炮点X}",
-                      "y": "${var:开炮点Y}",
-                      "unit": "logical"
-                    },
-                    {
-                      "type": "setVar",
-                      "name": "开炮按住",
-                      "value": "1"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
-                      "map": {
-                        "n": "开炮次数"
-                      }
-                    },
-                    {
-                      "type": "log",
-                      "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
-                      "map": {
-                        "step": "开炮步"
-                      },
-                      "_comment": "步间隔 0.10~0.16 秒随机"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": "${var:开炮步}"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
-                      "map": {
-                        "mx": "开炮点X",
-                        "my": "开炮点Y"
-                      },
-                      "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
-                    },
-                    {
-                      "type": "touchMove",
-                      "index": 1,
-                      "x": "${var:开炮点X}",
-                      "y": "${var:开炮点Y}",
-                      "unit": "logical"
-                    },
-                    {
                       "type": "condition",
                       "probe": {
-                        "type": "sqlRow",
-                        "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                        "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                        "type": "getVar",
+                        "name": "开炮按住"
                       },
                       "condition": {
-                        "op": "lessThan",
-                        "field": "row.leftMs",
-                        "equals": 0
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "1"
                       },
                       "actions": [
-                        {
-                          "type": "touchUp",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "setVar",
-                          "name": "开炮按住",
-                          "value": "0"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
-                          "map": {
-                            "pause": "开炮歇"
-                          },
-                          "_comment": "段间抬手停顿 0.10~0.40 秒随机"
-                        },
-                        {
-                          "type": "log",
-                          "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": "${var:开炮歇}"
-                        },
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
@@ -61047,7 +61911,7 @@
                             "sy": "开炮点Y",
                             "dur": "开炮段长"
                           },
-                          "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                          "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
                         },
                         {
                           "type": "sqlRow",
@@ -61082,10 +61946,137 @@
                           "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
                         }
                       ],
-                      "else": []
+                      "else": [
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
+                          "map": {
+                            "step": "开炮步"
+                          },
+                          "_comment": "步间隔 0.10~0.16 秒随机"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": "${var:开炮步}"
+                        },
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
+                          "map": {
+                            "mx": "开炮点X",
+                            "my": "开炮点Y"
+                          },
+                          "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 1,
+                          "x": "${var:开炮点X}",
+                          "y": "${var:开炮点Y}",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "sqlRow",
+                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                            "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                          },
+                          "condition": {
+                            "op": "lessThan",
+                            "field": "row.leftMs",
+                            "equals": 0
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
+                              "map": {
+                                "pause": "开炮歇"
+                              },
+                              "_comment": "段间抬手停顿 0.10~0.40 秒随机"
+                            },
+                            {
+                              "type": "log",
+                              "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": "${var:开炮歇}"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
+                              "map": {
+                                "sx": "开炮点X",
+                                "sy": "开炮点Y",
+                                "dur": "开炮段长"
+                              },
+                              "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
+                              "map": {
+                                "segEnd": "段结束"
+                              }
+                            },
+                            {
+                              "type": "touchDown",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "1"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
+                              "map": {
+                                "n": "开炮次数"
+                              }
+                            },
+                            {
+                              "type": "log",
+                              "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
+                            }
+                          ],
+                          "else": []
+                        }
+                      ],
+                      "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
                     }
                   ],
-                  "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
+                  "else": [
+                    {
+                      "type": "sleep",
+                      "seconds": 0.2,
+                      "_comment": "问题167：掉线重进期间暂停开炮，避免在大厅/加载页触屏乱拖"
+                    }
+                  ],
+                  "_comment": "问题167：挂机掉线重进中暂停开炮；回场后由 hangInField 清标记恢复原开炮逻辑"
                 }
               ]
             },
@@ -61858,7 +62849,11 @@
                         "重新登录",
                         "登录失效",
                         "超时",
-                        "超時"
+                        "超時",
+                        "网络信号不佳",
+                        "尝试重新连接",
+                        "重新连接游戏",
+                        "重新连接"
                       ],
                       "actions": [
                         {
@@ -65197,7 +66192,11 @@
                         "重新登录",
                         "登录失效",
                         "超时",
-                        "超時"
+                        "超時",
+                        "网络信号不佳",
+                        "尝试重新连接",
+                        "重新连接游戏",
+                        "重新连接"
                       ],
                       "actions": [
                         {
@@ -68401,6 +69400,303 @@
                       "_comment": "红包能量已满：#10"
                     },
                     {
+                      "state": "hangHall",
+                      "words": [
+                        "捕鱼秘境",
+                        "山海异兽",
+                        "时空乱斗",
+                        "青丘猎场"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线恢复前先抬手停炮：仅当打炮手指还按着才 touchUp"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 挂机画面已掉回大厅 → 停炮，重新点经典渔场找龙女赐福"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "龙女"
+                        },
+                        {
+                          "type": "tap",
+                          "x": 478,
+                          "y": 145.3,
+                          "unit": "logical",
+                          "_comment": "实证安全固定点：竖屏raw805x1434/3=(478,145.3)，不依赖OCR是否认出经典渔场"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 3.0,
+                          "_comment": "点完经典渔场等切到列表页再让下一轮 OCR（原 1.0 太短会连点）"
+                        }
+                      ],
+                      "_comment": "问题167：挂机中途掉线/网络不稳定回大厅，停炮并重走经典渔场→场次列表；必须排在明日礼包前"
+                    },
+                    {
+                      "state": "hangArena",
+                      "words": [
+                        "龙女赐福",
+                        "龙女"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线到场次列表后点目标场次前先抬手停炮"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 已到场次列表 → 点龙女赐福回场"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "龙女"
+                        },
+                        {
+                          "type": "tap",
+                          "unit": "logical",
+                          "from": "ocr",
+                          "matchText": "龙女赐福"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.0
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "流程",
+                          "value": "进渔场",
+                          "_comment": "场次列表/房内，渔场段"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进时识别目标场次并点击"
+                    },
+                    {
+                      "state": "hangCarousel",
+                      "words": [
+                        "经典场",
+                        "限时渔场",
+                        "星空战纪",
+                        "福马贺岁"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "开炮按住"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            }
+                          ],
+                          "else": [],
+                          "_comment": "挂机掉线到轮播找场次前先抬手停炮"
+                        },
+                        {
+                          "type": "log",
+                          "message": "[掉线恢复] 场次轮播页未看到龙女赐福 → 向右滑动轮播找场次"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "挂机重进中",
+                          "value": "1"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "目标场次",
+                          "value": "龙女"
+                        },
+                        {
+                          "type": "touchDown",
+                          "index": 0,
+                          "x": 200.0,
+                          "y": 210.0,
+                          "unit": "logical",
+                          "_comment": "问题32：经典场轮播右滑（手指左→右，把左侧场次卡拖进屏），只滑动不点击"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.08
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 290.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 380.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 470.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 0,
+                          "x": 560.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.055
+                        },
+                        {
+                          "type": "touchUp",
+                          "index": 0,
+                          "x": 560.0,
+                          "y": 210.0,
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2,
+                          "_comment": "等轮播停稳，下一轮OCR再看哪吒/龙女是否露出来"
+                        }
+                      ],
+                      "_comment": "问题167：挂机掉线重进时场次卡在屏外则右滑"
+                    },
+                    {
+                      "state": "hangInField",
+                      "words": [
+                        "自动开炮",
+                        "炮台升级"
+                      ],
+                      "notWords": [
+                        "捕鱼秘境",
+                        "经典渔场",
+                        "新手任务",
+                        "等待加入",
+                        "快速开始"
+                      ],
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "挂机重进中"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "1"
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[掉线恢复] 已重新进入龙女赐福 → 清除重进标记，恢复正常开炮挂机"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "挂机重进中",
+                              "value": "0"
+                            }
+                          ],
+                          "else": []
+                        }
+                      ],
+                      "_comment": "问题167：场内确认已回原场次才清标记恢复开炮；正常挂机时无动作"
+                    },
+                    {
                       "state": "tomorrowEntry",
                       "words": [
                         "明日礼包"
@@ -68525,7 +69821,7 @@
                   "type": "condition",
                   "probe": {
                     "type": "getVar",
-                    "name": "开炮按住"
+                    "name": "挂机重进中"
                   },
                   "condition": {
                     "op": "notEquals",
@@ -68534,122 +69830,17 @@
                   },
                   "actions": [
                     {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
-                      "map": {
-                        "sx": "开炮点X",
-                        "sy": "开炮点Y",
-                        "dur": "开炮段长"
-                      },
-                      "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
-                      "map": {
-                        "segEnd": "段结束"
-                      }
-                    },
-                    {
-                      "type": "touchDown",
-                      "index": 1,
-                      "x": "${var:开炮点X}",
-                      "y": "${var:开炮点Y}",
-                      "unit": "logical"
-                    },
-                    {
-                      "type": "setVar",
-                      "name": "开炮按住",
-                      "value": "1"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
-                      "map": {
-                        "n": "开炮次数"
-                      }
-                    },
-                    {
-                      "type": "log",
-                      "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
-                      "map": {
-                        "step": "开炮步"
-                      },
-                      "_comment": "步间隔 0.10~0.16 秒随机"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": "${var:开炮步}"
-                    },
-                    {
-                      "type": "sqlRow",
-                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                      "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
-                      "map": {
-                        "mx": "开炮点X",
-                        "my": "开炮点Y"
-                      },
-                      "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
-                    },
-                    {
-                      "type": "touchMove",
-                      "index": 1,
-                      "x": "${var:开炮点X}",
-                      "y": "${var:开炮点Y}",
-                      "unit": "logical"
-                    },
-                    {
                       "type": "condition",
                       "probe": {
-                        "type": "sqlRow",
-                        "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                        "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                        "type": "getVar",
+                        "name": "开炮按住"
                       },
                       "condition": {
-                        "op": "lessThan",
-                        "field": "row.leftMs",
-                        "equals": 0
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "1"
                       },
                       "actions": [
-                        {
-                          "type": "touchUp",
-                          "index": 1,
-                          "x": "${var:开炮点X}",
-                          "y": "${var:开炮点Y}",
-                          "unit": "logical"
-                        },
-                        {
-                          "type": "setVar",
-                          "name": "开炮按住",
-                          "value": "0"
-                        },
-                        {
-                          "type": "sqlRow",
-                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                          "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
-                          "map": {
-                            "pause": "开炮歇"
-                          },
-                          "_comment": "段间抬手停顿 0.10~0.40 秒随机"
-                        },
-                        {
-                          "type": "log",
-                          "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": "${var:开炮歇}"
-                        },
                         {
                           "type": "sqlRow",
                           "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
@@ -68659,7 +69850,7 @@
                             "sy": "开炮点Y",
                             "dur": "开炮段长"
                           },
-                          "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                          "_comment": "开炮随机段：缩圈矩形(120,130)~(520,295) 内随机起点，段长 12~20 秒"
                         },
                         {
                           "type": "sqlRow",
@@ -68694,10 +69885,137 @@
                           "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
                         }
                       ],
-                      "else": []
+                      "else": [
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT 0.10 + ABS(RANDOM())%7 / 100.0 AS step",
+                          "map": {
+                            "step": "开炮步"
+                          },
+                          "_comment": "步间隔 0.10~0.16 秒随机"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": "${var:开炮步}"
+                        },
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT 240+ABS(RANDOM())%281 AS mx, 130+ABS(RANDOM())%166 AS my",
+                          "map": {
+                            "mx": "开炮点X",
+                            "my": "开炮点Y"
+                          },
+                          "_comment": "段内随机折点：仅按住不抬，touchMove 滑过去"
+                        },
+                        {
+                          "type": "touchMove",
+                          "index": 1,
+                          "x": "${var:开炮点X}",
+                          "y": "${var:开炮点Y}",
+                          "unit": "logical"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "sqlRow",
+                            "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                            "sql": "SELECT (CAST(${var:段结束} AS INTEGER) - strftime('%s','now')*1000) AS leftMs"
+                          },
+                          "condition": {
+                            "op": "lessThan",
+                            "field": "row.leftMs",
+                            "equals": 0
+                          },
+                          "actions": [
+                            {
+                              "type": "touchUp",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "0"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 0.10 + ABS(RANDOM())%4 / 10.0 AS pause",
+                              "map": {
+                                "pause": "开炮歇"
+                              },
+                              "_comment": "段间抬手停顿 0.10~0.40 秒随机"
+                            },
+                            {
+                              "type": "log",
+                              "message": "开炮第 ${var:开炮次数} 段结束（按住 ${var:开炮段长} 秒），抬手歇 ${var:开炮歇} 秒"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": "${var:开炮歇}"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT 240+ABS(RANDOM())%281 AS sx, 130+ABS(RANDOM())%166 AS sy, 12+ABS(RANDOM())%9 AS dur",
+                              "map": {
+                                "sx": "开炮点X",
+                                "sy": "开炮点Y",
+                                "dur": "开炮段长"
+                              },
+                              "_comment": "阀门续开：歇完立刻起下一段随机按压（不等 OCR，开炮不断档）"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT strftime('%s','now')*1000 + CAST(${var:开炮段长} AS INTEGER)*1000 AS segEnd",
+                              "map": {
+                                "segEnd": "段结束"
+                              }
+                            },
+                            {
+                              "type": "touchDown",
+                              "index": 1,
+                              "x": "${var:开炮点X}",
+                              "y": "${var:开炮点Y}",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "开炮按住",
+                              "value": "1"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT COALESCE(CAST(NULLIF('${var:开炮次数}','') AS INTEGER),0)+1 AS n",
+                              "map": {
+                                "n": "开炮次数"
+                              }
+                            },
+                            {
+                              "type": "log",
+                              "message": "开炮第 ${var:开炮次数} 段开始：按住 ${var:开炮段长} 秒，落点(${var:开炮点X},${var:开炮点Y})"
+                            }
+                          ],
+                          "else": []
+                        }
+                      ],
+                      "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
                     }
                   ],
-                  "_comment": "开炮阀门泵：按住持续开火（12~20 秒一段、段内随机折点滑动），段末抬手歇 0.1~0.4 秒后原地立刻重新按下起新段；OCR/弹窗核对都在按住期间并行完成，只有守卫命中要点击时才短暂抬手"
+                  "else": [
+                    {
+                      "type": "sleep",
+                      "seconds": 0.2,
+                      "_comment": "问题167：掉线重进期间暂停开炮，避免在大厅/加载页触屏乱拖"
+                    }
+                  ],
+                  "_comment": "问题167：挂机掉线重进中暂停开炮；回场后由 hangInField 清标记恢复原开炮逻辑"
                 }
               ]
             },
