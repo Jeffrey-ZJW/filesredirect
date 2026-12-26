@@ -1,18 +1,18 @@
 {
-  "version": "20261226-switchoff",
-  "published_at": "2026-12-26 12:52:08",
+  "version": "20261226-switchoff2",
+  "published_at": "2026-12-26 13:14:22",
   "files": {
     "master.json": {
-      "md5": "d542d9b0beba79b8c3ef32b3d08e9924",
-      "size": 4821914,
+      "md5": "c0ebc044720ba8061c3992146eed1390",
+      "size": 4832872,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d542d9b0beba79b8.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-c0ebc044720ba806.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-9.deb",
-    "deb_md5": "f18839cd3a1491807b59a75e3bd14e05",
-    "app_version": "1.0-1-40-9"
+    "deb_slot": "qiyun-1.0-1-40-10.deb",
+    "deb_md5": "ab5ef0b34f646c9243a5feb9b7b8ec74",
+    "app_version": "1.0-1-40-10"
   }
 }

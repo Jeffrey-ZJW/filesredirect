@@ -1,4 +1,4 @@
-version=1.0-1-40-9
-deb_md5=f18839cd3a1491807b59a75e3bd14e05
-deb_size=264600
-deb_file=qiyun-1.0-1-40-9.deb
+version=1.0-1-40-10
+deb_md5=ab5ef0b34f646c9243a5feb9b7b8ec74
+deb_size=265382
+deb_file=qiyun-1.0-1-40-10.deb
