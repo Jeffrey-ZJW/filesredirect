@@ -51513,6 +51513,277 @@
                     {
                       "type": "sleep",
                       "seconds": 0.2
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：按当前账号初始化活动监控状态（每号首次进大厅自动重置）",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "监控身份"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "账号:${var:当前账号}"
+                      },
+                      "actions": [
+                        {
+                          "type": "setVar",
+                          "name": "监控身份",
+                          "value": "账号:${var:当前账号}"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动名",
+                          "value": "无"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "大厅活动总况",
+                          "value": ""
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动已提醒",
+                          "value": "0"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动起点"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动开始时刻"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动最后流程"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "regex",
+                      "text": "${var:流程}",
+                      "pattern": "^([^_]+)",
+                      "varName": "活动前缀",
+                      "_comment": "问题179：取流程下划线前缀作为活动归属；启动/完成等非活动前缀由下一条SQL映射为无"
+                    },
+                    {
+                      "type": "sqlRow",
+                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                      "sql": "SELECT CASE ? WHEN '邮件' THEN '邮件领取' WHEN '福利' THEN '福利大厅' WHEN '盛典' THEN '捕鱼盛典' WHEN '狂欢' THEN '捕鱼狂欢' WHEN '新手' THEN '新手成长' WHEN '斗战' THEN '斗战修行录' WHEN '集卡' THEN '集卡盛典' WHEN '聊斋' THEN '聊斋志异' WHEN '捕鱼争霸' THEN '捕鱼争霸' WHEN '运动' THEN '运动嘉年华' WHEN '成长' THEN '成长挑战' WHEN '自选' THEN '自选魔盒' WHEN '双旦' THEN '双旦庆典' WHEN '荣耀' THEN '荣耀赛车' WHEN '成就' THEN '领取成就' ELSE '无' END AS act, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                      "params": [
+                        "${var:活动前缀}"
+                      ],
+                      "map": {
+                        "act": "活动名本次",
+                        "nowClock": "活动现在时刻"
+                      },
+                      "_comment": "问题179：流程前缀→大厅活动名（仅大厅活动，非渔场；启动/完成/清弹窗等一律无）"
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：活动切换时先落上一活动总况日志，再给新活动起计时/重置已提醒",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "活动名本次"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "${var:监控活动名}"
+                      },
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "监控活动名"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "无"
+                          },
+                          "actions": [
+                            {
+                              "type": "setVar",
+                              "name": "活动结束原因",
+                              "value": "正常流转/切换"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                              "params": [
+                                "${var:监控活动起点}",
+                                "${var:监控活动起点}",
+                                "${var:监控活动起点}"
+                              ],
+                              "map": {
+                                "elapsedSec": "活动已耗时秒",
+                                "startClock": "活动开始时刻",
+                                "nowClock": "活动现在时刻"
+                              },
+                              "_comment": "问题179：结算上一活动耗时与起止时刻"
+                            },
+                            {
+                              "type": "log",
+                              "message": "【活动总况】${var:监控活动名} | 开始=${var:活动开始时刻} | 结束=${var:活动现在时刻} | 耗时=${var:活动已耗时秒}秒 | 最后流程=${var:监控活动最后流程} | 结果=${var:活动结束原因}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "大厅活动总况",
+                              "value": "${var:大厅活动总况}${var:监控活动名}(${var:活动已耗时秒}秒); "
+                            }
+                          ]
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动名",
+                          "value": "${var:活动名本次}"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "监控活动名"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "无"
+                          },
+                          "actions": [
+                            {
+                              "type": "timestamp",
+                              "name": "监控活动起点",
+                              "_comment": "问题179：本活动进入时刻（13位毫秒戳）"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动开始时刻",
+                              "value": "${var:活动现在时刻}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动最后流程",
+                              "value": "${var:流程}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动已提醒",
+                              "value": "0"
+                            },
+                            {
+                              "type": "log",
+                              "message": "【活动开始】${var:监控活动名} | 起始流程=${var:流程} | 时刻=${var:活动现在时刻}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：大厅非渔场活动超5分钟未结束→同一次停留仅发一次带手机名的有声Bark",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "监控活动名"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "无"
+                      },
+                      "actions": [
+                        {
+                          "type": "setVar",
+                          "name": "监控活动最后流程",
+                          "value": "${var:流程}"
+                        },
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                          "params": [
+                            "${var:监控活动起点}",
+                            "${var:监控活动起点}",
+                            "${var:监控活动起点}"
+                          ],
+                          "map": {
+                            "elapsedSec": "活动已耗时秒",
+                            "startClock": "活动开始时刻",
+                            "nowClock": "活动现在时刻"
+                          },
+                          "_comment": "问题179：算当前活动已停留秒数（阈值300秒）"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "活动已耗时秒"
+                          },
+                          "condition": {
+                            "op": "greaterOrEqual",
+                            "field": "value",
+                            "equals": 300
+                          },
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "监控活动已提醒"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "0"
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "监控活动已提醒",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值300秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "barkReport",
+                                    "title": "CS${var:手机名}:${var:监控活动名}超5分钟未结束----${var:活动已耗时秒}秒",
+                                    "sound": "alarm",
+                                    "level": "critical",
+                                    "timeout": 10,
+                                    "varName": "活动超时Bark结果",
+                                    "_comment": "问题179：大厅非渔场活动超过5分钟未结束，带手机名的一次性有声Bark"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "✅【活动超时提醒】有声 Bark 已发送（${var:手机名} / ${var:监控活动名}）"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️【活动超时提醒】有声 Bark 发送未成功（已置已提醒，不重复轰炸）"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
@@ -51538,6 +51809,110 @@
                 {
                   "type": "log",
                   "message": "=== 10. 大厅任务状态机执行结束（逐活动领取/未领见上方 [领取]/[检查] 日志）==="
+                },
+                {
+                  "type": "condition",
+                  "_comment": "问题179：大厅超时/异常退出时补记当前未结束活动总况，并输出本轮全部活动总况汇总",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "监控活动名"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "无"
+                  },
+                  "actions": [
+                    {
+                      "type": "setVar",
+                      "name": "活动结束原因",
+                      "value": "超时/未完成"
+                    },
+                    {
+                      "type": "sqlRow",
+                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                      "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                      "params": [
+                        "${var:监控活动起点}",
+                        "${var:监控活动起点}",
+                        "${var:监控活动起点}"
+                      ],
+                      "map": {
+                        "elapsedSec": "活动已耗时秒",
+                        "startClock": "活动开始时刻",
+                        "nowClock": "活动现在时刻"
+                      },
+                      "_comment": "问题179：结算超时/中断活动的耗时与起止时刻"
+                    },
+                    {
+                      "type": "log",
+                      "message": "【活动总况】${var:监控活动名} | 开始=${var:活动开始时刻} | 结束=${var:活动现在时刻} | 耗时=${var:活动已耗时秒}秒 | 最后流程=${var:监控活动最后流程} | 结果=${var:活动结束原因}"
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "大厅活动总况",
+                      "value": "${var:大厅活动总况}${var:监控活动名}(${var:活动已耗时秒}秒); "
+                    }
+                  ]
+                },
+                {
+                  "type": "log",
+                  "message": "【大厅活动总况汇总】结束流程=${var:流程} | ${var:大厅活动总况}"
+                },
+                {
+                  "type": "setVar",
+                  "name": "监控活动名",
+                  "value": "无"
+                },
+                {
+                  "type": "setVar",
+                  "name": "大厅活动总况",
+                  "value": ""
+                },
+                {
+                  "type": "setVar",
+                  "name": "监控活动已提醒",
+                  "value": "0"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动起点"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动开始时刻"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动最后流程"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控身份"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动前缀"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动名本次"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动结束原因"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动已耗时秒"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动开始时刻"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动现在时刻"
                 }
               ]
             },
@@ -101450,6 +101825,277 @@
                     {
                       "type": "sleep",
                       "seconds": 0.2
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：按当前账号初始化活动监控状态（每号首次进大厅自动重置）",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "监控身份"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "账号:${var:当前账号}"
+                      },
+                      "actions": [
+                        {
+                          "type": "setVar",
+                          "name": "监控身份",
+                          "value": "账号:${var:当前账号}"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动名",
+                          "value": "无"
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "大厅活动总况",
+                          "value": ""
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动已提醒",
+                          "value": "0"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动起点"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动开始时刻"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "监控活动最后流程"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "regex",
+                      "text": "${var:流程}",
+                      "pattern": "^([^_]+)",
+                      "varName": "活动前缀",
+                      "_comment": "问题179：取流程下划线前缀作为活动归属；启动/完成等非活动前缀由下一条SQL映射为无"
+                    },
+                    {
+                      "type": "sqlRow",
+                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                      "sql": "SELECT CASE ? WHEN '邮件' THEN '邮件领取' WHEN '福利' THEN '福利大厅' WHEN '盛典' THEN '捕鱼盛典' WHEN '狂欢' THEN '捕鱼狂欢' WHEN '新手' THEN '新手成长' WHEN '斗战' THEN '斗战修行录' WHEN '集卡' THEN '集卡盛典' WHEN '聊斋' THEN '聊斋志异' WHEN '捕鱼争霸' THEN '捕鱼争霸' WHEN '运动' THEN '运动嘉年华' WHEN '成长' THEN '成长挑战' WHEN '自选' THEN '自选魔盒' WHEN '双旦' THEN '双旦庆典' WHEN '荣耀' THEN '荣耀赛车' WHEN '成就' THEN '领取成就' ELSE '无' END AS act, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                      "params": [
+                        "${var:活动前缀}"
+                      ],
+                      "map": {
+                        "act": "活动名本次",
+                        "nowClock": "活动现在时刻"
+                      },
+                      "_comment": "问题179：流程前缀→大厅活动名（仅大厅活动，非渔场；启动/完成/清弹窗等一律无）"
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：活动切换时先落上一活动总况日志，再给新活动起计时/重置已提醒",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "活动名本次"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "${var:监控活动名}"
+                      },
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "监控活动名"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "无"
+                          },
+                          "actions": [
+                            {
+                              "type": "setVar",
+                              "name": "活动结束原因",
+                              "value": "正常流转/切换"
+                            },
+                            {
+                              "type": "sqlRow",
+                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                              "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                              "params": [
+                                "${var:监控活动起点}",
+                                "${var:监控活动起点}",
+                                "${var:监控活动起点}"
+                              ],
+                              "map": {
+                                "elapsedSec": "活动已耗时秒",
+                                "startClock": "活动开始时刻",
+                                "nowClock": "活动现在时刻"
+                              },
+                              "_comment": "问题179：结算上一活动耗时与起止时刻"
+                            },
+                            {
+                              "type": "log",
+                              "message": "【活动总况】${var:监控活动名} | 开始=${var:活动开始时刻} | 结束=${var:活动现在时刻} | 耗时=${var:活动已耗时秒}秒 | 最后流程=${var:监控活动最后流程} | 结果=${var:活动结束原因}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "大厅活动总况",
+                              "value": "${var:大厅活动总况}${var:监控活动名}(${var:活动已耗时秒}秒); "
+                            }
+                          ]
+                        },
+                        {
+                          "type": "setVar",
+                          "name": "监控活动名",
+                          "value": "${var:活动名本次}"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "监控活动名"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "无"
+                          },
+                          "actions": [
+                            {
+                              "type": "timestamp",
+                              "name": "监控活动起点",
+                              "_comment": "问题179：本活动进入时刻（13位毫秒戳）"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动开始时刻",
+                              "value": "${var:活动现在时刻}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动最后流程",
+                              "value": "${var:流程}"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "监控活动已提醒",
+                              "value": "0"
+                            },
+                            {
+                              "type": "log",
+                              "message": "【活动开始】${var:监控活动名} | 起始流程=${var:流程} | 时刻=${var:活动现在时刻}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "condition",
+                      "_comment": "问题179：大厅非渔场活动超5分钟未结束→同一次停留仅发一次带手机名的有声Bark",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "监控活动名"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "无"
+                      },
+                      "actions": [
+                        {
+                          "type": "setVar",
+                          "name": "监控活动最后流程",
+                          "value": "${var:流程}"
+                        },
+                        {
+                          "type": "sqlRow",
+                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                          "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                          "params": [
+                            "${var:监控活动起点}",
+                            "${var:监控活动起点}",
+                            "${var:监控活动起点}"
+                          ],
+                          "map": {
+                            "elapsedSec": "活动已耗时秒",
+                            "startClock": "活动开始时刻",
+                            "nowClock": "活动现在时刻"
+                          },
+                          "_comment": "问题179：算当前活动已停留秒数（阈值300秒）"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "活动已耗时秒"
+                          },
+                          "condition": {
+                            "op": "greaterOrEqual",
+                            "field": "value",
+                            "equals": 300
+                          },
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "监控活动已提醒"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "0"
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "监控活动已提醒",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值300秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "barkReport",
+                                    "title": "CS${var:手机名}:${var:监控活动名}超5分钟未结束----${var:活动已耗时秒}秒",
+                                    "sound": "alarm",
+                                    "level": "critical",
+                                    "timeout": 10,
+                                    "varName": "活动超时Bark结果",
+                                    "_comment": "问题179：大厅非渔场活动超过5分钟未结束，带手机名的一次性有声Bark"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "✅【活动超时提醒】有声 Bark 已发送（${var:手机名} / ${var:监控活动名}）"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️【活动超时提醒】有声 Bark 发送未成功（已置已提醒，不重复轰炸）"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
@@ -101475,6 +102121,110 @@
                 {
                   "type": "log",
                   "message": "=== 10. 大厅任务状态机执行结束（逐活动领取/未领见上方 [领取]/[检查] 日志）==="
+                },
+                {
+                  "type": "condition",
+                  "_comment": "问题179：大厅超时/异常退出时补记当前未结束活动总况，并输出本轮全部活动总况汇总",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "监控活动名"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "无"
+                  },
+                  "actions": [
+                    {
+                      "type": "setVar",
+                      "name": "活动结束原因",
+                      "value": "超时/未完成"
+                    },
+                    {
+                      "type": "sqlRow",
+                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                      "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS elapsedSec, CASE WHEN COALESCE(NULLIF(?,''),'')='' THEN '未知' ELSE strftime('%H:%M:%S', CAST(? AS INTEGER)/1000, 'unixepoch','localtime') END AS startClock, strftime('%H:%M:%S','now','localtime') AS nowClock",
+                      "params": [
+                        "${var:监控活动起点}",
+                        "${var:监控活动起点}",
+                        "${var:监控活动起点}"
+                      ],
+                      "map": {
+                        "elapsedSec": "活动已耗时秒",
+                        "startClock": "活动开始时刻",
+                        "nowClock": "活动现在时刻"
+                      },
+                      "_comment": "问题179：结算超时/中断活动的耗时与起止时刻"
+                    },
+                    {
+                      "type": "log",
+                      "message": "【活动总况】${var:监控活动名} | 开始=${var:活动开始时刻} | 结束=${var:活动现在时刻} | 耗时=${var:活动已耗时秒}秒 | 最后流程=${var:监控活动最后流程} | 结果=${var:活动结束原因}"
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "大厅活动总况",
+                      "value": "${var:大厅活动总况}${var:监控活动名}(${var:活动已耗时秒}秒); "
+                    }
+                  ]
+                },
+                {
+                  "type": "log",
+                  "message": "【大厅活动总况汇总】结束流程=${var:流程} | ${var:大厅活动总况}"
+                },
+                {
+                  "type": "setVar",
+                  "name": "监控活动名",
+                  "value": "无"
+                },
+                {
+                  "type": "setVar",
+                  "name": "大厅活动总况",
+                  "value": ""
+                },
+                {
+                  "type": "setVar",
+                  "name": "监控活动已提醒",
+                  "value": "0"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动起点"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动开始时刻"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控活动最后流程"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "监控身份"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动前缀"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动名本次"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动结束原因"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动已耗时秒"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动开始时刻"
+                },
+                {
+                  "type": "deleteVar",
+                  "name": "活动现在时刻"
                 }
               ]
             },
