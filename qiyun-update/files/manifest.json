@@ -1,7 +1,7 @@
 {
-  "version": "20261227-fix188-hud-popup",
-  "published_at": "2026-12-27 21:32:07",
-  "published_epoch": 1798378327,
+  "version": "20261227-fix189-stop-race",
+  "published_at": "2026-12-27 22:44:53",
+  "published_epoch": 1798382693,
   "files": {
     "master.json": {
       "md5": "d4a09c54ab291c5f32ec3aaa689e45c3",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-22.deb",
-    "deb_md5": "f05c1079adcbc645cd5d73f31d9ec174",
-    "app_version": "1.0-1-40-22"
+    "deb_slot": "qiyun-1.0-1-40-23.deb",
+    "deb_md5": "7e65a3ed0126f89ba398efe128363ace",
+    "app_version": "1.0-1-40-23"
   }
 }
