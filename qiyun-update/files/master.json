@@ -5701,10 +5701,6 @@
                                   ],
                                   "else": [
                                     {
-                                      "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                    },
-                                    {
                                       "type": "sqlRow",
                                       "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                       "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -6129,7 +6125,8 @@
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                              "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                              "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                             },
                                             {
                                               "type": "setVar",
@@ -9192,10 +9189,6 @@
                                   ],
                                   "else": [
                                     {
-                                      "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                    },
-                                    {
                                       "type": "sqlRow",
                                       "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                       "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -9620,7 +9613,8 @@
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                              "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                              "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                             },
                                             {
                                               "type": "setVar",
@@ -17552,10 +17546,6 @@
                                   ],
                                   "else": [
                                     {
-                                      "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                    },
-                                    {
                                       "type": "sqlRow",
                                       "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                       "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -17980,7 +17970,8 @@
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                              "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                              "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                             },
                                             {
                                               "type": "setVar",
@@ -54735,10 +54726,6 @@
                               ],
                               "else": [
                                 {
-                                  "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                },
-                                {
                                   "type": "sqlRow",
                                   "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                   "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -55163,7 +55150,8 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                          "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                          "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                         },
                                         {
                                           "type": "setVar",
@@ -58959,10 +58947,6 @@
                               ],
                               "else": [
                                 {
-                                  "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                },
-                                {
                                   "type": "sqlRow",
                                   "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                   "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -59387,7 +59371,8 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                          "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                          "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                         },
                                         {
                                           "type": "setVar",
@@ -67266,10 +67251,6 @@
                               ],
                               "else": [
                                 {
-                                  "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
-                                },
-                                {
                                   "type": "sqlRow",
                                   "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
                                   "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
@@ -67694,7 +67675,8 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                          "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封；满2分钟后探测游戏登录层）",
+                                          "_comment": "问题174：只在 loginWaitNoted 不存在时打一次，避免每轮OCR刷屏"
                                         },
                                         {
                                           "type": "setVar",
