@@ -1,4 +1,4 @@
-version=20261228-fix198-bark-stats-reliable
-master_md5=b7765cfd034071d81c23d02480a12d5e
-master_size=5298710
-master_file=master-b7765cfd034071d8.json
+version=20261228-fix199-sd-single-bagopen
+master_md5=29f5fb1344e325cbf7b53d226316514f
+master_size=5305236
+master_file=master-29f5fb1344e325cb.json

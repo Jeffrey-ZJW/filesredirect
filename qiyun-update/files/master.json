@@ -27087,54 +27087,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查1_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -27143,7 +27122,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查1_领",
@@ -27154,54 +27134,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查1_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -27210,7 +27169,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查1_查",
@@ -28111,54 +28071,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查2_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -28167,7 +28106,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查2_领",
@@ -28178,54 +28118,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查2_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -28234,7 +28153,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查2_查",
@@ -29135,54 +29055,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查3_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -29191,7 +29090,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查3_领",
@@ -29202,54 +29102,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查3_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -29258,7 +29137,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查3_查",
@@ -53387,14 +53267,257 @@
                   "message": "收尾段：进背包读强化石、读金币 → Bark 上报"
                 },
                 {
-                  "type": "tap",
-                  "x": 43.0,
-                  "y": 395.7,
-                  "unit": "logical"
+                  "type": "setVar",
+                  "name": "收尾背包就绪",
+                  "value": "0",
+                  "_comment": "问题199：收尾找背包循环起点"
                 },
                 {
-                  "type": "sleep",
-                  "seconds": 0.6
+                  "type": "while",
+                  "timeout": 60,
+                  "interval": 0.5,
+                  "probe": {
+                    "type": "getVar",
+                    "name": "收尾背包就绪"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "1"
+                  },
+                  "actions": [
+                    {
+                      "type": "ocr",
+                      "backend": "auto",
+                      "languages": "zh-Hans,en-US",
+                      "orientation": "landscape"
+                    },
+                    {
+                      "type": "stateDispatch",
+                      "refresh": false,
+                      "groups": [
+                        {
+                          "state": "收尾_已在背包",
+                          "words": [
+                            "分解"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] OCR命中「分解」→ 已确认背包页"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "收尾背包就绪",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_渔场先退场",
+                          "words": [
+                            "自动开炮"
+                          ],
+                          "notWords": [
+                            "日常冲刺",
+                            "三日好礼",
+                            "摇钱树"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 当前在渔场 → 先走菜单退出回大厅"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[恢复] 【误入渔场】点右上菜单(711,102.1)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 711.0,
+                              "y": 102.1,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "退出",
+                                  "返出"
+                                ],
+                                "refresh": true,
+                                "orientation": "landscape"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】菜单OCR命中「退出/返出」→ 点击退出"
+                                },
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "退出",
+                                  "unit": "logical"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】展开菜单后未见「退出/返出」→ 本轮不盲点，下一帧重试"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2.5
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "背包",
+                                  "宠物",
+                                  "新手任务"
+                                ],
+                                "match": "equals",
+                                "refresh": true,
+                                "orientation": "landscape"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】退场成功，OCR已确认大厅锚点（背包/宠物/新手任务）→ 流程改启动，重走大厅任务"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】退场后尚未确认回大厅（可能仍渔场/过渡页）→ 不切流程，下一帧继续退场"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_已知弹窗叉",
+                          "words": [
+                            "超值返还",
+                            "免费领取3天",
+                            "买一赠二",
+                            "6元档",
+                            "免费赠送",
+                            "至尊豪礼",
+                            "系统邮件",
+                            "暂无邮件",
+                            "游戏公告"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 命中已知促销/公告弹窗 → 点右上×关闭(688,45)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 688,
+                              "y": 45,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.8
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_活动页返回",
+                          "words": [
+                            "日常冲刺",
+                            "三日好礼",
+                            "摇钱树",
+                            "普通领取",
+                            "领取奖励",
+                            "福利中心",
+                            "捕鱼盛典",
+                            "航海成就",
+                            "每日福利",
+                            "集卡",
+                            "聊斋"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 仍在活动/福利页 → 点左上返回(22,18)后重试"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 22,
+                              "y": 18,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_大厅点背包",
+                          "words": [
+                            "背包",
+                            "经典渔场",
+                            "捕鱼秘境"
+                          ],
+                          "notWords": [
+                            "分解",
+                            "自动开炮"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 已在大厅 → 点左下背包入口(43,395.7)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 43.0,
+                              "y": 395.7,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "type": "log",
+                          "message": "[收尾找背包] 未识别当前页 → 等1.2s重取帧"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
+                        }
+                      ]
+                    }
+                  ],
+                  "_comment": "问题199：收尾打开背包改 while+stateDispatch，逐帧识别并关闭弹窗/退出活动/回大厅再点背包，确认「分解」才进入 readStones；避免收尾盲点(43,395.7)没打开背包导致强化石未读到"
                 },
                 {
                   "type": "ocr",
@@ -78141,54 +78264,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查1_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -78197,7 +78299,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查1_领",
@@ -78208,54 +78311,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查1_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -78264,7 +78346,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查1_查",
@@ -79165,54 +79248,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查2_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -79221,7 +79283,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查2_领",
@@ -79232,54 +79295,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查2_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -79288,7 +79330,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查2_查",
@@ -80189,54 +80232,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查3_领奖励】识别到「领取奖励」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取奖励"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取奖励",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取奖励",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -80245,7 +80267,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查3_领",
@@ -80256,54 +80279,33 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
+                              "message": "[单次领取] 【捕鱼盛典-航海成就-盛典_航查3_领】识别到「领取」→ 只点第一个位置一次（该排领取一次全领，取消按个数循环）"
                             },
                             {
-                              "type": "ocrFind",
-                              "words": [
-                                "领取"
-                              ],
-                              "refresh": false,
-                              "countVar": "盛典领取数",
-                              "varName": "盛典领取首项",
-                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
-                              "match": "equals"
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "领取",
+                              "unit": "logical",
+                              "_comment": "问题199：捕鱼盛典点一次即领完整排并可能直接转场，禁止循环补点；只点本帧第一个命中"
                             },
                             {
-                              "type": "log",
-                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
+                              "type": "sleep",
+                              "seconds": 0.5
                             },
                             {
-                              "type": "repeat",
-                              "count": "${var:盛典领取数}",
-                              "actions": [
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "领取",
-                                  "unit": "logical",
-                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 0.5
-                                },
-                                {
-                                  "type": "tap",
-                                  "x": 370,
-                                  "y": 335,
-                                  "unit": "logical",
-                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.2
-                                }
-                              ]
+                              "type": "tap",
+                              "x": 370,
+                              "y": 335,
+                              "unit": "logical",
+                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
+                              "message": "[单次领取] 完成，回下一帧OCR复核是否还有剩余（不重复盲点）"
                             },
                             {
                               "type": "setVar",
@@ -80312,7 +80314,8 @@
                             }
                           ],
                           "match": "equals",
-                          "_comment_match": "精确相等，防正文出现“领取”子串误命中"
+                          "_comment_match": "精确相等，防正文出现“领取”子串误命中",
+                          "_comment": "问题199：取消问题192的按领取个数repeat循环；该排点一次即全领，循环会导致多点并跳渔场"
                         },
                         {
                           "state": "盛典_航查3_查",
@@ -104435,14 +104438,257 @@
                   "message": "收尾段：开关开，读强化石 → 达标上交 / 不达标留存"
                 },
                 {
-                  "type": "tap",
-                  "x": 43.0,
-                  "y": 395.7,
-                  "unit": "logical"
+                  "type": "setVar",
+                  "name": "收尾背包就绪",
+                  "value": "0",
+                  "_comment": "问题199：收尾找背包循环起点"
                 },
                 {
-                  "type": "sleep",
-                  "seconds": 0.6
+                  "type": "while",
+                  "timeout": 60,
+                  "interval": 0.5,
+                  "probe": {
+                    "type": "getVar",
+                    "name": "收尾背包就绪"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "1"
+                  },
+                  "actions": [
+                    {
+                      "type": "ocr",
+                      "backend": "auto",
+                      "languages": "zh-Hans,en-US",
+                      "orientation": "landscape"
+                    },
+                    {
+                      "type": "stateDispatch",
+                      "refresh": false,
+                      "groups": [
+                        {
+                          "state": "收尾_已在背包",
+                          "words": [
+                            "分解"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] OCR命中「分解」→ 已确认背包页"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "收尾背包就绪",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_渔场先退场",
+                          "words": [
+                            "自动开炮"
+                          ],
+                          "notWords": [
+                            "日常冲刺",
+                            "三日好礼",
+                            "摇钱树"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 当前在渔场 → 先走菜单退出回大厅"
+                            },
+                            {
+                              "type": "log",
+                              "message": "[恢复] 【误入渔场】点右上菜单(711,102.1)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 711.0,
+                              "y": 102.1,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "退出",
+                                  "返出"
+                                ],
+                                "refresh": true,
+                                "orientation": "landscape"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】菜单OCR命中「退出/返出」→ 点击退出"
+                                },
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "退出",
+                                  "unit": "logical"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】展开菜单后未见「退出/返出」→ 本轮不盲点，下一帧重试"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 2.5
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "背包",
+                                  "宠物",
+                                  "新手任务"
+                                ],
+                                "match": "equals",
+                                "refresh": true,
+                                "orientation": "landscape"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】退场成功，OCR已确认大厅锚点（背包/宠物/新手任务）→ 流程改启动，重走大厅任务"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[恢复] 【误入渔场】退场后尚未确认回大厅（可能仍渔场/过渡页）→ 不切流程，下一帧继续退场"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_已知弹窗叉",
+                          "words": [
+                            "超值返还",
+                            "免费领取3天",
+                            "买一赠二",
+                            "6元档",
+                            "免费赠送",
+                            "至尊豪礼",
+                            "系统邮件",
+                            "暂无邮件",
+                            "游戏公告"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 命中已知促销/公告弹窗 → 点右上×关闭(688,45)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 688,
+                              "y": 45,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.8
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_活动页返回",
+                          "words": [
+                            "日常冲刺",
+                            "三日好礼",
+                            "摇钱树",
+                            "普通领取",
+                            "领取奖励",
+                            "福利中心",
+                            "捕鱼盛典",
+                            "航海成就",
+                            "每日福利",
+                            "集卡",
+                            "聊斋"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 仍在活动/福利页 → 点左上返回(22,18)后重试"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 22,
+                              "y": 18,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ]
+                        },
+                        {
+                          "state": "收尾_大厅点背包",
+                          "words": [
+                            "背包",
+                            "经典渔场",
+                            "捕鱼秘境"
+                          ],
+                          "notWords": [
+                            "分解",
+                            "自动开炮"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[收尾找背包] 已在大厅 → 点左下背包入口(43,395.7)"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 43.0,
+                              "y": 395.7,
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "type": "log",
+                          "message": "[收尾找背包] 未识别当前页 → 等1.2s重取帧"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 1.2
+                        }
+                      ]
+                    }
+                  ],
+                  "_comment": "问题199：收尾打开背包改 while+stateDispatch，逐帧识别并关闭弹窗/退出活动/回大厅再点背包，确认「分解」才进入 readStones；避免收尾盲点(43,395.7)没打开背包导致强化石未读到"
                 },
                 {
                   "type": "ocr",
