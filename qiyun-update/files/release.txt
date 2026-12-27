@@ -1,4 +1,4 @@
 version=20261228-fix197-welfare-arena-guard
-master_md5=3733cdbbbd4dc8eee5e5f1dcc2d6ff79
-master_size=5296888
-master_file=master-3733cdbbbd4dc8ee.json
+master_md5=d9393f50eb36eb4306c95f44491302da
+master_size=5293894
+master_file=master-d9393f50eb36eb43.json

@@ -1,13 +1,13 @@
 {
   "version": "20261228-fix197-welfare-arena-guard",
-  "published_at": "2026-12-28 03:01:02",
-  "published_epoch": 1798398062,
+  "published_at": "2026-12-28 03:03:08",
+  "published_epoch": 1798398188,
   "files": {
     "master.json": {
-      "md5": "3733cdbbbd4dc8eee5e5f1dcc2d6ff79",
-      "size": 5296888,
+      "md5": "d9393f50eb36eb4306c95f44491302da",
+      "size": 5293894,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-3733cdbbbd4dc8ee.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d9393f50eb36eb43.json"
     }
   },
   "app": {
