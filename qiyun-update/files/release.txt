@@ -1,4 +1,4 @@
-version=20261227-fix179-activity-watch
-master_md5=e08ebaf1c403b21d091eb3cfd9f6f6ff
-master_size=5206320
-master_file=master-e08ebaf1c403b21d.json
+version=20261227-fix181-newbie-claim
+master_md5=a341e629f58ca3630ddcb989e21c3d65
+master_size=5181740
+master_file=master-a341e629f58ca363.json

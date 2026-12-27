@@ -32687,41 +32687,31 @@
                               },
                               "actions": [
                                 {
-                                  "type": "log",
-                                  "message": "【新手成长-当前天】开始批量处理第一行橙色「领取」：每轮点领取→短等直点继续，最多5轮，同帧连续不反复OCR"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "已领数",
-                                  "value": "0"
-                                },
-                                {
                                   "type": "condition",
+                                  "_comment": "问题181：新手成长页有可领任务才点，OCR精确识别「领取」，不再用橙色找色（已完成也是橙色）",
                                   "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "领取"
+                                    ],
+                                    "refresh": false
                                   },
                                   "condition": {
                                     "op": "equals",
-                                    "field": "found",
+                                    "field": "hit",
                                     "equals": true
                                   },
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "【新手成长-领取】第1轮第一行发现橙色领取 → 点(610,151)"
+                                      "message": "【新手成长-领取】OCR发现可领「领取」→ 按OCR命中条目点击（当前天=${var:当前天}，一帧领一个，下一帧复查剩余领取）"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
+                                      "from": "ocr",
+                                      "matchText": "领取",
                                       "unit": "logical",
-                                      "_comment": "新手-领取-第1次"
+                                      "_comment": "新手成长-领取-按OCR命中按钮"
                                     },
                                     {
                                       "type": "sleep",
@@ -32743,399 +32733,158 @@
                                       "seconds": 1.0
                                     },
                                     {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "1"
+                                      "type": "log",
+                                      "message": "【新手成长-领取】本轮领取动作完成 → 保持流程=新手_领，等下一帧OCR复查是否还有「领取」"
                                     }
                                   ],
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第1轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
+                                      "message": "【新手成长-当前天】本帧OCR未发现「领取」→ 当前天已无可领，标记已清并回天签复查"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天1已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "2"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天2已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "3"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天3已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "4"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天4已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "5"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天5已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "6"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天6已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "7"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天7已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
                                     {
                                       "type": "log",
-                                      "message": "【新手成长-领取】第2轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第2次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
+                                      "message": "【新手成长-当前天】领取结束 → 回天签红点扫描复查"
                                     },
                                     {
                                       "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "2"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第2轮第一行无橙色领取 → 当前天已无可见领取"
+                                      "name": "流程",
+                                      "value": "新手_扫天"
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第3轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第3次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "3"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第3轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第4轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第4次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "4"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第4轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第5轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第5次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "5"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第5轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "1"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天1已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "2"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天2已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "3"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天3已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "4"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天4已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "5"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天5已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "6"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天6已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "7"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天7已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "【新手成长-当前天】批量领取结束 → 回天签红点扫描复查"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "新手_扫天"
                                 }
                               ],
                               "else": [
@@ -82999,41 +82748,31 @@
                               },
                               "actions": [
                                 {
-                                  "type": "log",
-                                  "message": "【新手成长-当前天】开始批量处理第一行橙色「领取」：每轮点领取→短等直点继续，最多5轮，同帧连续不反复OCR"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "已领数",
-                                  "value": "0"
-                                },
-                                {
                                   "type": "condition",
+                                  "_comment": "问题181：新手成长页有可领任务才点，OCR精确识别「领取」，不再用橙色找色（已完成也是橙色）",
                                   "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "领取"
+                                    ],
+                                    "refresh": false
                                   },
                                   "condition": {
                                     "op": "equals",
-                                    "field": "found",
+                                    "field": "hit",
                                     "equals": true
                                   },
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "【新手成长-领取】第1轮第一行发现橙色领取 → 点(610,151)"
+                                      "message": "【新手成长-领取】OCR发现可领「领取」→ 按OCR命中条目点击（当前天=${var:当前天}，一帧领一个，下一帧复查剩余领取）"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
+                                      "from": "ocr",
+                                      "matchText": "领取",
                                       "unit": "logical",
-                                      "_comment": "新手-领取-第1次"
+                                      "_comment": "新手成长-领取-按OCR命中按钮"
                                     },
                                     {
                                       "type": "sleep",
@@ -83055,399 +82794,158 @@
                                       "seconds": 1.0
                                     },
                                     {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "1"
+                                      "type": "log",
+                                      "message": "【新手成长-领取】本轮领取动作完成 → 保持流程=新手_领，等下一帧OCR复查是否还有「领取」"
                                     }
                                   ],
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第1轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
+                                      "message": "【新手成长-当前天】本帧OCR未发现「领取」→ 当前天已无可领，标记已清并回天签复查"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天1已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "2"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天2已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "3"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天3已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "4"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天4已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "5"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天5已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "6"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天6已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "当前天"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "7"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "天7已清",
+                                          "value": "1"
+                                        }
+                                      ]
+                                    },
                                     {
                                       "type": "log",
-                                      "message": "【新手成长-领取】第2轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第2次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
+                                      "message": "【新手成长-当前天】领取结束 → 回天签红点扫描复查"
                                     },
                                     {
                                       "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "2"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第2轮第一行无橙色领取 → 当前天已无可见领取"
+                                      "name": "流程",
+                                      "value": "新手_扫天"
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第3轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第3次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "3"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第3轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第4轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第4次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "4"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第4轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "findColor",
-                                    "color": "FAAD41",
-                                    "tolerance": 50,
-                                    "x": 758,
-                                    "y": 1746,
-                                    "w": 60,
-                                    "h": 168
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "found",
-                                    "equals": true
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "【新手成长-领取】第5轮第一行发现橙色领取 → 点(610,151)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 610,
-                                      "y": 151,
-                                      "unit": "logical",
-                                      "_comment": "新手-领取-第5次"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.2
-                                    },
-                                    {
-                                      "type": "log",
-                                      "message": "[优化] 点领取后固定等1.2秒 → 直点「点击继续」(370,334)"
-                                    },
-                                    {
-                                      "type": "tap",
-                                      "x": 370,
-                                      "y": 334,
-                                      "unit": "logical",
-                                      "_comment": "奖励弹窗-点击继续"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "已领数",
-                                      "value": "5"
-                                    }
-                                  ],
-                                  "else": [
-                                    {
-                                      "type": "log",
-                                      "message": "[检查] 【新手成长-领取】第5轮第一行无橙色领取 → 当前天已无可见领取"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "1"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天1已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "2"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天2已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "3"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天3已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "4"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天4已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "5"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天5已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "6"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天6已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "condition",
-                                  "probe": {
-                                    "type": "getVar",
-                                    "name": "当前天"
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "value",
-                                    "equals": "7"
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "setVar",
-                                      "name": "天7已清",
-                                      "value": "1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "log",
-                                  "message": "【新手成长-当前天】批量领取结束 → 回天签红点扫描复查"
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "新手_扫天"
                                 }
                               ],
                               "else": [
