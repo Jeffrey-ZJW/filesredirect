@@ -1,7 +1,7 @@
 {
-  "version": "20261227-fix184-card-return",
-  "published_at": "2026-12-27 17:16:46",
-  "published_epoch": 1798363006,
+  "version": "20261227-fix185-run-ui",
+  "published_at": "2026-12-27 17:20:33",
+  "published_epoch": 1798363233,
   "files": {
     "master.json": {
       "md5": "07fadb135dbfc9b641b701380ec91b6d",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-18.deb",
-    "deb_md5": "eff96d4a7fa948c0c0dabf139801ee23",
-    "app_version": "1.0-1-40-18"
+    "deb_slot": "qiyun-1.0-1-40-19.deb",
+    "deb_md5": "75959ccfe2bf0e2bf677965d159ce6cb",
+    "app_version": "1.0-1-40-19"
   }
 }
