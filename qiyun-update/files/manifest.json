@@ -1,7 +1,7 @@
 {
-  "version": "20261228-fix195-phone-uname-expr",
-  "published_at": "2026-12-28 01:47:22",
-  "published_epoch": 1798393642,
+  "version": "20261228-fix196-repeat-count",
+  "published_at": "2026-12-28 02:29:32",
+  "published_epoch": 1798396172,
   "files": {
     "master.json": {
       "md5": "64860b137b469992ce2834202aed7a72",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-25.deb",
-    "deb_md5": "58ccf0cf95f803020d45128782af23af",
-    "app_version": "1.0-1-40-25"
+    "deb_slot": "qiyun-1.0-1-40-26.deb",
+    "deb_md5": "6c9df9190dd89f06f515209e0a8a435e",
+    "app_version": "1.0-1-40-26"
   }
 }
