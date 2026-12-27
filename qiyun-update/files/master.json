@@ -506,9 +506,9 @@
         },
         {
           "type": "shell",
-          "cmd": "N=$(/bin/cat /var/mobile/Documents/IosAutoEngine/phone_name.txt 2>/dev/null || true); [ -n \"$N\" ] || N=$(/bin/uname -n 2>/dev/null || true); [ -n \"$N\" ] || N=$(/usr/sbin/sysctl -n kern.hostname 2>/dev/null || true); printf '%s' \"$N\"",
+          "cmd": "N=$(/bin/cat /var/mobile/Documents/IosAutoEngine/phone_name.txt 2>/dev/null); M=$(/bin/uname -n 2>/dev/null); S=$(/usr/sbin/sysctl -n kern.hostname 2>/dev/null); printf '%s' \"${N:-${M:-$S}}\"",
           "varName": "手机名原文",
-          "_comment": "问题157/193/194：优先读手机设置脚本写入的 Bark 手机名；文件缺失时回退 /bin/uname -n（HP1 无 hostname 命令），仍空再回退 sysctl kern.hostname，避免 Bark 标题显示 CS未知"
+          "_comment": "问题157/193/194/195：优先读 phone_name.txt；缺失用 ${N:-${M:-$S}} 回退 uname -n / sysctl（HP1 无 hostname 命令，且 '[ -n ]||N=$(...)' 在本机 App shell 下取空，改用参数展开），避免 Bark 标题显示 CS未知"
         },
         {
           "type": "setVar",

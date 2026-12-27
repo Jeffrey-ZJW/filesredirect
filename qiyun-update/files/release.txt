@@ -1,4 +1,4 @@
-version=20261228-fix194-phone-uname
-master_md5=a22218e9fc1fca52117f73a7363daf9e
-master_size=5244754
-master_file=master-a22218e9fc1fca52.json
+version=20261228-fix195-phone-uname-expr
+master_md5=64860b137b469992ce2834202aed7a72
+master_size=5244736
+master_file=master-64860b137b469992.json
