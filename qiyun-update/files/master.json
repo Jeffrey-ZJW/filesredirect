@@ -21,7 +21,7 @@
     },
     {
       "type": "shell",
-      "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nmkdir -p \"$S/scripts\" 2>/dev/null || true\nif [ ! -f \"$S/settings.json\" ]; then\n  printf '%s' '{\"nezhaSeconds\":1800,\"longnvSeconds\":1800,\"loopAccounts\":true,\"networkMode\":\"traffic\"}' > \"$S/settings.json\" 2>/dev/null || true\nfi\ngetmd5() {\n  if [ -x /sbin/md5 ]; then /sbin/md5 -q \"$1\" 2>/dev/null\n  elif command -v md5 >/dev/null 2>&1; then md5 -q \"$1\" 2>/dev/null\n  elif command -v md5sum >/dev/null 2>&1; then md5sum \"$1\" 2>/dev/null | cut -d' ' -f1\n  fi\n}\nRAW='https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nMIRROR='https://gh-proxy.com/https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nNET='https://ghproxy.net/https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nJSD='https://cdn.jsdelivr.net/gh/Jeffrey-ZJW/filesredirect@main/qiyun-update/files'\nTS=$(date +%s)\nrm -f /tmp/qy_release_*.txt 2>/dev/null || true\nI=0\nfor B in \"$RAW\" \"$NET\" \"$MIRROR\" \"$JSD\"; do\n  /usr/bin/timeout -s KILL 6 wget -q --no-check-certificate --tries=1 -O \"/tmp/qy_release_$I.txt\" \"$B/release.txt?t=$TS\" 2>/dev/null || rm -f \"/tmp/qy_release_$I.txt\"\n  I=$((I+1))\ndone\nBEST=\nBESTKEY=\nNEW=\nFILE=\nVER=\nfor F in /tmp/qy_release_*.txt; do\n  [ -s \"$F\" ] || continue\n  M=$(sed -n 's/^master_md5=//p' \"$F\" | head -1 | tr -d '\\r')\n  FN=$(sed -n 's/^master_file=//p' \"$F\" | head -1 | tr -d '\\r')\n  V=$(sed -n 's/^version=//p' \"$F\" | head -1 | tr -d '\\r')\n  [ -n \"$M\" ] && [ -n \"$FN\" ] || continue\n  KEY=$(printf '%s' \"$V\" | awk '{s=\"\"; while (match($0,/[0-9]+/)) { s=s sprintf(\"%012d\", substr($0,RSTART,RLENGTH)+0); $0=substr($0,RSTART+RLENGTH) } if (s==\"\") s=\"000000000000\"; print s}')\n  if [ -z \"$BEST\" ] || awk -v a=\"$KEY\" -v b=\"$BESTKEY\" 'BEGIN{exit !(a>b)}'; then\n    BEST=\"$F\"; BESTKEY=\"$KEY\"; NEW=\"$M\"; FILE=\"$FN\"; VER=\"$V\"\n  fi\ndone\nif [ -z \"$BEST\" ] || [ -z \"$NEW\" ] || [ -z \"$FILE\" ]; then echo \"自动更新: 拉版本信息失败,跳过本次更新\"; exit 0; fi\nH=$(getmd5 \"$S/scripts/master.json\")\nif [ \"$H\" = \"$NEW\" ]; then echo \"自动更新: 已是最新版本 ${VER:-未知}\"; exit 0; fi\nTMP=\"$S/scripts/.master.update.json\"\nDL=\nfor B in \"$RAW\" \"$NET\" \"$MIRROR\" \"$JSD\"; do\n  [ -z \"$DL\" ] || break\n  [ -n \"$B\" ] || continue\n  if /usr/bin/timeout -s KILL 30 wget -q --no-check-certificate --tries=1 -O \"$TMP\" \"$B/$FILE\" 2>/dev/null; then\n    NH=$(getmd5 \"$TMP\")\n    if [ \"$NH\" = \"$NEW\" ]; then DL=1; else echo \"自动更新: 下载校验失败 via $B 期望$NEW 实得$NH\"; rm -f \"$TMP\"; fi\n  else\n    rm -f \"$TMP\"; echo \"自动更新: 下载失败 via $B，换下一个源\"\n  fi\ndone\nif [ -n \"$DL\" ]; then mv -f \"$TMP\" \"$S/scripts/master.json\"; echo \"自动更新: 已下载新版本 ${VER:-未知} md5=$NEW,下次启动生效(本次仍用旧版)\"; else echo \"自动更新: 下载master失败,继续用本地版本\"; fi\nexit 0",
+      "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nmkdir -p \"$S/scripts\" 2>/dev/null || true\nif [ ! -f \"$S/settings.json\" ]; then\n  printf '%s' '{\"nezhaSeconds\":1800,\"longnvSeconds\":1800,\"loopAccounts\":true,\"runAccounts\":1,\"networkMode\":\"traffic\"}' > \"$S/settings.json\" 2>/dev/null || true\nfi\ngetmd5() {\n  if [ -x /sbin/md5 ]; then /sbin/md5 -q \"$1\" 2>/dev/null\n  elif command -v md5 >/dev/null 2>&1; then md5 -q \"$1\" 2>/dev/null\n  elif command -v md5sum >/dev/null 2>&1; then md5sum \"$1\" 2>/dev/null | cut -d' ' -f1\n  fi\n}\nRAW='https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nMIRROR='https://gh-proxy.com/https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nNET='https://ghproxy.net/https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files'\nJSD='https://cdn.jsdelivr.net/gh/Jeffrey-ZJW/filesredirect@main/qiyun-update/files'\nTS=$(date +%s)\nrm -f /tmp/qy_release_*.txt 2>/dev/null || true\nI=0\nfor B in \"$RAW\" \"$NET\" \"$MIRROR\" \"$JSD\"; do\n  /usr/bin/timeout -s KILL 6 wget -q --no-check-certificate --tries=1 -O \"/tmp/qy_release_$I.txt\" \"$B/release.txt?t=$TS\" 2>/dev/null || rm -f \"/tmp/qy_release_$I.txt\"\n  I=$((I+1))\ndone\nBEST=\nBESTKEY=\nNEW=\nFILE=\nVER=\nfor F in /tmp/qy_release_*.txt; do\n  [ -s \"$F\" ] || continue\n  M=$(sed -n 's/^master_md5=//p' \"$F\" | head -1 | tr -d '\\r')\n  FN=$(sed -n 's/^master_file=//p' \"$F\" | head -1 | tr -d '\\r')\n  V=$(sed -n 's/^version=//p' \"$F\" | head -1 | tr -d '\\r')\n  [ -n \"$M\" ] && [ -n \"$FN\" ] || continue\n  KEY=$(printf '%s' \"$V\" | awk '{s=\"\"; while (match($0,/[0-9]+/)) { s=s sprintf(\"%012d\", substr($0,RSTART,RLENGTH)+0); $0=substr($0,RSTART+RLENGTH) } if (s==\"\") s=\"000000000000\"; print s}')\n  if [ -z \"$BEST\" ] || awk -v a=\"$KEY\" -v b=\"$BESTKEY\" 'BEGIN{exit !(a>b)}'; then\n    BEST=\"$F\"; BESTKEY=\"$KEY\"; NEW=\"$M\"; FILE=\"$FN\"; VER=\"$V\"\n  fi\ndone\nif [ -z \"$BEST\" ] || [ -z \"$NEW\" ] || [ -z \"$FILE\" ]; then echo \"自动更新: 拉版本信息失败,跳过本次更新\"; exit 0; fi\nH=$(getmd5 \"$S/scripts/master.json\")\nif [ \"$H\" = \"$NEW\" ]; then echo \"自动更新: 已是最新版本 ${VER:-未知}\"; exit 0; fi\nTMP=\"$S/scripts/.master.update.json\"\nDL=\nfor B in \"$RAW\" \"$NET\" \"$MIRROR\" \"$JSD\"; do\n  [ -z \"$DL\" ] || break\n  [ -n \"$B\" ] || continue\n  if /usr/bin/timeout -s KILL 30 wget -q --no-check-certificate --tries=1 -O \"$TMP\" \"$B/$FILE\" 2>/dev/null; then\n    NH=$(getmd5 \"$TMP\")\n    if [ \"$NH\" = \"$NEW\" ]; then DL=1; else echo \"自动更新: 下载校验失败 via $B 期望$NEW 实得$NH\"; rm -f \"$TMP\"; fi\n  else\n    rm -f \"$TMP\"; echo \"自动更新: 下载失败 via $B，换下一个源\"\n  fi\ndone\nif [ -n \"$DL\" ]; then mv -f \"$TMP\" \"$S/scripts/master.json\"; echo \"自动更新: 已下载新版本 ${VER:-未知} md5=$NEW,下次启动生效(本次仍用旧版)\"; else echo \"自动更新: 下载master失败,继续用本地版本\"; fi\nexit 0",
       "_comment": "启动前自动更新：三源(raw/gh-proxy/jsdelivr)带时间戳拉 release.txt 取最新版本，校验 md5 后覆盖 scripts/master.json；顺带保证 settings.json 存在"
     },
     {
@@ -49,7 +49,7 @@
       "text": "${var:网页设置原始}",
       "key": "loopAccounts",
       "valueVar": "循环跑号",
-      "_comment": "true=跑完继续接下一号；false=只打 1 个号就停"
+      "_comment": "true=一直循环不限号数；false=按 runAccounts 跑满计划号数后停止（问题182）"
     },
     {
       "type": "jsonParse",
@@ -328,9 +328,121 @@
       "_comment": "开跑前清上一轮残留：账号/码/计时戳/IP/证件/金币等"
     },
     {
-      "type": "shell",
-      "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nmkdir -p \"$S\" 2>/dev/null || true\nif [ ! -s \"$S/recover-progress.json\" ]; then printf '%s' '{\"active\":false,\"stage\":\"无\"}' > \"$S/recover-progress.json\" 2>/dev/null || true; fi\nif [ ! -f \"$S/recover-auto.flag\" ]; then printf '0' > \"$S/recover-auto.flag\" 2>/dev/null || true; fi",
-      "_comment": "断点续跑前置：确保 recover-progress.json 与 recover-auto.flag 存在，避免外层 read 缺文件失败"
+      "type": "condition",
+      "probe": {
+        "type": "getVar",
+        "name": "__fix182_setup_always__"
+      },
+      "condition": {
+        "op": "notEquals",
+        "field": "exists",
+        "equals": true
+      },
+      "actions": [
+        {
+          "type": "shell",
+          "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nmkdir -p \"$S\" 2>/dev/null || true\nif [ ! -s \"$S/recover-progress.json\" ]; then printf '%s' '{\"active\":false,\"stage\":\"无\"}' > \"$S/recover-progress.json\" 2>/dev/null || true; fi\nif [ ! -f \"$S/recover-auto.flag\" ]; then printf '0' > \"$S/recover-auto.flag\" 2>/dev/null || true; fi",
+          "_comment": "断点续跑前置：确保 recover-progress.json 与 recover-auto.flag 存在，避免外层 read 缺文件失败"
+        },
+        {
+          "type": "jsonParse",
+          "text": "${var:网页设置原始}",
+          "key": "runAccounts",
+          "valueVar": "计划跑号数",
+          "_comment": "问题182：一直循环关闭时运行几个号（1~999；缺省/非法按1个号）"
+        },
+        {
+          "type": "condition",
+          "probe": {
+            "type": "getVar",
+            "name": "计划跑号数"
+          },
+          "condition": {
+            "op": "notEquals",
+            "field": "exists",
+            "equals": true
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "name": "计划跑号数",
+              "value": 1
+            }
+          ],
+          "_comment": "问题182：settings 缺 runAccounts 时兜底跑 1 个号（兼容旧版 loopAccounts=false）"
+        },
+        {
+          "type": "condition",
+          "probe": {
+            "type": "getVar",
+            "name": "计划跑号数"
+          },
+          "condition": {
+            "op": "equals",
+            "field": "value",
+            "equals": ""
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "name": "计划跑号数",
+              "value": 1
+            }
+          ],
+          "_comment": "问题182：runAccounts 为空时兜底 1 个号"
+        },
+        {
+          "type": "condition",
+          "probe": {
+            "type": "getVar",
+            "name": "计划跑号数"
+          },
+          "condition": {
+            "op": "lessThan",
+            "field": "value",
+            "equals": 1
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "name": "计划跑号数",
+              "value": 1
+            }
+          ],
+          "_comment": "问题182：runAccounts 非数字或小于1时兜底 1 个号"
+        },
+        {
+          "type": "condition",
+          "probe": {
+            "type": "getVar",
+            "name": "计划跑号数"
+          },
+          "condition": {
+            "op": "greaterThan",
+            "field": "value",
+            "equals": 999
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "name": "计划跑号数",
+              "value": 999
+            }
+          ],
+          "_comment": "问题182：runAccounts 超过 999 时封顶 999（长期不限号请勾一直循环）"
+        },
+        {
+          "type": "shell",
+          "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nF=\"$S/run-progress.count\"\nC=\"$S/run-continue.flag\"\nP=\"$S/recover-progress.json\"\nKEEP=0\nif [ -f \"$C\" ]; then\n  rm -f \"$C\" 2>/dev/null || true\n  KEEP=1\nfi\nif [ -f \"$P\" ]; then\n  PJ=$(cat \"$P\" 2>/dev/null)\n  case \"$PJ\" in *'\"active\":true'*) KEEP=1;; esac\nfi\nif [ \"$KEEP\" = \"1\" ] && [ -f \"$F\" ]; then\n  N=$(cat \"$F\" 2>/dev/null | tr -cd '0-9')\nelse\n  N=0\nfi\n[ -n \"$N\" ] || N=0\necho \"$N\" > \"$F\" 2>/dev/null || true\necho \"$N\"\n",
+          "varName": "已跑号数",
+          "_comment": "问题182：读取本批次已跑号数；脚本更新重启/App 更新续跑/断点恢复保留计数，手动新开批次归零"
+        },
+        {
+          "type": "log",
+          "message": "📊 问题182 批次计数：已跑 ${var:已跑号数} 个号｜设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}"
+        }
+      ],
+      "_comment": "问题182：顶层设置解析与批次计数初始化（包住原 actions[49] 断点文件初始化，保持外层 while 下标不变）"
     },
     {
       "type": "shell",
@@ -450,6 +562,12 @@
               "message": "🔄 每号更新检测：发现在线新版 master，已下载校验并覆盖本地文件 → 重启脚本加载新版"
             },
             {
+              "type": "write",
+              "path": "/var/mobile/Documents/IosAutoEngine/run-continue.flag",
+              "text": "1",
+              "_comment": "问题182：脚本更新重启前标记保留本批次已跑号数"
+            },
+            {
               "type": "restartScript"
             }
           ],
@@ -506,6 +624,12 @@
                       "message": "🔄 每号更新检测：发现在线新版 master，已下载校验并覆盖本地文件 → 重启脚本加载新版"
                     },
                     {
+                      "type": "write",
+                      "path": "/var/mobile/Documents/IosAutoEngine/run-continue.flag",
+                      "text": "1",
+                      "_comment": "问题182：脚本更新重启前标记保留本批次已跑号数"
+                    },
+                    {
                       "type": "restartScript"
                     }
                   ],
@@ -543,6 +667,42 @@
                 }
               ],
               "_comment": "问题159：首次失败才进重试；首次即 same 不重复探测网络；旧版 App 无结果变量时落 else 日志，不阻断脚本"
+            },
+            {
+              "type": "write",
+              "path": "/var/mobile/Documents/IosAutoEngine/run-continue.flag",
+              "text": "1",
+              "_comment": "问题182：先落续跑保留标记；若无新版 App 立即清掉，若有新版退出后由看门狗拉起并保留已跑号数"
+            },
+            {
+              "type": "condition",
+              "probe": {
+                "type": "checkAppUpdate",
+                "varName": "每号开始App更新结果"
+              },
+              "condition": {
+                "op": "equals",
+                "field": "updated",
+                "equals": 1
+              },
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "🔄 每号开始前更新检测：发现新版 App，已下载校验并交看门狗安装 → 退出 qiyun，待看门狗拉起新版后自动续跑当前号"
+                }
+              ],
+              "else": [
+                {
+                  "type": "shell",
+                  "cmd": "rm -f /var/mobile/Documents/IosAutoEngine/run-continue.flag 2>/dev/null || true",
+                  "_comment": "问题182：未发现新版 App，清掉续跑保留标记"
+                },
+                {
+                  "type": "log",
+                  "message": "✅ 每号开始前更新检测：App 已是最新（或旧版 App 不支持探测），继续运行本号"
+                }
+              ],
+              "_comment": "问题182：App 更新检测统一前移到每个号开始前（原每号收尾检测已移除）；有新版按需重启续跑"
             }
           ],
           "_comment": "每个号开始前做一次轻量版本探测；有新版原子替换后整脚本重启；失败重试后再定性，不再把失败冒充已最新"
@@ -102739,23 +102899,79 @@
           "type": "condition",
           "probe": {
             "type": "getVar",
-            "name": "循环跑号"
+            "name": "__fix182_gate_always__"
           },
           "condition": {
-            "op": "equals",
-            "field": "value",
-            "equals": 0
+            "op": "notEquals",
+            "field": "exists",
+            "equals": true
           },
           "actions": [
             {
-              "type": "log",
-              "message": "⏹ 已按设置只跑当前 1 个号，停止脚本，不再接下一号"
+              "type": "shell",
+              "cmd": "S=/var/mobile/Documents/IosAutoEngine\nF=\"$S/run-progress.count\"\nN=$(cat \"$F\" 2>/dev/null | tr -cd '0-9')\n[ -n \"$N\" ] || N=0\nN=$((N+1))\necho \"$N\" > \"$F\" 2>/dev/null || true\necho \"$N\"\n",
+              "varName": "已跑号数",
+              "_comment": "问题182：本号收尾（养号/注册均算1个）持久计数+1，跨更新续跑不丢"
             },
             {
-              "type": "stopAllThreads"
+              "type": "log",
+              "message": "📊 问题182 本批次已完成 ${var:已跑号数} 个号（设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}）"
+            },
+            {
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "循环跑号"
+              },
+              "condition": {
+                "op": "equals",
+                "field": "value",
+                "equals": 0
+              },
+              "actions": [
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "已跑号数"
+                  },
+                  "condition": {
+                    "op": "greaterOrEqual",
+                    "field": "value",
+                    "equals": "${var:计划跑号数}"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "⏹ 问题182：已按设置跑完 ${var:计划跑号数} 个号（本批次实际=${var:已跑号数}），停止脚本，不再接下一号"
+                    },
+                    {
+                      "type": "shell",
+                      "cmd": "rm -f /var/mobile/Documents/IosAutoEngine/run-progress.count /var/mobile/Documents/IosAutoEngine/run-continue.flag 2>/dev/null || true",
+                      "_comment": "问题182：限量跑完清批次计数，下次手动启动重新从0计"
+                    },
+                    {
+                      "type": "stopAllThreads"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "➡️ 问题182：限量跑号 ${var:已跑号数}/${var:计划跑号数}，继续接下一号"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "type": "log",
+                  "message": "♾️ 问题182：一直循环已开启，不限号数，继续接下一号"
+                }
+              ],
+              "_comment": "问题182：循环跑号=true 一直循环；false 时按 runAccounts 跑满即停（养号/注册各算1个）"
             }
           ],
-          "_comment": "单号测试：settings.loopAccounts=false 时本号收尾后直接停止"
+          "_comment": "问题182：单号停止闸门升级为“运行几个号”批量计数闸门（原位包壳，保持历史下标不变）"
         },
         {
           "type": "deleteVar",
@@ -102869,26 +103085,6 @@
             }
           ],
           "_comment": "电量闸门：低于20%才锁屏充电等待，否则直接下一号"
-        },
-        {
-          "type": "condition",
-          "_comment": "问题175：每号收尾后按需检查 App 新版；只有发现新版才下载校验安装并退出 qiyun，由看门狗拉起新版后自动续跑 master 继续下一号；已是最新则零重启继续",
-          "probe": {
-            "type": "checkAppUpdate",
-            "varName": "每号App更新结果"
-          },
-          "condition": {
-            "op": "equals",
-            "field": "updated",
-            "equals": 1
-          },
-          "actions": [
-            {
-              "type": "log",
-              "message": "🔄 每号更新检测：发现新版 App，已下载校验并交看门狗安装 → 退出 qiyun，待看门狗拉起新版后自动继续下一号"
-            }
-          ],
-          "else": []
         }
       ]
     }

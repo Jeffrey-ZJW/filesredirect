@@ -1,19 +1,19 @@
 {
-  "version": "20261227-fix181-newbie-claim",
-  "published_at": "2026-12-27 16:29:23",
-  "published_epoch": 1798360163,
+  "version": "20261227-fix182-run-count",
+  "published_at": "2026-12-27 16:53:21",
+  "published_epoch": 1798361601,
   "files": {
     "master.json": {
-      "md5": "a341e629f58ca3630ddcb989e21c3d65",
-      "size": 5181740,
+      "md5": "18abd9dde2962337b5cfbe9517f97c99",
+      "size": 5190000,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-a341e629f58ca363.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-18abd9dde2962337.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-16.deb",
-    "deb_md5": "dc5c52c9d7b49c06ece7dc160b9d5a2a",
-    "app_version": "1.0-1-40-16"
+    "deb_slot": "qiyun-1.0-1-40-17.deb",
+    "deb_md5": "02c19a58ca7b855d5a9999714b26a3b8",
+    "app_version": "1.0-1-40-17"
   }
 }
