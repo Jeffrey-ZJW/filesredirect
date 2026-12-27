@@ -1,4 +1,4 @@
-version=20261227-fix187-shuangdan-hud2
+version=20261227-fix188-hud-popup
 master_md5=d4a09c54ab291c5f32ec3aaa689e45c3
 master_size=5201462
 master_file=master-d4a09c54ab291c5f.json
