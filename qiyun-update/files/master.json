@@ -3559,15 +3559,12 @@
                         {
                           "state": "ban",
                           "words": [
-                            "冻结",
-                            "请输入11位手机号",
-                            "获取验证码",
-                            "请输入6位数字"
+                            "冻结"
                           ],
                           "actions": [
                             {
                               "type": "log",
-                              "message": "检测到明确封号/冻结字样，或养号被踢回账号登录页 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
+                              "message": "检测到明确封号/冻结字样 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
                             },
                             {
                               "type": "timestamp",
@@ -3577,10 +3574,7 @@
                             {
                               "type": "ocrFind",
                               "words": [
-                                "冻结",
-                                "请输入11位手机号",
-                                "获取验证码",
-                                "请输入6位数字"
+                                "冻结"
                               ],
                               "varName": "banText",
                               "_comment": "复用本轮帧，把命中画面 OCR 文本落变量，供记录表回查"
@@ -6812,15 +6806,12 @@
                         {
                           "state": "ban",
                           "words": [
-                            "冻结",
-                            "请输入11位手机号",
-                            "获取验证码",
-                            "请输入6位数字"
+                            "冻结"
                           ],
                           "actions": [
                             {
                               "type": "log",
-                              "message": "检测到明确封号/冻结字样，或养号被踢回账号登录页 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
+                              "message": "检测到明确封号/冻结字样 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
                             },
                             {
                               "type": "timestamp",
@@ -6830,10 +6821,7 @@
                             {
                               "type": "ocrFind",
                               "words": [
-                                "冻结",
-                                "请输入11位手机号",
-                                "获取验证码",
-                                "请输入6位数字"
+                                "冻结"
                               ],
                               "varName": "banText",
                               "_comment": "复用本轮帧，把命中画面 OCR 文本落变量，供记录表回查"
@@ -10384,15 +10372,12 @@
                         {
                           "state": "ban",
                           "words": [
-                            "冻结",
-                            "请输入11位手机号",
-                            "获取验证码",
-                            "请输入6位数字"
+                            "冻结"
                           ],
                           "actions": [
                             {
                               "type": "log",
-                              "message": "检测到明确封号/冻结字样，或养号被踢回账号登录页 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
+                              "message": "检测到明确封号/冻结字样 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
                             },
                             {
                               "type": "timestamp",
@@ -10402,10 +10387,7 @@
                             {
                               "type": "ocrFind",
                               "words": [
-                                "冻结",
-                                "请输入11位手机号",
-                                "获取验证码",
-                                "请输入6位数字"
+                                "冻结"
                               ],
                               "varName": "banText",
                               "_comment": "复用本轮帧，把命中画面 OCR 文本落变量，供记录表回查"
@@ -15169,15 +15151,12 @@
                         {
                           "state": "ban",
                           "words": [
-                            "冻结",
-                            "请输入11位手机号",
-                            "获取验证码",
-                            "请输入6位数字"
+                            "冻结"
                           ],
                           "actions": [
                             {
                               "type": "log",
-                              "message": "检测到明确封号/冻结字样，或养号被踢回账号登录页 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
+                              "message": "检测到明确封号/冻结字样 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
                             },
                             {
                               "type": "timestamp",
@@ -15187,10 +15166,7 @@
                             {
                               "type": "ocrFind",
                               "words": [
-                                "冻结",
-                                "请输入11位手机号",
-                                "获取验证码",
-                                "请输入6位数字"
+                                "冻结"
                               ],
                               "varName": "banText",
                               "_comment": "复用本轮帧，把命中画面 OCR 文本落变量，供记录表回查"
@@ -18740,15 +18716,12 @@
                         {
                           "state": "ban",
                           "words": [
-                            "冻结",
-                            "请输入11位手机号",
-                            "获取验证码",
-                            "请输入6位数字"
+                            "冻结"
                           ],
                           "actions": [
                             {
                               "type": "log",
-                              "message": "检测到明确封号/冻结字样，或养号被踢回账号登录页 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
+                              "message": "检测到明确封号/冻结字样 → 记封号记录留底，按 seed 删主台账行，回循环接下一号"
                             },
                             {
                               "type": "timestamp",
@@ -18758,10 +18731,7 @@
                             {
                               "type": "ocrFind",
                               "words": [
-                                "冻结",
-                                "请输入11位手机号",
-                                "获取验证码",
-                                "请输入6位数字"
+                                "冻结"
                               ],
                               "varName": "banText",
                               "_comment": "复用本轮帧，把命中画面 OCR 文本落变量，供记录表回查"
@@ -26716,33 +26686,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -26762,33 +26753,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -27698,33 +27710,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -27744,33 +27777,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -28680,33 +28734,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -28726,33 +28801,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -76959,33 +77055,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -77005,33 +77122,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查1】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查1】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -77941,33 +78079,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -77987,33 +78146,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查2】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查2】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -78923,33 +79103,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取奖励」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取奖励",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取奖励"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取奖励"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取奖励」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取奖励」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取奖励",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取奖励」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",
@@ -78969,33 +79170,54 @@
                           "actions": [
                             {
                               "type": "log",
-                              "message": "[领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 按OCR命中条点击"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】识别到「领取」→ 先统计本帧命中个数，再固定点第一个位置循环领取同样次数（每次：领取→点击继续）"
                             },
                             {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical",
-                              "_comment": "航海成就-领取"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370,
-                              "y": 335,
-                              "unit": "logical",
-                              "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(航海实测中心367~386,335；覆盖x349~386) 不经OCR直接点"
+                              "type": "ocrFind",
+                              "words": [
+                                "领取"
+                              ],
+                              "refresh": false,
+                              "countVar": "盛典领取数",
+                              "varName": "盛典领取首项",
+                              "_comment": "问题192：复用本轮 OCR 帧精确统计「领取」命中条目个数（等于0不重复，不刷新帧）；供 repeat 动态循环次数",
+                              "match": "equals"
                             },
                             {
                               "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
+                              "message": "[批量领取] 【捕鱼盛典-航海成就-盛典_航查3】本帧命中 ${var:盛典领取数} 个「领取」→ 循环点第一个位置 ${var:盛典领取数} 次"
                             },
                             {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "repeat",
+                              "count": "${var:盛典领取数}",
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "领取",
+                                  "unit": "logical",
+                                  "_comment": "复用本帧 OCR 第一个命中位置；列表领完一项后上移，同一坐标继续点下一个「领取」"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 0.5
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 370,
+                                  "y": 335,
+                                  "unit": "logical",
+                                  "_comment": "问题123：领取后奖励弹窗「点击继续」固定位置(370,335)，不经OCR直接点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.2
+                                }
+                              ]
+                            },
+                            {
+                              "type": "log",
+                              "message": "[优化] 【捕鱼盛典-航海成就-盛典_航查3】批量领取完成（${var:盛典领取数} 次），回下一帧 OCR 复核是否还有剩余"
                             },
                             {
                               "type": "setVar",

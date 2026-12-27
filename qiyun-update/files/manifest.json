@@ -1,19 +1,19 @@
 {
-  "version": "20261228-fix191-entry-8min",
-  "published_at": "2026-12-28 00:50:09",
-  "published_epoch": 1798390209,
+  "version": "20261228-fix192-guard-ocrbatch",
+  "published_at": "2026-12-28 01:07:55",
+  "published_epoch": 1798391275,
   "files": {
     "master.json": {
-      "md5": "e0af04a60fec57b16320c3033b70d247",
-      "size": 5212528,
+      "md5": "148e36767cb7c671e888e93de2f49727",
+      "size": 5229270,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e0af04a60fec57b1.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-148e36767cb7c671.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-23.deb",
-    "deb_md5": "7e65a3ed0126f89ba398efe128363ace",
-    "app_version": "1.0-1-40-23"
+    "deb_slot": "qiyun-1.0-1-40-24.deb",
+    "deb_md5": "a3b58064a2d13053dfb499242b526a0e",
+    "app_version": "1.0-1-40-24"
   }
 }
