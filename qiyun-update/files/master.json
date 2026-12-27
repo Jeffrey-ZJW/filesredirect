@@ -56,7 +56,7 @@
       "text": "${var:网页设置原始}",
       "key": "networkMode",
       "valueVar": "网络模式",
-      "_comment": "换IP方式：traffic=流量卡 / proxy=代理软件(酷熊) / wifi=随身WiFi，来自 App 设置 settings.json"
+      "_comment": "换IP方式：traffic=流量卡 / proxy=代理软件(酷熊) / wifi=随身WiFi / direct=本地WiFi直连(不换IP，保持当前网络)，来自 App 设置 settings.json"
     },
     {
       "type": "condition",
@@ -160,7 +160,7 @@
     },
     {
       "type": "log",
-      "message": "换IP方式（settings.networkMode）：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi）"
+      "message": "换IP方式（settings.networkMode）：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi / direct=本地WiFi直连不换IP）"
     },
     {
       "type": "deleteVar",
@@ -1386,7 +1386,7 @@
                 },
                 {
                   "type": "log",
-                  "message": "本轮换IP方式：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi）"
+                  "message": "本轮换IP方式：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi / direct=本地WiFi直连不换IP）"
                 },
                 {
                   "type": "condition",
@@ -1722,87 +1722,108 @@
                       ],
                       "else": [
                         {
-                          "type": "log",
-                          "message": "流量卡换IP：开飞行模式 3 秒 → 关飞行等 10 秒重新注册"
-                        },
-                        {
-                          "type": "setAirplane",
-                          "enabled": true,
-                          "_comment": "开飞行断网"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 3.0,
-                          "_comment": "等网络彻底断开"
-                        },
-                        {
-                          "type": "setAirplane",
-                          "enabled": false,
-                          "_comment": "关飞行，恢复流量"
-                        },
-                        {
-                          "type": "sleep",
-                          "seconds": 10.0,
-                          "_comment": "等流量重新注册拿新IP"
-                        },
-                        {
-                          "type": "log",
-                          "message": "飞行模式已关，等待流量重新注册"
-                        },
-                        {
-                          "type": "deleteVar",
-                          "name": "本次IP",
-                          "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
-                        },
-                        {
-                          "type": "while",
-                          "timeout": 150,
-                          "interval": 3.0,
-                          "probe": {
-                            "type": "publicIp",
-                            "varName": "本次IP",
-                            "_comment": "流量卡重连后轮询公网IP；拿到才放行"
-                          },
-                          "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": false
-                          },
-                          "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
-                        },
-                        {
                           "type": "condition",
                           "probe": {
                             "type": "getVar",
-                            "name": "本次IP"
+                            "name": "网络模式"
                           },
                           "condition": {
                             "op": "equals",
-                            "field": "exists",
-                            "equals": true
+                            "field": "value",
+                            "equals": "direct"
                           },
                           "actions": [
                             {
                               "type": "log",
-                              "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                              "message": "直连本地WiFi：不切流量卡、不开飞行模式、不重启随身WiFi，保持当前网络直接继续"
                             }
                           ],
                           "else": [
                             {
                               "type": "log",
-                              "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                              "message": "流量卡换IP：开飞行模式 3 秒 → 关飞行等 10 秒重新注册"
                             },
                             {
-                              "type": "stopAllThreads"
+                              "type": "setAirplane",
+                              "enabled": true,
+                              "_comment": "开飞行断网"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 3.0,
+                              "_comment": "等网络彻底断开"
+                            },
+                            {
+                              "type": "setAirplane",
+                              "enabled": false,
+                              "_comment": "关飞行，恢复流量"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 10.0,
+                              "_comment": "等流量重新注册拿新IP"
+                            },
+                            {
+                              "type": "log",
+                              "message": "飞行模式已关，等待流量重新注册"
+                            },
+                            {
+                              "type": "deleteVar",
+                              "name": "本次IP",
+                              "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 150,
+                              "interval": 3.0,
+                              "probe": {
+                                "type": "publicIp",
+                                "varName": "本次IP",
+                                "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "本次IP"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "exists",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                                },
+                                {
+                                  "type": "stopAllThreads"
+                                }
+                              ],
+                              "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                             }
                           ],
-                          "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
+                          "_comment": "问题176：direct 本地WiFi直连跳过流量卡飞行模式；else 内为原有流量卡逻辑原样保留"
                         }
                       ],
-                      "_comment": "wifi 走随身WiFi重启；其余（traffic/空/旧值）统一走流量卡飞行模式"
+                      "_comment": "问题176：四选一 networkMode：wifi 走重启随身WiFi；direct 由 else 内守卫直接跳过；其余 traffic/空/旧值走原流量卡飞行模式"
                     }
                   ],
-                  "_comment": "按 App 设置 networkMode 三选一：proxy 代理软件；wifi 随身WiFi；其余流量卡"
+                  "_comment": "按 App 设置 networkMode 四选一：direct 本地WiFi直连(不点酷熊/不开飞行模式/不切流量卡)；proxy 代理软件；wifi 随身WiFi；其余流量卡"
                 },
                 {
                   "type": "condition",
@@ -1908,98 +1929,119 @@
                       "condition": {
                         "op": "equals",
                         "field": "value",
-                        "equals": "wifi"
+                        "equals": "direct"
                       },
                       "actions": [
                         {
                           "type": "log",
-                          "message": "随身WiFi出口仍与上一号相同，不自动重复重启路由器"
+                          "message": "直连本地WiFi：出口IP与基线相同也不重试换IP，保持当前网络直接继续"
                         }
                       ],
                       "else": [
                         {
-                          "type": "while",
-                          "timeout": 20,
-                          "interval": 0,
+                          "type": "condition",
                           "probe": {
                             "type": "getVar",
-                            "name": "基线IP"
+                            "name": "网络模式"
                           },
                           "condition": {
                             "op": "equals",
                             "field": "value",
-                            "equals": "${var:本次IP}"
+                            "equals": "wifi"
                           },
                           "actions": [
                             {
-                              "type": "condition",
+                              "type": "log",
+                              "message": "随身WiFi出口仍与上一号相同，不自动重复重启路由器"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "while",
+                              "timeout": 20,
+                              "interval": 0,
                               "probe": {
-                                "type": "getAppPath",
-                                "bundleId": "com.kuxiongmobile.kuxiongmobile"
+                                "type": "getVar",
+                                "name": "基线IP"
                               },
                               "condition": {
                                 "op": "equals",
-                                "field": "ok",
-                                "equals": true
+                                "field": "value",
+                                "equals": "${var:本次IP}"
                               },
                               "actions": [
                                 {
-                                  "type": "log",
-                                  "message": "出口仍与上一号相同，酷熊再切一次（间隔≥5s）"
-                                },
-                                {
-                                  "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "一键换IP",
-                                  "unit": "logical",
-                                  "_comment": "OCR锚点点一键换IP；认不到不点"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 5.5
-                                },
-                                {
-                                  "type": "publicIp",
-                                  "varName": "本次IP"
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getAppPath",
+                                    "bundleId": "com.kuxiongmobile.kuxiongmobile"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "出口仍与上一号相同，酷熊再切一次（间隔≥5s）"
+                                    },
+                                    {
+                                      "type": "tap",
+                                      "from": "ocr",
+                                      "matchText": "一键换IP",
+                                      "unit": "logical",
+                                      "_comment": "OCR锚点点一键换IP；认不到不点"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 5.5
+                                    },
+                                    {
+                                      "type": "publicIp",
+                                      "varName": "本次IP"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "出口仍与上一号相同，流量卡再开关一次飞行模式"
+                                    },
+                                    {
+                                      "type": "setAirplane",
+                                      "enabled": true
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 3.0
+                                    },
+                                    {
+                                      "type": "setAirplane",
+                                      "enabled": false
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 10.0
+                                    },
+                                    {
+                                      "type": "publicIp",
+                                      "varName": "本次IP"
+                                    }
+                                  ],
+                                  "_comment": "重试按是否装酷熊分两支；WiFi 模式不进这段"
                                 }
                               ],
-                              "else": [
-                                {
-                                  "type": "log",
-                                  "message": "出口仍与上一号相同，流量卡再开关一次飞行模式"
-                                },
-                                {
-                                  "type": "setAirplane",
-                                  "enabled": true
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 3.0
-                                },
-                                {
-                                  "type": "setAirplane",
-                                  "enabled": false
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 10.0
-                                },
-                                {
-                                  "type": "publicIp",
-                                  "varName": "本次IP"
-                                }
-                              ],
-                              "_comment": "重试按是否装酷熊分两支；WiFi 模式不进这段"
+                              "_comment": "后续号：本轮出口=上一号基线才重试，最多 20s 兜底放行"
                             }
                           ],
-                          "_comment": "后续号：本轮出口=上一号基线才重试，最多 20s 兜底放行"
+                          "_comment": "WiFi 不重复重启；代理/流量卡才进入重试循环"
                         }
                       ],
-                      "_comment": "WiFi 不重复重启；代理/流量卡才进入重试循环"
+                      "_comment": "问题176：direct 不做出口IP比对和换IP重试；else 内原有 wifi 不重启 / proxy 酷熊重试 / traffic 飞行模式重试原样保留"
                     }
                   ],
                   "else": [],
-                  "_comment": "首轮无基线IP，切一次即过，不比对"
+                  "_comment": "首轮无基线IP，切一次即过，不比对；问题176：direct 命中内层守卫只记日志不重试"
                 },
                 {
                   "type": "setVar",
@@ -52392,7 +52434,7 @@
             },
             {
               "type": "log",
-              "message": "本轮换IP方式：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi）"
+              "message": "本轮换IP方式：${var:网络模式}（traffic=流量卡 / proxy=代理软件 / wifi=随身WiFi / direct=本地WiFi直连不换IP）"
             },
             {
               "type": "condition",
@@ -52728,87 +52770,108 @@
                   ],
                   "else": [
                     {
-                      "type": "log",
-                      "message": "流量卡换IP：开飞行模式 3 秒 → 关飞行等 10 秒重新注册"
-                    },
-                    {
-                      "type": "setAirplane",
-                      "enabled": true,
-                      "_comment": "开飞行断网"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": 3.0,
-                      "_comment": "等网络彻底断开"
-                    },
-                    {
-                      "type": "setAirplane",
-                      "enabled": false,
-                      "_comment": "关飞行，恢复流量"
-                    },
-                    {
-                      "type": "sleep",
-                      "seconds": 10.0,
-                      "_comment": "等流量重新注册拿新IP"
-                    },
-                    {
-                      "type": "log",
-                      "message": "飞行模式已关，等待流量重新注册"
-                    },
-                    {
-                      "type": "deleteVar",
-                      "name": "本次IP",
-                      "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
-                    },
-                    {
-                      "type": "while",
-                      "timeout": 150,
-                      "interval": 3.0,
-                      "probe": {
-                        "type": "publicIp",
-                        "varName": "本次IP",
-                        "_comment": "流量卡重连后轮询公网IP；拿到才放行"
-                      },
-                      "condition": {
-                        "op": "equals",
-                        "field": "ok",
-                        "equals": false
-                      },
-                      "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
-                    },
-                    {
                       "type": "condition",
                       "probe": {
                         "type": "getVar",
-                        "name": "本次IP"
+                        "name": "网络模式"
                       },
                       "condition": {
                         "op": "equals",
-                        "field": "exists",
-                        "equals": true
+                        "field": "value",
+                        "equals": "direct"
                       },
                       "actions": [
                         {
                           "type": "log",
-                          "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                          "message": "直连本地WiFi：不切流量卡、不开飞行模式、不重启随身WiFi，保持当前网络直接继续"
                         }
                       ],
                       "else": [
                         {
                           "type": "log",
-                          "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                          "message": "流量卡换IP：开飞行模式 3 秒 → 关飞行等 10 秒重新注册"
                         },
                         {
-                          "type": "stopAllThreads"
+                          "type": "setAirplane",
+                          "enabled": true,
+                          "_comment": "开飞行断网"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 3.0,
+                          "_comment": "等网络彻底断开"
+                        },
+                        {
+                          "type": "setAirplane",
+                          "enabled": false,
+                          "_comment": "关飞行，恢复流量"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 10.0,
+                          "_comment": "等流量重新注册拿新IP"
+                        },
+                        {
+                          "type": "log",
+                          "message": "飞行模式已关，等待流量重新注册"
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "本次IP",
+                          "_comment": "清掉旧IP，确保下面拿到的是重连后的公网IP"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 150,
+                          "interval": 3.0,
+                          "probe": {
+                            "type": "publicIp",
+                            "varName": "本次IP",
+                            "_comment": "流量卡重连后轮询公网IP；拿到才放行"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "_comment": "流量卡重连等待：最长150秒，拿到公网IP才放行"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "✅ 流量卡已重连，出口IP：${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 流量卡重连超时仍未拿到出口IP，不启动游戏，停止脚本"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ],
+                          "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
                         }
                       ],
-                      "_comment": "二次闸门：重连超时且没拿到IP就停脚本，避免离线启动"
+                      "_comment": "问题176：direct 本地WiFi直连跳过流量卡飞行模式；else 内为原有流量卡逻辑原样保留"
                     }
                   ],
-                  "_comment": "wifi 走随身WiFi重启；其余（traffic/空/旧值）统一走流量卡飞行模式"
+                  "_comment": "问题176：四选一 networkMode：wifi 走重启随身WiFi；direct 由 else 内守卫直接跳过；其余 traffic/空/旧值走原流量卡飞行模式"
                 }
               ],
-              "_comment": "按 App 设置 networkMode 三选一：proxy 代理软件；wifi 随身WiFi；其余流量卡"
+              "_comment": "按 App 设置 networkMode 四选一：direct 本地WiFi直连(不点酷熊/不开飞行模式/不切流量卡)；proxy 代理软件；wifi 随身WiFi；其余流量卡"
             },
             {
               "type": "condition",
@@ -52914,98 +52977,119 @@
                   "condition": {
                     "op": "equals",
                     "field": "value",
-                    "equals": "wifi"
+                    "equals": "direct"
                   },
                   "actions": [
                     {
                       "type": "log",
-                      "message": "随身WiFi出口仍与上一号相同，不自动重复重启路由器"
+                      "message": "直连本地WiFi：出口IP与基线相同也不重试换IP，保持当前网络直接继续"
                     }
                   ],
                   "else": [
                     {
-                      "type": "while",
-                      "timeout": 20,
-                      "interval": 0,
+                      "type": "condition",
                       "probe": {
                         "type": "getVar",
-                        "name": "基线IP"
+                        "name": "网络模式"
                       },
                       "condition": {
                         "op": "equals",
                         "field": "value",
-                        "equals": "${var:本次IP}"
+                        "equals": "wifi"
                       },
                       "actions": [
                         {
-                          "type": "condition",
+                          "type": "log",
+                          "message": "随身WiFi出口仍与上一号相同，不自动重复重启路由器"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "while",
+                          "timeout": 20,
+                          "interval": 0,
                           "probe": {
-                            "type": "getAppPath",
-                            "bundleId": "com.kuxiongmobile.kuxiongmobile"
+                            "type": "getVar",
+                            "name": "基线IP"
                           },
                           "condition": {
                             "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "field": "value",
+                            "equals": "${var:本次IP}"
                           },
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "出口仍与上一号相同，酷熊再切一次（间隔≥5s）"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "一键换IP",
-                              "unit": "logical",
-                              "_comment": "OCR锚点点一键换IP；认不到不点"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 5.5
-                            },
-                            {
-                              "type": "publicIp",
-                              "varName": "本次IP"
+                              "type": "condition",
+                              "probe": {
+                                "type": "getAppPath",
+                                "bundleId": "com.kuxiongmobile.kuxiongmobile"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "出口仍与上一号相同，酷熊再切一次（间隔≥5s）"
+                                },
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "一键换IP",
+                                  "unit": "logical",
+                                  "_comment": "OCR锚点点一键换IP；认不到不点"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 5.5
+                                },
+                                {
+                                  "type": "publicIp",
+                                  "varName": "本次IP"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "出口仍与上一号相同，流量卡再开关一次飞行模式"
+                                },
+                                {
+                                  "type": "setAirplane",
+                                  "enabled": true
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 3.0
+                                },
+                                {
+                                  "type": "setAirplane",
+                                  "enabled": false
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 10.0
+                                },
+                                {
+                                  "type": "publicIp",
+                                  "varName": "本次IP"
+                                }
+                              ],
+                              "_comment": "重试按是否装酷熊分两支；WiFi 模式不进这段"
                             }
                           ],
-                          "else": [
-                            {
-                              "type": "log",
-                              "message": "出口仍与上一号相同，流量卡再开关一次飞行模式"
-                            },
-                            {
-                              "type": "setAirplane",
-                              "enabled": true
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 3.0
-                            },
-                            {
-                              "type": "setAirplane",
-                              "enabled": false
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 10.0
-                            },
-                            {
-                              "type": "publicIp",
-                              "varName": "本次IP"
-                            }
-                          ],
-                          "_comment": "重试按是否装酷熊分两支；WiFi 模式不进这段"
+                          "_comment": "后续号：本轮出口=上一号基线才重试，最多 20s 兜底放行"
                         }
                       ],
-                      "_comment": "后续号：本轮出口=上一号基线才重试，最多 20s 兜底放行"
+                      "_comment": "WiFi 不重复重启；代理/流量卡才进入重试循环"
                     }
                   ],
-                  "_comment": "WiFi 不重复重启；代理/流量卡才进入重试循环"
+                  "_comment": "问题176：direct 不做出口IP比对和换IP重试；else 内原有 wifi 不重启 / proxy 酷熊重试 / traffic 飞行模式重试原样保留"
                 }
               ],
               "else": [],
-              "_comment": "首轮无基线IP，切一次即过，不比对"
+              "_comment": "首轮无基线IP，切一次即过，不比对；问题176：direct 命中内层守卫只记日志不重试"
             },
             {
               "type": "setVar",
