@@ -1,4 +1,4 @@
-version=20261227-fix174-logclean
-master_md5=066e902338b68a587d317db3d68a3efc
-master_size=5143662
-master_file=master-066e902338b68a58.json
+version=20261227-fix175-appupdate
+master_md5=b6eba69ce68685953d106cf5b04055e5
+master_size=5144497
+master_file=master-b6eba69ce6868595.json

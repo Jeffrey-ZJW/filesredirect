@@ -102099,6 +102099,26 @@
             }
           ],
           "_comment": "电量闸门：低于20%才锁屏充电等待，否则直接下一号"
+        },
+        {
+          "type": "condition",
+          "_comment": "问题175：每号收尾后按需检查 App 新版；只有发现新版才下载校验安装并退出 qiyun，由看门狗拉起新版后自动续跑 master 继续下一号；已是最新则零重启继续",
+          "probe": {
+            "type": "checkAppUpdate",
+            "varName": "每号App更新结果"
+          },
+          "condition": {
+            "op": "equals",
+            "field": "updated",
+            "equals": 1
+          },
+          "actions": [
+            {
+              "type": "log",
+              "message": "🔄 每号更新检测：发现新版 App，已下载校验并交看门狗安装 → 退出 qiyun，待看门狗拉起新版后自动继续下一号"
+            }
+          ],
+          "else": []
         }
       ]
     }
