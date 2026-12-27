@@ -1,7 +1,7 @@
 {
-  "version": "20261227-fix187-shuangdan-hud",
-  "published_at": "2026-12-27 20:18:18",
-  "published_epoch": 1798373898,
+  "version": "20261227-fix187-shuangdan-hud2",
+  "published_at": "2026-12-27 20:22:08",
+  "published_epoch": 1798374128,
   "files": {
     "master.json": {
       "md5": "d4a09c54ab291c5f32ec3aaa689e45c3",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-20.deb",
-    "deb_md5": "2adda314c5b897a82d7b6f36b0f50d54",
-    "app_version": "1.0-1-40-20"
+    "deb_slot": "qiyun-1.0-1-40-21.deb",
+    "deb_md5": "225511eff81d496b656fb93c34c9b68b",
+    "app_version": "1.0-1-40-21"
   }
 }
