@@ -1,19 +1,19 @@
 {
-  "version": "20261227-fix172-dayreset-jiema",
-  "published_at": "2026-12-27 10:14:41",
-  "published_epoch": 1798337681,
+  "version": "20261227-fix173-loginprobe",
+  "published_at": "2026-12-27 11:23:04",
+  "published_epoch": 1798341784,
   "files": {
     "master.json": {
-      "md5": "cb6d1f0c6e2ee21cbdcb7bbeff5278ad",
-      "size": 5005446,
+      "md5": "d7373b8f0f873efac23a6fe2ca3c8942",
+      "size": 5144310,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-cb6d1f0c6e2ee21c.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d7373b8f0f873efa.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-13.deb",
-    "deb_md5": "11b2e3a07d21e6762326d9dd72c73eaa",
-    "app_version": "1.0-1-40-13"
+    "deb_slot": "qiyun-1.0-1-40-14.deb",
+    "deb_md5": "00288907a60fbddc25dbb7c56cd38fa2",
+    "app_version": "1.0-1-40-14"
   }
 }

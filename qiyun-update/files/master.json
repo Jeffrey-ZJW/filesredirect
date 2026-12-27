@@ -5597,6 +5597,11 @@
                                   "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                                 },
                                 {
+                                  "type": "timestamp",
+                                  "name": "loginFirstStart",
+                                  "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                                },
+                                {
                                   "type": "log",
                                   "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                                 },
@@ -5697,102 +5702,445 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                     },
                                     {
-                                      "type": "killApp",
-                                      "bundleId": "com.gzlj.fishdecisive",
-                                      "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
+                                      "type": "sqlRow",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                      "params": [
+                                        "${var:loginFirstStart}"
+                                      ],
+                                      "map": {
+                                        "firstElapsed": "firstElapsed"
+                                      },
+                                      "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "firstElapsed"
                                       },
                                       "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
+                                        "op": "greaterOrEqual",
+                                        "field": "value",
+                                        "equals": 120000
                                       },
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "游戏重启拉起指令已返回成功"
-                                        }
-                                      ],
-                                      "else": [
+                                          "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                        },
                                         {
-                                          "type": "log",
-                                          "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                        }
-                                      ],
-                                      "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 8.0
-                                    },
-                                    {
-                                      "type": "while",
-                                      "timeout": 120,
-                                      "interval": 2.0,
-                                      "probe": {
-                                        "type": "fishInject",
-                                        "timeout": 5
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "injectOk",
-                                        "equals": false
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                          "type": "gameLoginProbe",
+                                          "timeout": 6,
+                                          "varName": "loginProbe",
+                                          "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                         },
                                         {
                                           "type": "condition",
                                           "probe": {
-                                            "type": "runApp",
-                                            "bundleId": "com.gzlj.fishdecisive"
+                                            "type": "getVar",
+                                            "name": "loginProbe"
                                           },
                                           "condition": {
                                             "op": "equals",
-                                            "field": "ok",
+                                            "field": "value.banned",
                                             "equals": true
                                           },
-                                          "actions": [],
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                            },
+                                            {
+                                              "type": "timestamp",
+                                              "name": "banTs",
+                                              "_comment": "记录命中时刻 13 位毫秒戳"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "banText",
+                                              "value": "游戏登录层探测返回封号 sc_err -200801",
+                                              "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                            },
+                                            {
+                                              "type": "sqlCreate",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "table": "封号记录",
+                                              "columns": [
+                                                "时间戳",
+                                                "seed",
+                                                "当前账号",
+                                                "手机号",
+                                                "昵称",
+                                                "画面文本",
+                                                "票状态",
+                                                "换票时间"
+                                              ],
+                                              "_comment": "记录表幂等建表；全 TEXT"
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                              "params": [
+                                                "${var:banTs}",
+                                                "${var:seed}",
+                                                "${var:当前账号}",
+                                                "${var:手机号}",
+                                                "${var:昵称}",
+                                                "${var:banText}",
+                                                "",
+                                                ""
+                                              ],
+                                              "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 30,
+                                              "interval": 3,
+                                              "probe": {
+                                                "type": "barkReport",
+                                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                                "sound": "alarm",
+                                                "level": "critical",
+                                                "timeout": 10,
+                                                "varName": "封号Bark结果",
+                                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                                },
+                                                {
+                                                  "type": "while",
+                                                  "timeout": 25,
+                                                  "interval": 0.2,
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 2,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": false
+                                                  },
+                                                  "actions": []
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 1,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                    },
+                                                    {
+                                                      "type": "stopAllThreads"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                              "params": [
+                                                "${var:seed}"
+                                              ],
+                                              "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "已删主台账行，回循环头自动接下一号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "seed"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "当前账号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "手机号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "昵称"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "sms"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "refreshtoken"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "token"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "openid"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "登录名"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "容器路径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "玩家文本"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "强化石"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "上报结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "留存结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "清弹窗",
+                                              "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                            },
+                                            {
+                                              "type": "continueLoop",
+                                              "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "游戏重启拉起指令已返回成功"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                                }
+                                              ],
+                                              "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 8.0
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 120,
+                                              "interval": 2.0,
+                                              "probe": {
+                                                "type": "fishInject",
+                                                "timeout": 5
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "injectOk",
+                                                "equals": false
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "runApp",
+                                                    "bundleId": "com.gzlj.fishdecisive"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [],
+                                                  "else": []
+                                                }
+                                              ],
+                                              "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped",
+                                              "_comment": "重启完成，允许重新从第1次点手机登录"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginTapCount"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "进大厅"
+                                            }
+                                          ],
+                                          "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "loginWaitNoted"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "exists",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "loginWaitNoted",
+                                              "value": 1
+                                            }
+                                          ],
                                           "else": []
                                         }
                                       ],
-                                      "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "selectTapped",
-                                      "_comment": "重启完成，允许重新从第1次点手机登录"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginTapCount"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginStart"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "进大厅"
+                                      "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                     }
                                   ]
                                 }
@@ -5800,7 +6148,7 @@
                               "else": []
                             }
                           ],
-                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来"
+                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程"
                         },
                         {
                           "state": "tomorrowEntry",
@@ -8740,6 +9088,11 @@
                                   "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                                 },
                                 {
+                                  "type": "timestamp",
+                                  "name": "loginFirstStart",
+                                  "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                                },
+                                {
                                   "type": "log",
                                   "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                                 },
@@ -8840,102 +9193,445 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                     },
                                     {
-                                      "type": "killApp",
-                                      "bundleId": "com.gzlj.fishdecisive",
-                                      "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
+                                      "type": "sqlRow",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                      "params": [
+                                        "${var:loginFirstStart}"
+                                      ],
+                                      "map": {
+                                        "firstElapsed": "firstElapsed"
+                                      },
+                                      "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "firstElapsed"
                                       },
                                       "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
+                                        "op": "greaterOrEqual",
+                                        "field": "value",
+                                        "equals": 120000
                                       },
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "游戏重启拉起指令已返回成功"
-                                        }
-                                      ],
-                                      "else": [
+                                          "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                        },
                                         {
-                                          "type": "log",
-                                          "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                        }
-                                      ],
-                                      "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 8.0
-                                    },
-                                    {
-                                      "type": "while",
-                                      "timeout": 120,
-                                      "interval": 2.0,
-                                      "probe": {
-                                        "type": "fishInject",
-                                        "timeout": 5
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "injectOk",
-                                        "equals": false
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                          "type": "gameLoginProbe",
+                                          "timeout": 6,
+                                          "varName": "loginProbe",
+                                          "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                         },
                                         {
                                           "type": "condition",
                                           "probe": {
-                                            "type": "runApp",
-                                            "bundleId": "com.gzlj.fishdecisive"
+                                            "type": "getVar",
+                                            "name": "loginProbe"
                                           },
                                           "condition": {
                                             "op": "equals",
-                                            "field": "ok",
+                                            "field": "value.banned",
                                             "equals": true
                                           },
-                                          "actions": [],
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                            },
+                                            {
+                                              "type": "timestamp",
+                                              "name": "banTs",
+                                              "_comment": "记录命中时刻 13 位毫秒戳"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "banText",
+                                              "value": "游戏登录层探测返回封号 sc_err -200801",
+                                              "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                            },
+                                            {
+                                              "type": "sqlCreate",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "table": "封号记录",
+                                              "columns": [
+                                                "时间戳",
+                                                "seed",
+                                                "当前账号",
+                                                "手机号",
+                                                "昵称",
+                                                "画面文本",
+                                                "票状态",
+                                                "换票时间"
+                                              ],
+                                              "_comment": "记录表幂等建表；全 TEXT"
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                              "params": [
+                                                "${var:banTs}",
+                                                "${var:seed}",
+                                                "${var:当前账号}",
+                                                "${var:手机号}",
+                                                "${var:昵称}",
+                                                "${var:banText}",
+                                                "",
+                                                ""
+                                              ],
+                                              "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 30,
+                                              "interval": 3,
+                                              "probe": {
+                                                "type": "barkReport",
+                                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                                "sound": "alarm",
+                                                "level": "critical",
+                                                "timeout": 10,
+                                                "varName": "封号Bark结果",
+                                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                                },
+                                                {
+                                                  "type": "while",
+                                                  "timeout": 25,
+                                                  "interval": 0.2,
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 2,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": false
+                                                  },
+                                                  "actions": []
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 1,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                    },
+                                                    {
+                                                      "type": "stopAllThreads"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                              "params": [
+                                                "${var:seed}"
+                                              ],
+                                              "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "已删主台账行，回循环头自动接下一号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "seed"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "当前账号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "手机号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "昵称"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "sms"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "refreshtoken"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "token"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "openid"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "登录名"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "容器路径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "玩家文本"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "强化石"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "上报结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "留存结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "清弹窗",
+                                              "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                            },
+                                            {
+                                              "type": "continueLoop",
+                                              "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "游戏重启拉起指令已返回成功"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                                }
+                                              ],
+                                              "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 8.0
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 120,
+                                              "interval": 2.0,
+                                              "probe": {
+                                                "type": "fishInject",
+                                                "timeout": 5
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "injectOk",
+                                                "equals": false
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "runApp",
+                                                    "bundleId": "com.gzlj.fishdecisive"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [],
+                                                  "else": []
+                                                }
+                                              ],
+                                              "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped",
+                                              "_comment": "重启完成，允许重新从第1次点手机登录"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginTapCount"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "进大厅"
+                                            }
+                                          ],
+                                          "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "loginWaitNoted"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "exists",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "loginWaitNoted",
+                                              "value": 1
+                                            }
+                                          ],
                                           "else": []
                                         }
                                       ],
-                                      "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "selectTapped",
-                                      "_comment": "重启完成，允许重新从第1次点手机登录"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginTapCount"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginStart"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "进大厅"
+                                      "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                     }
                                   ]
                                 }
@@ -8943,7 +9639,7 @@
                               "else": []
                             }
                           ],
-                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来"
+                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程"
                         },
                         {
                           "state": "arena",
@@ -16752,6 +17448,11 @@
                                   "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                                 },
                                 {
+                                  "type": "timestamp",
+                                  "name": "loginFirstStart",
+                                  "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                                },
+                                {
                                   "type": "log",
                                   "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                                 },
@@ -16852,102 +17553,445 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                      "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                     },
                                     {
-                                      "type": "killApp",
-                                      "bundleId": "com.gzlj.fishdecisive",
-                                      "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
+                                      "type": "sqlRow",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                      "params": [
+                                        "${var:loginFirstStart}"
+                                      ],
+                                      "map": {
+                                        "firstElapsed": "firstElapsed"
+                                      },
+                                      "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "firstElapsed"
                                       },
                                       "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
+                                        "op": "greaterOrEqual",
+                                        "field": "value",
+                                        "equals": 120000
                                       },
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "游戏重启拉起指令已返回成功"
-                                        }
-                                      ],
-                                      "else": [
+                                          "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                        },
                                         {
-                                          "type": "log",
-                                          "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                        }
-                                      ],
-                                      "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 8.0
-                                    },
-                                    {
-                                      "type": "while",
-                                      "timeout": 120,
-                                      "interval": 2.0,
-                                      "probe": {
-                                        "type": "fishInject",
-                                        "timeout": 5
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "injectOk",
-                                        "equals": false
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                          "type": "gameLoginProbe",
+                                          "timeout": 6,
+                                          "varName": "loginProbe",
+                                          "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                         },
                                         {
                                           "type": "condition",
                                           "probe": {
-                                            "type": "runApp",
-                                            "bundleId": "com.gzlj.fishdecisive"
+                                            "type": "getVar",
+                                            "name": "loginProbe"
                                           },
                                           "condition": {
                                             "op": "equals",
-                                            "field": "ok",
+                                            "field": "value.banned",
                                             "equals": true
                                           },
-                                          "actions": [],
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                            },
+                                            {
+                                              "type": "timestamp",
+                                              "name": "banTs",
+                                              "_comment": "记录命中时刻 13 位毫秒戳"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "banText",
+                                              "value": "游戏登录层探测返回封号 sc_err -200801",
+                                              "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                            },
+                                            {
+                                              "type": "sqlCreate",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "table": "封号记录",
+                                              "columns": [
+                                                "时间戳",
+                                                "seed",
+                                                "当前账号",
+                                                "手机号",
+                                                "昵称",
+                                                "画面文本",
+                                                "票状态",
+                                                "换票时间"
+                                              ],
+                                              "_comment": "记录表幂等建表；全 TEXT"
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                              "params": [
+                                                "${var:banTs}",
+                                                "${var:seed}",
+                                                "${var:当前账号}",
+                                                "${var:手机号}",
+                                                "${var:昵称}",
+                                                "${var:banText}",
+                                                "",
+                                                ""
+                                              ],
+                                              "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 30,
+                                              "interval": 3,
+                                              "probe": {
+                                                "type": "barkReport",
+                                                "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                                "sound": "alarm",
+                                                "level": "critical",
+                                                "timeout": 10,
+                                                "varName": "封号Bark结果",
+                                                "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                                },
+                                                {
+                                                  "type": "while",
+                                                  "timeout": 25,
+                                                  "interval": 0.2,
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 2,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": false
+                                                  },
+                                                  "actions": []
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "killProcessUntilGone",
+                                                    "processName": "Fuel5",
+                                                    "maxAttempts": 1,
+                                                    "interval": 0.3
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                    },
+                                                    {
+                                                      "type": "stopAllThreads"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                              "params": [
+                                                "${var:seed}"
+                                              ],
+                                              "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                            },
+                                            {
+                                              "type": "log",
+                                              "message": "已删主台账行，回循环头自动接下一号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "seed"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "当前账号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "手机号"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "昵称"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "sms"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "refreshtoken"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "token"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "openid"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "登录名"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "容器路径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "玩家文本"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "强化石"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "上报结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "留存结果"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "清弹窗",
+                                              "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                            },
+                                            {
+                                              "type": "continueLoop",
+                                              "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                            },
+                                            {
+                                              "type": "killApp",
+                                              "bundleId": "com.gzlj.fishdecisive",
+                                              "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "游戏重启拉起指令已返回成功"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                                }
+                                              ],
+                                              "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 8.0
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 120,
+                                              "interval": 2.0,
+                                              "probe": {
+                                                "type": "fishInject",
+                                                "timeout": 5
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "injectOk",
+                                                "equals": false
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "runApp",
+                                                    "bundleId": "com.gzlj.fishdecisive"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [],
+                                                  "else": []
+                                                }
+                                              ],
+                                              "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "selectTapped",
+                                              "_comment": "重启完成，允许重新从第1次点手机登录"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginTapCount"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginFirstStart"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginWaitNoted"
+                                            },
+                                            {
+                                              "type": "deleteVar",
+                                              "name": "loginProbe"
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 1.0
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "进大厅"
+                                            }
+                                          ],
+                                          "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "loginWaitNoted"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "exists",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "loginWaitNoted",
+                                              "value": 1
+                                            }
+                                          ],
                                           "else": []
                                         }
                                       ],
-                                      "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "selectTapped",
-                                      "_comment": "重启完成，允许重新从第1次点手机登录"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginTapCount"
-                                    },
-                                    {
-                                      "type": "deleteVar",
-                                      "name": "loginStart"
-                                    },
-                                    {
-                                      "type": "sleep",
-                                      "seconds": 1.0
-                                    },
-                                    {
-                                      "type": "setVar",
-                                      "name": "流程",
-                                      "value": "进大厅"
+                                      "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                     }
                                   ]
                                 }
@@ -16955,7 +17999,7 @@
                               "else": []
                             }
                           ],
-                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来"
+                          "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程"
                         },
                         {
                           "state": "arena",
@@ -53587,6 +54631,11 @@
                               "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                             },
                             {
+                              "type": "timestamp",
+                              "name": "loginFirstStart",
+                              "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                            },
+                            {
                               "type": "log",
                               "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                             },
@@ -53687,102 +54736,445 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                 },
                                 {
-                                  "type": "killApp",
-                                  "bundleId": "com.gzlj.fishdecisive",
-                                  "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                  "params": [
+                                    "${var:loginFirstStart}"
+                                  ],
+                                  "map": {
+                                    "firstElapsed": "firstElapsed"
+                                  },
+                                  "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                 },
                                 {
                                   "type": "condition",
                                   "probe": {
-                                    "type": "runApp",
-                                    "bundleId": "com.gzlj.fishdecisive"
+                                    "type": "getVar",
+                                    "name": "firstElapsed"
                                   },
                                   "condition": {
-                                    "op": "equals",
-                                    "field": "ok",
-                                    "equals": true
+                                    "op": "greaterOrEqual",
+                                    "field": "value",
+                                    "equals": 120000
                                   },
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "游戏重启拉起指令已返回成功"
-                                    }
-                                  ],
-                                  "else": [
+                                      "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                    },
                                     {
-                                      "type": "log",
-                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                    }
-                                  ],
-                                  "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 8.0
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 120,
-                                  "interval": 2.0,
-                                  "probe": {
-                                    "type": "fishInject",
-                                    "timeout": 5
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "injectOk",
-                                    "equals": false
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                      "type": "gameLoginProbe",
+                                      "timeout": 6,
+                                      "varName": "loginProbe",
+                                      "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "loginProbe"
                                       },
                                       "condition": {
                                         "op": "equals",
-                                        "field": "ok",
+                                        "field": "value.banned",
                                         "equals": true
                                       },
-                                      "actions": [],
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "banTs",
+                                          "_comment": "记录命中时刻 13 位毫秒戳"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "banText",
+                                          "value": "游戏登录层探测返回封号 sc_err -200801",
+                                          "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                        },
+                                        {
+                                          "type": "sqlCreate",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "table": "封号记录",
+                                          "columns": [
+                                            "时间戳",
+                                            "seed",
+                                            "当前账号",
+                                            "手机号",
+                                            "昵称",
+                                            "画面文本",
+                                            "票状态",
+                                            "换票时间"
+                                          ],
+                                          "_comment": "记录表幂等建表；全 TEXT"
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                          "params": [
+                                            "${var:banTs}",
+                                            "${var:seed}",
+                                            "${var:当前账号}",
+                                            "${var:手机号}",
+                                            "${var:昵称}",
+                                            "${var:banText}",
+                                            "",
+                                            ""
+                                          ],
+                                          "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 30,
+                                          "interval": 3,
+                                          "probe": {
+                                            "type": "barkReport",
+                                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                            "sound": "alarm",
+                                            "level": "critical",
+                                            "timeout": 10,
+                                            "varName": "封号Bark结果",
+                                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": false
+                                          },
+                                          "actions": []
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "killProcessUntilGone",
+                                            "processName": "Fuel5",
+                                            "maxAttempts": 2,
+                                            "interval": 0.3
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 25,
+                                              "interval": 0.2,
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 1,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                },
+                                                {
+                                                  "type": "stopAllThreads"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                          "params": [
+                                            "${var:seed}"
+                                          ],
+                                          "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "已删主台账行，回循环头自动接下一号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "seed"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "当前账号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "手机号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "昵称"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "sms"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "refreshtoken"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "token"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "openid"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "登录名"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "容器路径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "玩家文本"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "强化石"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "上报结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "留存结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "清弹窗",
+                                          "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                        },
+                                        {
+                                          "type": "continueLoop",
+                                          "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "runApp",
+                                            "bundleId": "com.gzlj.fishdecisive"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏重启拉起指令已返回成功"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                            }
+                                          ],
+                                          "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 8.0
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 120,
+                                          "interval": 2.0,
+                                          "probe": {
+                                            "type": "fishInject",
+                                            "timeout": 5
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "injectOk",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [],
+                                              "else": []
+                                            }
+                                          ],
+                                          "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped",
+                                          "_comment": "重启完成，允许重新从第1次点手机登录"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginTapCount"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "进大厅"
+                                        }
+                                      ],
+                                      "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "loginWaitNoted"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "exists",
+                                        "equals": false
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginWaitNoted",
+                                          "value": 1
+                                        }
+                                      ],
                                       "else": []
                                     }
                                   ],
-                                  "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "selectTapped",
-                                  "_comment": "重启完成，允许重新从第1次点手机登录"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginTapCount"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginStart"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "进大厅"
+                                  "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                 }
                               ]
                             }
@@ -53790,7 +55182,7 @@
                           "else": []
                         }
                       ],
-                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来",
+                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程",
                       "notWords": [
                         "账号登录",
                         "进入游戏",
@@ -57463,6 +58855,11 @@
                               "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                             },
                             {
+                              "type": "timestamp",
+                              "name": "loginFirstStart",
+                              "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                            },
+                            {
                               "type": "log",
                               "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                             },
@@ -57563,102 +58960,445 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                 },
                                 {
-                                  "type": "killApp",
-                                  "bundleId": "com.gzlj.fishdecisive",
-                                  "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                  "params": [
+                                    "${var:loginFirstStart}"
+                                  ],
+                                  "map": {
+                                    "firstElapsed": "firstElapsed"
+                                  },
+                                  "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                 },
                                 {
                                   "type": "condition",
                                   "probe": {
-                                    "type": "runApp",
-                                    "bundleId": "com.gzlj.fishdecisive"
+                                    "type": "getVar",
+                                    "name": "firstElapsed"
                                   },
                                   "condition": {
-                                    "op": "equals",
-                                    "field": "ok",
-                                    "equals": true
+                                    "op": "greaterOrEqual",
+                                    "field": "value",
+                                    "equals": 120000
                                   },
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "游戏重启拉起指令已返回成功"
-                                    }
-                                  ],
-                                  "else": [
+                                      "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                    },
                                     {
-                                      "type": "log",
-                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                    }
-                                  ],
-                                  "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 8.0
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 120,
-                                  "interval": 2.0,
-                                  "probe": {
-                                    "type": "fishInject",
-                                    "timeout": 5
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "injectOk",
-                                    "equals": false
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                      "type": "gameLoginProbe",
+                                      "timeout": 6,
+                                      "varName": "loginProbe",
+                                      "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "loginProbe"
                                       },
                                       "condition": {
                                         "op": "equals",
-                                        "field": "ok",
+                                        "field": "value.banned",
                                         "equals": true
                                       },
-                                      "actions": [],
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "banTs",
+                                          "_comment": "记录命中时刻 13 位毫秒戳"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "banText",
+                                          "value": "游戏登录层探测返回封号 sc_err -200801",
+                                          "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                        },
+                                        {
+                                          "type": "sqlCreate",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "table": "封号记录",
+                                          "columns": [
+                                            "时间戳",
+                                            "seed",
+                                            "当前账号",
+                                            "手机号",
+                                            "昵称",
+                                            "画面文本",
+                                            "票状态",
+                                            "换票时间"
+                                          ],
+                                          "_comment": "记录表幂等建表；全 TEXT"
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                          "params": [
+                                            "${var:banTs}",
+                                            "${var:seed}",
+                                            "${var:当前账号}",
+                                            "${var:手机号}",
+                                            "${var:昵称}",
+                                            "${var:banText}",
+                                            "",
+                                            ""
+                                          ],
+                                          "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 30,
+                                          "interval": 3,
+                                          "probe": {
+                                            "type": "barkReport",
+                                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                            "sound": "alarm",
+                                            "level": "critical",
+                                            "timeout": 10,
+                                            "varName": "封号Bark结果",
+                                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": false
+                                          },
+                                          "actions": []
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "killProcessUntilGone",
+                                            "processName": "Fuel5",
+                                            "maxAttempts": 2,
+                                            "interval": 0.3
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 25,
+                                              "interval": 0.2,
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 1,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                },
+                                                {
+                                                  "type": "stopAllThreads"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                          "params": [
+                                            "${var:seed}"
+                                          ],
+                                          "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "已删主台账行，回循环头自动接下一号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "seed"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "当前账号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "手机号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "昵称"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "sms"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "refreshtoken"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "token"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "openid"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "登录名"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "容器路径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "玩家文本"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "强化石"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "上报结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "留存结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "清弹窗",
+                                          "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                        },
+                                        {
+                                          "type": "continueLoop",
+                                          "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "runApp",
+                                            "bundleId": "com.gzlj.fishdecisive"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏重启拉起指令已返回成功"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                            }
+                                          ],
+                                          "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 8.0
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 120,
+                                          "interval": 2.0,
+                                          "probe": {
+                                            "type": "fishInject",
+                                            "timeout": 5
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "injectOk",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [],
+                                              "else": []
+                                            }
+                                          ],
+                                          "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped",
+                                          "_comment": "重启完成，允许重新从第1次点手机登录"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginTapCount"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "进大厅"
+                                        }
+                                      ],
+                                      "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "loginWaitNoted"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "exists",
+                                        "equals": false
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginWaitNoted",
+                                          "value": 1
+                                        }
+                                      ],
                                       "else": []
                                     }
                                   ],
-                                  "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "selectTapped",
-                                  "_comment": "重启完成，允许重新从第1次点手机登录"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginTapCount"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginStart"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "进大厅"
+                                  "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                 }
                               ]
                             }
@@ -57666,7 +59406,7 @@
                           "else": []
                         }
                       ],
-                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来"
+                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程"
                     },
                     {
                       "state": "arena",
@@ -65422,6 +67162,11 @@
                               "_comment": "首次点手机登录前记毫秒戳，30秒内不再补点"
                             },
                             {
+                              "type": "timestamp",
+                              "name": "loginFirstStart",
+                              "_comment": "问题173：首次点手机登录总计时起点；满2分钟仍未进游戏才调 gameLoginProbe 探测登录层（仅 banned=true 判封）"
+                            },
+                            {
                               "type": "log",
                               "message": "到登录选择页，第1次点手机登录（30秒内不补点）"
                             },
@@ -65522,102 +67267,445 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "手机登录已点2次仍未进游戏 → 不再点第3次，重启游戏重新登录"
+                                  "message": "手机登录已点2次仍未进游戏 → 进入2分钟总观察窗（不点第3次，不按超时判封）"
                                 },
                                 {
-                                  "type": "killApp",
-                                  "bundleId": "com.gzlj.fishdecisive",
-                                  "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS firstElapsed",
+                                  "params": [
+                                    "${var:loginFirstStart}"
+                                  ],
+                                  "map": {
+                                    "firstElapsed": "firstElapsed"
+                                  },
+                                  "_comment": "问题173：算距首次点手机登录总毫秒数，满120000ms才允许后台探测游戏登录层"
                                 },
                                 {
                                   "type": "condition",
                                   "probe": {
-                                    "type": "runApp",
-                                    "bundleId": "com.gzlj.fishdecisive"
+                                    "type": "getVar",
+                                    "name": "firstElapsed"
                                   },
                                   "condition": {
-                                    "op": "equals",
-                                    "field": "ok",
-                                    "equals": true
+                                    "op": "greaterOrEqual",
+                                    "field": "value",
+                                    "equals": 120000
                                   },
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "游戏重启拉起指令已返回成功"
-                                    }
-                                  ],
-                                  "else": [
+                                      "message": "手机登录已点满2分钟仍未进游戏 → 调游戏登录层探测（仅明确封号才按封号处理，网络异常不判封）"
+                                    },
                                     {
-                                      "type": "log",
-                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
-                                    }
-                                  ],
-                                  "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 8.0
-                                },
-                                {
-                                  "type": "while",
-                                  "timeout": 120,
-                                  "interval": 2.0,
-                                  "probe": {
-                                    "type": "fishInject",
-                                    "timeout": 5
-                                  },
-                                  "condition": {
-                                    "op": "equals",
-                                    "field": "injectOk",
-                                    "equals": false
-                                  },
-                                  "actions": [
-                                    {
-                                      "type": "log",
-                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                      "type": "gameLoginProbe",
+                                      "timeout": 6,
+                                      "varName": "loginProbe",
+                                      "_comment": "问题173：App40-14 游戏登录层探测；从游戏容器 user_info 取当前 token 发 cs_login_verify，仅 sc_err -200801 返回 banned=true"
                                     },
                                     {
                                       "type": "condition",
                                       "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
+                                        "type": "getVar",
+                                        "name": "loginProbe"
                                       },
                                       "condition": {
                                         "op": "equals",
-                                        "field": "ok",
+                                        "field": "value.banned",
                                         "equals": true
                                       },
-                                      "actions": [],
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测明确返回封号（sc_err -200801）→ 按既有封号流程记记录、Bark、关游戏、删主台账行、回循环接下一号"
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "banTs",
+                                          "_comment": "记录命中时刻 13 位毫秒戳"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "banText",
+                                          "value": "游戏登录层探测返回封号 sc_err -200801",
+                                          "_comment": "问题173：不再依赖短暂弹窗 OCR，封号依据为游戏登录层明确返回 sc_err -200801"
+                                        },
+                                        {
+                                          "type": "sqlCreate",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "table": "封号记录",
+                                          "columns": [
+                                            "时间戳",
+                                            "seed",
+                                            "当前账号",
+                                            "手机号",
+                                            "昵称",
+                                            "画面文本",
+                                            "票状态",
+                                            "换票时间"
+                                          ],
+                                          "_comment": "记录表幂等建表；全 TEXT"
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "INSERT INTO \"封号记录\" (\"时间戳\",seed,\"当前账号\",手机号,昵称,\"画面文本\",\"票状态\",\"换票时间\") VALUES (?,?,?,?,?,?,?,?)",
+                                          "params": [
+                                            "${var:banTs}",
+                                            "${var:seed}",
+                                            "${var:当前账号}",
+                                            "${var:手机号}",
+                                            "${var:昵称}",
+                                            "${var:banText}",
+                                            "",
+                                            ""
+                                          ],
+                                          "_comment": "落一行封号现场；票状态/换票时间此处留空（养号线取号已带 tokenExpired/换票时间变量，需要时再绑定）"
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 30,
+                                          "interval": 3,
+                                          "probe": {
+                                            "type": "barkReport",
+                                            "title": "CS${var:手机名}:${var:当前账号}----账号封禁已删",
+                                            "sound": "alarm",
+                                            "level": "critical",
+                                            "timeout": 10,
+                                            "varName": "封号Bark结果",
+                                            "_comment": "问题157：封号记录写入后再发封号 Bark（仅此点，不加其他监控）"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": false
+                                          },
+                                          "actions": []
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "封禁现场：先关闭游戏，再清理账号与环境"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "先杀游戏进程，再删台账/清变量回环，避免账号会话与缓存残留"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "killProcessUntilGone",
+                                            "processName": "Fuel5",
+                                            "maxAttempts": 2,
+                                            "interval": 0.3
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅ 已确认游戏进程 Fuel5 已关闭"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 游戏进程 Fuel5 还在，补杀确认中（最多再等 25 秒）"
+                                            },
+                                            {
+                                              "type": "while",
+                                              "timeout": 25,
+                                              "interval": 0.2,
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 2,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": false
+                                              },
+                                              "actions": []
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "killProcessUntilGone",
+                                                "processName": "Fuel5",
+                                                "maxAttempts": 1,
+                                                "interval": 0.3
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅ 补杀成功，已确认游戏进程 Fuel5 已关闭"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "⛔ Fuel5 仍未关掉，脚本停止（避免沿用旧号大厅）"
+                                                },
+                                                {
+                                                  "type": "stopAllThreads"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "sqlExec",
+                                          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                          "sql": "DELETE FROM \"账号表单\" WHERE seed=?",
+                                          "params": [
+                                            "${var:seed}"
+                                          ],
+                                          "_comment": "封号记录留底后按 seed 删主台账该行；下次取号 WHERE 运行中=0 不再读到"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "已删主台账行，回循环头自动接下一号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "seed"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "当前账号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "手机号"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "昵称"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "sms"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "refreshtoken"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "token"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "openid"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "登录名"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "容器路径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "玩家文本"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "强化石"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "上报结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "留存结果"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "清弹窗",
+                                          "_comment": "异常后流程复位，避免下一轮 flow 判断停在打号/出大厅"
+                                        },
+                                        {
+                                          "type": "continueLoop",
+                                          "_comment": "封号异常：清完16个标识+流程复位后回环，引擎重入取下一条（E1）"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "游戏登录层探测未明确返回封号（或网络异常）→ 不做封号判定，继续原有重启游戏重新登录"
+                                        },
+                                        {
+                                          "type": "killApp",
+                                          "bundleId": "com.gzlj.fishdecisive",
+                                          "_comment": "连续两次点手机登录仍停选择页，杀游戏重新走启动"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "runApp",
+                                            "bundleId": "com.gzlj.fishdecisive"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "ok",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "游戏重启拉起指令已返回成功"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                            }
+                                          ],
+                                          "_comment": "重启游戏：runApp失败不冒泡，交给下面fishInject轮询"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 8.0
+                                        },
+                                        {
+                                          "type": "while",
+                                          "timeout": 120,
+                                          "interval": 2.0,
+                                          "probe": {
+                                            "type": "fishInject",
+                                            "timeout": 5
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "injectOk",
+                                            "equals": false
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "重启后游戏还没起来（/inject 未就绪），继续等并补拉一次…"
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "runApp",
+                                                "bundleId": "com.gzlj.fishdecisive"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "ok",
+                                                "equals": true
+                                              },
+                                              "actions": [],
+                                              "else": []
+                                            }
+                                          ],
+                                          "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "selectTapped",
+                                          "_comment": "重启完成，允许重新从第1次点手机登录"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginTapCount"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginFirstStart"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginWaitNoted"
+                                        },
+                                        {
+                                          "type": "deleteVar",
+                                          "name": "loginProbe"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 1.0
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "进大厅"
+                                        }
+                                      ],
+                                      "_comment": "问题173：只有 value.banned == true（sc_err -200801）才判封；否则走原 killApp+runApp 重启流程"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "loginWaitNoted"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "exists",
+                                        "equals": false
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "手机登录已点2次但未满2分钟 → 继续等待，不判封（满2分钟后探测游戏登录层）"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginWaitNoted",
+                                          "value": 1
+                                        }
+                                      ],
                                       "else": []
                                     }
                                   ],
-                                  "_comment": "重启后等待/inject就绪，最多120s，与第6步同口径"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "selectTapped",
-                                  "_comment": "重启完成，允许重新从第1次点手机登录"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginTapCount"
-                                },
-                                {
-                                  "type": "deleteVar",
-                                  "name": "loginStart"
-                                },
-                                {
-                                  "type": "sleep",
-                                  "seconds": 1.0
-                                },
-                                {
-                                  "type": "setVar",
-                                  "name": "流程",
-                                  "value": "进大厅"
+                                  "_comment": "问题173：总观察窗未满2分钟只等待并记一次日志，不做任何封号判断"
                                 }
                               ]
                             }
@@ -65625,7 +67713,7 @@
                           "else": []
                         }
                       ],
-                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来"
+                      "_comment": "问题26：首次点1次→等30秒补第2次→再等30秒仍没进就不点第3次，killApp+runApp重启游戏并清计数重新来；问题173：首次点手机登录满2分钟未进 → gameLoginProbe 仅明确封号(sc_err -200801)走封号流程，否则原重启流程"
                     },
                     {
                       "state": "arena",
