@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix197-welfare-arena-guard",
-  "published_at": "2026-12-28 03:03:08",
-  "published_epoch": 1798398188,
+  "version": "20261228-fix198-bark-stats-reliable",
+  "published_at": "2026-12-28 03:14:19",
+  "published_epoch": 1798398859,
   "files": {
     "master.json": {
-      "md5": "d9393f50eb36eb4306c95f44491302da",
-      "size": 5293894,
+      "md5": "b7765cfd034071d81c23d02480a12d5e",
+      "size": 5298710,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d9393f50eb36eb43.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-b7765cfd034071d8.json"
     }
   },
   "app": {

@@ -53599,9 +53599,9 @@
                             "stones": "${var:强化石}",
                             "coins": "${var:金币}",
                             "sound": "alarm",
-                            "level": "passive",
+                            "level": "timeSensitive",
                             "varName": "Bark结果",
-                            "_comment": "问题170：收尾上报改静音（Bark官方 level=passive，仅进通知列表、不响铃不亮屏；引擎固定拼 sound/level，空值会回落 alarm/critical，不能靠删字段）"
+                            "_comment": "问题198：收尾统计Bark改 timeSensitive（避免passive被iOS摘要/延迟），sound=alarm不变；HTTP 200仅代表Bark受理，此级别要求APNs立即展示"
                           },
                           "condition": {
                             "op": "equals",
@@ -53618,19 +53618,69 @@
                       "else": [
                         {
                           "type": "log",
-                          "message": "强化石读到0（疑似OCR异常）→ 跳过Bark，防误报强化石:0"
+                          "message": "强化石读到0（疑似OCR异常）→ 仍发兜底Bark，不跳过统计"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "account": "${var:当前账号}",
+                            "stones": "0(疑似异常)",
+                            "coins": "${var:金币}",
+                            "sound": "alarm",
+                            "level": "timeSensitive",
+                            "varName": "Bark结果",
+                            "_comment": "问题198：收尾统计Bark统一改timeSensitive，避免iOS passive入摘要/延迟；读不到也发兜底不跳过"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
+                        },
+                        {
+                          "type": "log",
+                          "message": "收尾统计Bark兜底已重试至成功或30秒超时（不阻断后续收尾）"
                         }
                       ],
-                      "_comment": "问题105补漏：强化石=0判为异常值，不发误导Bark"
+                      "_comment": "问题198：0也发兜底统计，不再跳过账号信息"
                     }
                   ],
                   "else": [
                     {
                       "type": "log",
-                      "message": "强化石未读到 → 跳过Bark，防误报强化石:0"
+                      "message": "强化石未读到 → 仍发兜底Bark，不跳过统计"
+                    },
+                    {
+                      "type": "while",
+                      "timeout": 30,
+                      "interval": 3,
+                      "probe": {
+                        "type": "barkReport",
+                        "account": "${var:当前账号}",
+                        "stones": "未读到",
+                        "coins": "${var:金币}",
+                        "sound": "alarm",
+                        "level": "timeSensitive",
+                        "varName": "Bark结果",
+                        "_comment": "问题198：收尾统计Bark统一改timeSensitive，避免iOS passive入摘要/延迟；读不到也发兜底不跳过"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": false
+                      },
+                      "actions": []
+                    },
+                    {
+                      "type": "log",
+                      "message": "收尾统计Bark兜底已重试至成功或30秒超时（不阻断后续收尾）"
                     }
                   ],
-                  "_comment": "问题105补漏：用readStones.found闸门，禁止变量默认0/残留值仍发Bark"
+                  "_comment": "问题198：读到=1发实数，读到0/未读到都发兜底Bark；收尾统计绝不跳过"
                 },
                 {
                   "type": "log",
@@ -104597,9 +104647,9 @@
                             "stones": "${var:强化石}",
                             "coins": "${var:金币}",
                             "sound": "alarm",
-                            "level": "passive",
+                            "level": "timeSensitive",
                             "varName": "Bark结果",
-                            "_comment": "问题170：收尾上报改静音（Bark官方 level=passive，仅进通知列表、不响铃不亮屏；引擎固定拼 sound/level，空值会回落 alarm/critical，不能靠删字段）"
+                            "_comment": "问题198：收尾统计Bark改 timeSensitive（避免passive被iOS摘要/延迟），sound=alarm不变；HTTP 200仅代表Bark受理，此级别要求APNs立即展示"
                           },
                           "condition": {
                             "op": "equals",
@@ -104616,19 +104666,69 @@
                       "else": [
                         {
                           "type": "log",
-                          "message": "强化石读到0（疑似OCR异常）→ 跳过Bark，防误报强化石:0"
+                          "message": "强化石读到0（疑似OCR异常）→ 仍发兜底Bark，不跳过统计"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 3,
+                          "probe": {
+                            "type": "barkReport",
+                            "account": "${var:当前账号}",
+                            "stones": "0(疑似异常)",
+                            "coins": "${var:金币}",
+                            "sound": "alarm",
+                            "level": "timeSensitive",
+                            "varName": "Bark结果",
+                            "_comment": "问题198：收尾统计Bark统一改timeSensitive，避免iOS passive入摘要/延迟；读不到也发兜底不跳过"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": []
+                        },
+                        {
+                          "type": "log",
+                          "message": "收尾统计Bark兜底已重试至成功或30秒超时（不阻断后续收尾）"
                         }
                       ],
-                      "_comment": "问题105补漏：强化石=0判为异常值，不发误导Bark"
+                      "_comment": "问题198：0也发兜底统计，不再跳过账号信息"
                     }
                   ],
                   "else": [
                     {
                       "type": "log",
-                      "message": "强化石未读到 → 跳过Bark，防误报强化石:0"
+                      "message": "强化石未读到 → 仍发兜底Bark，不跳过统计"
+                    },
+                    {
+                      "type": "while",
+                      "timeout": 30,
+                      "interval": 3,
+                      "probe": {
+                        "type": "barkReport",
+                        "account": "${var:当前账号}",
+                        "stones": "未读到",
+                        "coins": "${var:金币}",
+                        "sound": "alarm",
+                        "level": "timeSensitive",
+                        "varName": "Bark结果",
+                        "_comment": "问题198：收尾统计Bark统一改timeSensitive，避免iOS passive入摘要/延迟；读不到也发兜底不跳过"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": false
+                      },
+                      "actions": []
+                    },
+                    {
+                      "type": "log",
+                      "message": "收尾统计Bark兜底已重试至成功或30秒超时（不阻断后续收尾）"
                     }
                   ],
-                  "_comment": "问题105补漏：用readStones.found闸门，禁止变量默认0/残留值仍发Bark"
+                  "_comment": "问题198：读到=1发实数，读到0/未读到都发兜底Bark；收尾统计绝不跳过"
                 },
                 {
                   "type": "log",
