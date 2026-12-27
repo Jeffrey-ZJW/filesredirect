@@ -1,4 +1,4 @@
-version=20261227-fix176-direct
-master_md5=5b699cd73b9db75f76b35a2b48edef73
-master_size=5157480
-master_file=master-5b699cd73b9db75f.json
+version=20261227-fix177-shengdian-daka
+master_md5=7f30790e3a18947f46d1677309dc69f1
+master_size=5168772
+master_file=master-7f30790e3a18947f.json
