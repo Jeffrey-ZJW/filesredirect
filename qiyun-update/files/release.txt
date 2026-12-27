@@ -1,4 +1,4 @@
-version=20261227-fix183-growth-signin
-master_md5=801b26580ddf59a6c697290fd7e05c9b
-master_size=5191438
-master_file=master-801b26580ddf59a6.json
+version=20261227-fix184-card-return
+master_md5=07fadb135dbfc9b641b701380ec91b6d
+master_size=5196462
+master_file=master-07fadb135dbfc9b6.json
