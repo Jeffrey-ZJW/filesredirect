@@ -1,4 +1,4 @@
-version=20261227-fix185-run-ui
-master_md5=07fadb135dbfc9b641b701380ec91b6d
-master_size=5196462
-master_file=master-07fadb135dbfc9b6.json
+version=20261227-fix186-carousel-anchor
+master_md5=9be3145587dba90f5f9ec883d5d4a1ce
+master_size=5197838
+master_file=master-9be3145587dba90f.json
