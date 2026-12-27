@@ -25252,11 +25252,6 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[点击] 【捕鱼盛典】人在大厅未进活动页 → 点盛典入口打开",
-                              "_comment": "问题121：补齐大厅日志明面化——网格入口点击必须有日志"
-                            },
-                            {
                               "type": "condition",
                               "probe": {
                                 "type": "getVar",
@@ -25314,6 +25309,11 @@
                                       "actions": [
                                         {
                                           "type": "log",
+                                          "message": "[点击] 【捕鱼盛典】人在大厅未进活动页 → 锚点+红点确认，点盛典入口打开(430,380)",
+                                          "_comment": "问题191：只有真正点击才打[点击]日志，避免已点后每帧误以为是重复点击"
+                                        },
+                                        {
+                                          "type": "log",
                                           "message": "[红点] 【捕鱼盛典】大厅图标右上角有红点 → 点击进入(430,380)"
                                         },
                                         {
@@ -25331,6 +25331,11 @@
                                           "type": "setVar",
                                           "name": "盛典入口已点",
                                           "value": "1"
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "盛典入口点击时刻",
+                                          "_comment": "问题191：记录首次点击时间戳，供等待页加载超时后判断是否补点"
                                         }
                                       ],
                                       "else": [
@@ -25368,7 +25373,88 @@
                                   ]
                                 }
                               ],
-                              "else": []
+                              "else": [
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS waitSec",
+                                  "params": [
+                                    "${var:盛典入口点击时刻}"
+                                  ],
+                                  "map": {
+                                    "waitSec": "盛典入口已等秒"
+                                  },
+                                  "_comment": "问题191：计算首次点入口后已等待秒数（不增加OCR，仅查SQLite时间差）"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[等待] 【捕鱼盛典】入口已点击，等页面加载（已等 ${var:盛典入口已等秒}秒/15秒）"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "盛典入口已等秒"
+                                  },
+                                  "condition": {
+                                    "op": "greaterOrEqual",
+                                    "field": "value",
+                                    "equals": 15
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[检查] 【捕鱼盛典】入口已等 ${var:盛典入口已等秒}秒仍在大厅 → 查入口红点决定是否补点"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "findColor",
+                                        "color": "FF402A",
+                                        "tolerance": 45,
+                                        "x": 120,
+                                        "y": 1302,
+                                        "w": 38,
+                                        "h": 38,
+                                        "_comment": "问题191：复用原入口红点区域；只有红点仍在才说明上次点击未受理"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "found",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🔄[补点] 【捕鱼盛典】点入口后已等 ${var:盛典入口已等秒}秒仍在大厅且入口红点仍在 → 补点一次(430,380)"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 430,
+                                          "y": 380,
+                                          "unit": "logical",
+                                          "_comment": "问题191：捕鱼盛典大厅入口补点（坐标与首次点击一致）"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 2.6
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "盛典入口点击时刻",
+                                          "_comment": "问题191：补点后重置等待计时，避免每帧连点"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "[等待] 【捕鱼盛典】入口已点 ${var:盛典入口已等秒}秒，入口红点已消失（按已受理/加载中处理）→ 不补点，继续等页面"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         },
@@ -51690,7 +51776,7 @@
                     },
                     {
                       "type": "condition",
-                      "_comment": "问题179：大厅非渔场活动超5分钟未结束→同一次停留仅发一次带手机名的有声Bark",
+                      "_comment": "问题179/191：大厅非渔场活动超8分钟未结束（阈值480秒）→同一次停留仅发一次带手机名的有声Bark",
                       "probe": {
                         "type": "getVar",
                         "name": "监控活动名"
@@ -51720,7 +51806,7 @@
                             "startClock": "活动开始时刻",
                             "nowClock": "活动现在时刻"
                           },
-                          "_comment": "问题179：算当前活动已停留秒数（阈值300秒）"
+                          "_comment": "问题179：算当前活动已停留秒数（阈值480秒）"
                         },
                         {
                           "type": "condition",
@@ -51731,7 +51817,7 @@
                           "condition": {
                             "op": "greaterOrEqual",
                             "field": "value",
-                            "equals": 300
+                            "equals": 480
                           },
                           "actions": [
                             {
@@ -51753,18 +51839,18 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值300秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
+                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值480秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
                                 },
                                 {
                                   "type": "condition",
                                   "probe": {
                                     "type": "barkReport",
-                                    "title": "CS${var:手机名}:${var:监控活动名}超5分钟未结束----${var:活动已耗时秒}秒",
+                                    "title": "CS${var:手机名}:${var:监控活动名}超8分钟未结束----${var:活动已耗时秒}秒",
                                     "sound": "alarm",
                                     "level": "critical",
                                     "timeout": 10,
                                     "varName": "活动超时Bark结果",
-                                    "_comment": "问题179：大厅非渔场活动超过5分钟未结束，带手机名的一次性有声Bark"
+                                    "_comment": "问题179：大厅非渔场活动超过8分钟未结束，带手机名的一次性有声Bark"
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -75409,11 +75495,6 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[点击] 【捕鱼盛典】人在大厅未进活动页 → 点盛典入口打开",
-                              "_comment": "问题121：补齐大厅日志明面化——网格入口点击必须有日志"
-                            },
-                            {
                               "type": "condition",
                               "probe": {
                                 "type": "getVar",
@@ -75471,6 +75552,11 @@
                                       "actions": [
                                         {
                                           "type": "log",
+                                          "message": "[点击] 【捕鱼盛典】人在大厅未进活动页 → 锚点+红点确认，点盛典入口打开(430,380)",
+                                          "_comment": "问题191：只有真正点击才打[点击]日志，避免已点后每帧误以为是重复点击"
+                                        },
+                                        {
+                                          "type": "log",
                                           "message": "[红点] 【捕鱼盛典】大厅图标右上角有红点 → 点击进入(430,380)"
                                         },
                                         {
@@ -75488,6 +75574,11 @@
                                           "type": "setVar",
                                           "name": "盛典入口已点",
                                           "value": "1"
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "盛典入口点击时刻",
+                                          "_comment": "问题191：记录首次点击时间戳，供等待页加载超时后判断是否补点"
                                         }
                                       ],
                                       "else": [
@@ -75525,7 +75616,88 @@
                                   ]
                                 }
                               ],
-                              "else": []
+                              "else": [
+                                {
+                                  "type": "sqlRow",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "SELECT CAST(strftime('%s','now') - CAST(COALESCE(NULLIF(?,''),'0') AS INTEGER)/1000.0 AS INTEGER) AS waitSec",
+                                  "params": [
+                                    "${var:盛典入口点击时刻}"
+                                  ],
+                                  "map": {
+                                    "waitSec": "盛典入口已等秒"
+                                  },
+                                  "_comment": "问题191：计算首次点入口后已等待秒数（不增加OCR，仅查SQLite时间差）"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "[等待] 【捕鱼盛典】入口已点击，等页面加载（已等 ${var:盛典入口已等秒}秒/15秒）"
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "盛典入口已等秒"
+                                  },
+                                  "condition": {
+                                    "op": "greaterOrEqual",
+                                    "field": "value",
+                                    "equals": 15
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "[检查] 【捕鱼盛典】入口已等 ${var:盛典入口已等秒}秒仍在大厅 → 查入口红点决定是否补点"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "findColor",
+                                        "color": "FF402A",
+                                        "tolerance": 45,
+                                        "x": 120,
+                                        "y": 1302,
+                                        "w": 38,
+                                        "h": 38,
+                                        "_comment": "问题191：复用原入口红点区域；只有红点仍在才说明上次点击未受理"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "found",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🔄[补点] 【捕鱼盛典】点入口后已等 ${var:盛典入口已等秒}秒仍在大厅且入口红点仍在 → 补点一次(430,380)"
+                                        },
+                                        {
+                                          "type": "tap",
+                                          "x": 430,
+                                          "y": 380,
+                                          "unit": "logical",
+                                          "_comment": "问题191：捕鱼盛典大厅入口补点（坐标与首次点击一致）"
+                                        },
+                                        {
+                                          "type": "sleep",
+                                          "seconds": 2.6
+                                        },
+                                        {
+                                          "type": "timestamp",
+                                          "name": "盛典入口点击时刻",
+                                          "_comment": "问题191：补点后重置等待计时，避免每帧连点"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "[等待] 【捕鱼盛典】入口已点 ${var:盛典入口已等秒}秒，入口红点已消失（按已受理/加载中处理）→ 不补点，继续等页面"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         },
@@ -101847,7 +102019,7 @@
                     },
                     {
                       "type": "condition",
-                      "_comment": "问题179：大厅非渔场活动超5分钟未结束→同一次停留仅发一次带手机名的有声Bark",
+                      "_comment": "问题179/191：大厅非渔场活动超8分钟未结束（阈值480秒）→同一次停留仅发一次带手机名的有声Bark",
                       "probe": {
                         "type": "getVar",
                         "name": "监控活动名"
@@ -101877,7 +102049,7 @@
                             "startClock": "活动开始时刻",
                             "nowClock": "活动现在时刻"
                           },
-                          "_comment": "问题179：算当前活动已停留秒数（阈值300秒）"
+                          "_comment": "问题179：算当前活动已停留秒数（阈值480秒）"
                         },
                         {
                           "type": "condition",
@@ -101888,7 +102060,7 @@
                           "condition": {
                             "op": "greaterOrEqual",
                             "field": "value",
-                            "equals": 300
+                            "equals": 480
                           },
                           "actions": [
                             {
@@ -101910,18 +102082,18 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值300秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
+                                  "message": "⚠️【活动超时提醒】${var:监控活动名} 已停留 ${var:活动已耗时秒}秒（阈值480秒）→ 发一次性有声 Bark（当前流程=${var:流程}）"
                                 },
                                 {
                                   "type": "condition",
                                   "probe": {
                                     "type": "barkReport",
-                                    "title": "CS${var:手机名}:${var:监控活动名}超5分钟未结束----${var:活动已耗时秒}秒",
+                                    "title": "CS${var:手机名}:${var:监控活动名}超8分钟未结束----${var:活动已耗时秒}秒",
                                     "sound": "alarm",
                                     "level": "critical",
                                     "timeout": 10,
                                     "varName": "活动超时Bark结果",
-                                    "_comment": "问题179：大厅非渔场活动超过5分钟未结束，带手机名的一次性有声Bark"
+                                    "_comment": "问题179：大厅非渔场活动超过8分钟未结束，带手机名的一次性有声Bark"
                                   },
                                   "condition": {
                                     "op": "equals",
