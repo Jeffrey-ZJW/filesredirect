@@ -1,4 +1,4 @@
-version=20261227-fix186-rollback
-master_md5=07fadb135dbfc9b641b701380ec91b6d
-master_size=5196462
-master_file=master-07fadb135dbfc9b6.json
+version=20261227-fix187-shuangdan-hud
+master_md5=d4a09c54ab291c5f32ec3aaa689e45c3
+master_size=5201462
+master_file=master-d4a09c54ab291c5f.json

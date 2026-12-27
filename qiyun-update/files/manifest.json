@@ -1,19 +1,19 @@
 {
-  "version": "20261227-fix186-rollback",
-  "published_at": "2026-12-27 19:16:33",
-  "published_epoch": 1798370193,
+  "version": "20261227-fix187-shuangdan-hud",
+  "published_at": "2026-12-27 20:18:18",
+  "published_epoch": 1798373898,
   "files": {
     "master.json": {
-      "md5": "07fadb135dbfc9b641b701380ec91b6d",
-      "size": 5196462,
+      "md5": "d4a09c54ab291c5f32ec3aaa689e45c3",
+      "size": 5201462,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-07fadb135dbfc9b6.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d4a09c54ab291c5f.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-19.deb",
-    "deb_md5": "75959ccfe2bf0e2bf677965d159ce6cb",
-    "app_version": "1.0-1-40-19"
+    "deb_slot": "qiyun-1.0-1-40-20.deb",
+    "deb_md5": "2adda314c5b897a82d7b6f36b0f50d54",
+    "app_version": "1.0-1-40-20"
   }
 }
