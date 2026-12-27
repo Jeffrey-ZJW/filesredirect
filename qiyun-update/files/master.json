@@ -1894,19 +1894,67 @@
                   "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
                 },
                 {
-                  "type": "publicIp",
-                  "varName": "本次IP",
-                  "_comment": "读本轮出口 IP 落变量"
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "publicIp",
+                      "varName": "本次IP",
+                      "_comment": "读本轮出口 IP 落变量"
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「读本轮出口IP(publicIp)」；direct 本地WiFi直连直接跳过"
                 },
                 {
-                  "type": "sleep",
-                  "seconds": 1.5,
-                  "_comment": "等隧道/流量稳定后重读出口"
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "sleep",
+                      "seconds": 1.5,
+                      "_comment": "等隧道/流量稳定后重读出口"
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「等隧道/流量稳定1.5秒」；direct 本地WiFi直连直接跳过"
                 },
                 {
-                  "type": "publicIp",
-                  "varName": "本次IP",
-                  "_comment": "第二次读出口，覆盖首轮可能读到的空/旧值"
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "publicIp",
+                      "varName": "本次IP",
+                      "_comment": "第二次读出口，覆盖首轮可能读到的空/旧值"
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「第二次读出口IP(publicIp)」；direct 本地WiFi直连直接跳过"
                 },
                 {
                   "type": "condition",
@@ -2044,18 +2092,66 @@
                   "_comment": "首轮无基线IP，切一次即过，不比对；问题176：direct 命中内层守卫只记日志不重试"
                 },
                 {
-                  "type": "setVar",
-                  "name": "基线IP",
-                  "value": "${var:本次IP}",
-                  "_comment": "本轮出口存为基线，供下一号比对"
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "setVar",
+                      "name": "基线IP",
+                      "value": "${var:本次IP}",
+                      "_comment": "本轮出口存为基线，供下一号比对"
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「写基线IP」；direct 本地WiFi直连直接跳过"
                 },
                 {
-                  "type": "log",
-                  "message": "本轮出口 IP：${var:本次IP}"
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "本轮出口 IP：${var:本次IP}"
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「记本轮出口IP日志」；direct 本地WiFi直连直接跳过"
                 },
                 {
-                  "type": "sleep",
-                  "seconds": 0.8
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "网络模式"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "direct"
+                  },
+                  "actions": [
+                    {
+                      "type": "sleep",
+                      "seconds": 0.8
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "问题176：非 direct 原样执行「进入游戏前0.8秒稳定等待」；direct 本地WiFi直连直接跳过"
                 }
               ],
               "_comment": "断点续跑只唤醒不换IP/不杀游戏；正常启动仍走原准备+换IP流程"
@@ -52942,19 +53038,67 @@
               "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
             },
             {
-              "type": "publicIp",
-              "varName": "本次IP",
-              "_comment": "读本轮出口 IP 落变量"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "publicIp",
+                  "varName": "本次IP",
+                  "_comment": "读本轮出口 IP 落变量"
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「读本轮出口IP(publicIp)」；direct 本地WiFi直连直接跳过"
             },
             {
-              "type": "sleep",
-              "seconds": 1.5,
-              "_comment": "等隧道/流量稳定后重读出口"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "sleep",
+                  "seconds": 1.5,
+                  "_comment": "等隧道/流量稳定后重读出口"
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「等隧道/流量稳定1.5秒」；direct 本地WiFi直连直接跳过"
             },
             {
-              "type": "publicIp",
-              "varName": "本次IP",
-              "_comment": "第二次读出口，覆盖首轮可能读到的空/旧值"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "publicIp",
+                  "varName": "本次IP",
+                  "_comment": "第二次读出口，覆盖首轮可能读到的空/旧值"
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「第二次读出口IP(publicIp)」；direct 本地WiFi直连直接跳过"
             },
             {
               "type": "condition",
@@ -53092,18 +53236,66 @@
               "_comment": "首轮无基线IP，切一次即过，不比对；问题176：direct 命中内层守卫只记日志不重试"
             },
             {
-              "type": "setVar",
-              "name": "基线IP",
-              "value": "${var:本次IP}",
-              "_comment": "本轮出口存为基线，供下一号比对"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "setVar",
+                  "name": "基线IP",
+                  "value": "${var:本次IP}",
+                  "_comment": "本轮出口存为基线，供下一号比对"
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「写基线IP」；direct 本地WiFi直连直接跳过"
             },
             {
-              "type": "log",
-              "message": "本轮出口 IP：${var:本次IP}"
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "本轮出口 IP：${var:本次IP}"
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「记本轮出口IP日志」；direct 本地WiFi直连直接跳过"
             },
             {
-              "type": "sleep",
-              "seconds": 0.8
+              "type": "condition",
+              "probe": {
+                "type": "getVar",
+                "name": "网络模式"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "value",
+                "equals": "direct"
+              },
+              "actions": [
+                {
+                  "type": "sleep",
+                  "seconds": 0.8
+                }
+              ],
+              "else": [],
+              "_comment": "问题176：非 direct 原样执行「进入游戏前0.8秒稳定等待」；direct 本地WiFi直连直接跳过"
             },
             {
               "type": "fishEnter",
