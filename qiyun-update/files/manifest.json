@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix193-bag-readstones",
-  "published_at": "2026-12-28 01:42:22",
-  "published_epoch": 1798393342,
+  "version": "20261228-fix194-phone-uname",
+  "published_at": "2026-12-28 01:46:05",
+  "published_epoch": 1798393565,
   "files": {
     "master.json": {
-      "md5": "22265b0caab47b73094c032e1f2be48e",
-      "size": 5244587,
+      "md5": "a22218e9fc1fca52117f73a7363daf9e",
+      "size": 5244754,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-22265b0caab47b73.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-a22218e9fc1fca52.json"
     }
   },
   "app": {

@@ -1,4 +1,4 @@
-version=20261228-fix193-bag-readstones
-master_md5=22265b0caab47b73094c032e1f2be48e
-master_size=5244587
-master_file=master-22265b0caab47b73.json
+version=20261228-fix194-phone-uname
+master_md5=a22218e9fc1fca52117f73a7363daf9e
+master_size=5244754
+master_file=master-a22218e9fc1fca52.json
