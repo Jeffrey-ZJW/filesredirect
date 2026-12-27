@@ -414,6 +414,15 @@
         {
           "type": "log",
           "message": "启动设置：告警 Bark 手机名 → ${var:手机名}"
+        },
+        {
+          "type": "sqlCreate",
+          "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+          "table": "日期表单",
+          "columns": [
+            "运行日期"
+          ],
+          "_comment": "问题172：跨天判定日期表幂等建；单独一张表只存运行日期，避免和多账号主台账混写"
         }
       ],
       "_comment": "启动自检闸门：缺配置/验证码模板/目录时直接报出并停止；acc0.db 缺省由 while 头部 sqlCreate 自动新建"
@@ -1174,8 +1183,64 @@
           ],
           "else": [
             {
-              "type": "log",
-              "message": "--- 取空闲号（运行中=0）---"
+              "type": "condition",
+              "probe": {
+                "type": "sqlRow",
+                "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                "sql": "SELECT COALESCE((SELECT \"运行日期\" FROM \"日期表单\" ORDER BY rowid DESC LIMIT 1),'') AS storedDate, date('now','localtime') AS todayDate",
+                "map": {
+                  "storedDate": "storedDate",
+                  "todayDate": "todayDate"
+                },
+                "_comment": "问题172：取号前读日期表旧运行日期 + 设备本地今天日期"
+              },
+              "condition": {
+                "op": "notEquals",
+                "field": "row.storedDate",
+                "equals": "${var:todayDate}"
+              },
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "跨天检测：日期表 ${var:storedDate} ≠ 今天 ${var:todayDate} → 全部账号运行中清0，从头开始跑"
+                },
+                {
+                  "type": "sqlExec",
+                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                  "sql": "UPDATE \"账号表单\" SET \"运行中\"='0'",
+                  "_comment": "问题172：跨天/日期为空 → 全部账号运行中清0，让取号从头轮"
+                },
+                {
+                  "type": "sqlExec",
+                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                  "sql": "DELETE FROM \"日期表单\"",
+                  "_comment": "问题172：日期表单只保留一条当日记录"
+                },
+                {
+                  "type": "sqlExec",
+                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                  "sql": "INSERT INTO \"日期表单\" (\"运行日期\") VALUES (?)",
+                  "params": [
+                    "${var:todayDate}"
+                  ],
+                  "_comment": "问题172：写入今天运行日期"
+                },
+                {
+                  "type": "log",
+                  "message": "--- 取空闲号（运行中=0）---"
+                }
+              ],
+              "else": [
+                {
+                  "type": "log",
+                  "message": "跨天检测：日期表 ${var:storedDate} = 今天 ${var:todayDate}，不重置，继续按运行中=0取号"
+                },
+                {
+                  "type": "log",
+                  "message": "--- 取空闲号（运行中=0）---"
+                }
+              ],
+              "_comment": "问题172：每次取号前跨天判定：日期表≠今天（或为空）→ 全表运行中清0并写今天；相同→不重置"
             },
             {
               "type": "sqlRow",
@@ -53097,14 +53162,78 @@
                           "else": [
                             {
                               "type": "log",
-                              "message": "⚠️ 未取到手机号，已暂停，需人工处理"
+                              "message": "⚠️ 接码取号失败（余额不足/无号）：发送有声 Bark，之后每 5 分钟自动重试"
                             },
                             {
-                              "type": "stopAllThreads",
-                              "_comment": "取号失败闸门：接码平台没给号，停脚本不在循环里反复取号空转"
+                              "type": "condition",
+                              "probe": {
+                                "type": "barkReport",
+                                "title": "CS${var:手机名}:接码取号失败----余额不足/无号",
+                                "sound": "alarm",
+                                "level": "critical",
+                                "timeout": 10,
+                                "varName": "取号失败Bark结果",
+                                "_comment": "问题172：接码取号失败发一次有声 Bark（alarm/critical，用户要求带提示音）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ 接码取号失败的有声 Bark 已发送"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 接码取号失败的有声 Bark 发送未成功（仍继续等待重试）"
+                                }
+                              ],
+                              "_comment": "问题172：只在第一次失败发一次，后续每5分钟静默重试不重复响"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": -1,
+                              "interval": 0,
+                              "probe": {
+                                "type": "getVar",
+                                "name": "手机号"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": ""
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "接码取号暂未成功（余额不足/无号）：等待 5 分钟后自动重试，取到号自动继续"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 300.0,
+                                  "_comment": "问题172：每5分钟重试一次接码取号；期间可手动停止"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "接码取号重试：再次调用接码平台取号…"
+                                },
+                                {
+                                  "type": "jiemaPhone",
+                                  "varName": "手机号"
+                                }
+                              ],
+                              "_comment": "问题172：接码取号失败不停止，也不空转：每5分钟重试一次；取到号离开循环继续填号/收码流程"
+                            },
+                            {
+                              "type": "log",
+                              "message": "✅ 接码取号重试成功，已取到手机号，继续注册流程"
                             }
                           ],
-                          "_comment": "取号闸门：手机号仍为空说明平台没给号，告警并停脚本"
+                          "_comment": "问题172：取号失败不停止：发一次有声Bark后每5分钟重试取号，失败一直等待循环；取到号继续填号/验证码流程"
                         },
                         {
                           "type": "log",
