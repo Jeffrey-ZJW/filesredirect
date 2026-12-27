@@ -1,4 +1,4 @@
-version=20261228-fix192-guard-ocrbatch
-master_md5=148e36767cb7c671e888e93de2f49727
-master_size=5229270
-master_file=master-148e36767cb7c671.json
+version=20261228-fix193-bag-readstones
+master_md5=22265b0caab47b73094c032e1f2be48e
+master_size=5244587
+master_file=master-22265b0caab47b73.json

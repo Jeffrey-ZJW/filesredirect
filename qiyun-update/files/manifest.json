@@ -1,19 +1,19 @@
 {
-  "version": "20261228-fix192-guard-ocrbatch",
-  "published_at": "2026-12-28 01:07:55",
-  "published_epoch": 1798391275,
+  "version": "20261228-fix193-bag-readstones",
+  "published_at": "2026-12-28 01:42:22",
+  "published_epoch": 1798393342,
   "files": {
     "master.json": {
-      "md5": "148e36767cb7c671e888e93de2f49727",
-      "size": 5229270,
+      "md5": "22265b0caab47b73094c032e1f2be48e",
+      "size": 5244587,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-148e36767cb7c671.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-22265b0caab47b73.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-24.deb",
-    "deb_md5": "a3b58064a2d13053dfb499242b526a0e",
-    "app_version": "1.0-1-40-24"
+    "deb_slot": "qiyun-1.0-1-40-25.deb",
+    "deb_md5": "58ccf0cf95f803020d45128782af23af",
+    "app_version": "1.0-1-40-25"
   }
 }
