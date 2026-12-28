@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix206-login-form-recover",
-  "published_at": "2026-12-28 12:07:30",
-  "published_epoch": 1798430850,
+  "version": "20261228-fix207-liaozhai-slowload",
+  "published_at": "2026-12-28 12:16:29",
+  "published_epoch": 1798431389,
   "files": {
     "master.json": {
-      "md5": "7a0db04c7e28192e54f93afbbdad74f3",
-      "size": 5361041,
+      "md5": "481487b44fb9f21c3404512045246b1a",
+      "size": 5371405,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-7a0db04c7e28192e.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-481487b44fb9f21c.json"
     }
   },
   "app": {

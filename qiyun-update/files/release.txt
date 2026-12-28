@@ -1,4 +1,4 @@
-version=20261228-fix206-login-form-recover
-master_md5=7a0db04c7e28192e54f93afbbdad74f3
-master_size=5361041
-master_file=master-7a0db04c7e28192e.json
+version=20261228-fix207-liaozhai-slowload
+master_md5=481487b44fb9f21c3404512045246b1a
+master_size=5371405
+master_file=master-481487b44fb9f21c.json
