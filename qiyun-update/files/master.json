@@ -41566,6 +41566,38 @@
                           ]
                         },
                         {
+                          "state": "捕鱼争霸_榜单回顶",
+                          "flow": "捕鱼争霸_等页",
+                          "words": [
+                            "捕鱼争霸榜"
+                          ],
+                          "notWords": [
+                            "自动开炮",
+                            "炮台升级"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【捕鱼争霸】等页发现左栏停在个人榜且无「今日可点赞」→ OCR点左栏顶部「捕鱼争霸榜」回主榜"
+                            },
+                            {
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "捕鱼争霸榜",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "捕鱼争霸_等页"
+                            }
+                          ]
+                        },
+                        {
                           "state": "捕鱼争霸_网格入口",
                           "flow": "捕鱼争霸_入口",
                           "words": [
@@ -92740,6 +92772,38 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
+                          ]
+                        },
+                        {
+                          "state": "捕鱼争霸_榜单回顶",
+                          "flow": "捕鱼争霸_等页",
+                          "words": [
+                            "捕鱼争霸榜"
+                          ],
+                          "notWords": [
+                            "自动开炮",
+                            "炮台升级"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【捕鱼争霸】等页发现左栏停在个人榜且无「今日可点赞」→ OCR点左栏顶部「捕鱼争霸榜」回主榜"
+                            },
+                            {
+                              "type": "tap",
+                              "from": "ocr",
+                              "matchText": "捕鱼争霸榜",
+                              "unit": "logical"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "捕鱼争霸_等页"
+                            }
                           ]
                         },
                         {
