@@ -1,4 +1,4 @@
-version=20261228-fix211-zixuan-anchor-hud
+version=20261228-fix212-app-version-loop
 master_md5=e490e5a703eb333b9dc2382565437380
 master_size=5415567
 master_file=master-e490e5a703eb333b.json

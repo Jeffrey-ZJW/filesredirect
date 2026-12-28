@@ -1,7 +1,7 @@
 {
-  "version": "20261228-fix211-zixuan-anchor-hud",
-  "published_at": "2026-12-28 17:01:57",
-  "published_epoch": 1798448517,
+  "version": "20261228-fix212-app-version-loop",
+  "published_at": "2026-12-28 18:19:04",
+  "published_epoch": 1798453144,
   "files": {
     "master.json": {
       "md5": "e490e5a703eb333b9dc2382565437380",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-27.deb",
-    "deb_md5": "e345fbf9cf5f8951ace2d63568f47d3d",
-    "app_version": "1.0-1-40-27"
+    "deb_slot": "qiyun-1.0-1-40-28.deb",
+    "deb_md5": "75467636edcd4cd81bdd2bf3b4c18258",
+    "app_version": "1.0-1-40-28"
   }
 }
