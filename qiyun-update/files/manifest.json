@@ -1,7 +1,7 @@
 {
-  "version": "--help",
-  "published_at": "2026-12-28 11:14:08",
-  "published_epoch": 1798427648,
+  "version": "20261228-fix204-sd-egg-hallgate",
+  "published_at": "2026-12-28 11:14:47",
+  "published_epoch": 1798427687,
   "files": {
     "master.json": {
       "md5": "4882ae2ec2396071edac0c5163cf2431",

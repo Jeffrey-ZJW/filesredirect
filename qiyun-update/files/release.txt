@@ -1,4 +1,4 @@
-version=--help
+version=20261228-fix204-sd-egg-hallgate
 master_md5=4882ae2ec2396071edac0c5163cf2431
 master_size=5319448
 master_file=master-4882ae2ec2396071.json
