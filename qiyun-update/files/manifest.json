@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix209-grid-flow-skip",
-  "published_at": "2026-12-28 15:01:52",
-  "published_epoch": 1798441312,
+  "version": "20261228-fix210-dd-wait-guard",
+  "published_at": "2026-12-28 15:19:22",
+  "published_epoch": 1798442362,
   "files": {
     "master.json": {
-      "md5": "f602705b95bc7e33d219851e22cc26cf",
-      "size": 5383483,
+      "md5": "2246c355714f4d3bce38e254826f3dea",
+      "size": 5408019,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-f602705b95bc7e33.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-2246c355714f4d3b.json"
     }
   },
   "app": {
