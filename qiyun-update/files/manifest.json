@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix200-zb-tab",
-  "published_at": "2026-12-28 09:26:03",
-  "published_epoch": 1798421163,
+  "version": "20261228-fix201-closebag",
+  "published_at": "2026-12-28 10:24:27",
+  "published_epoch": 1798424667,
   "files": {
     "master.json": {
-      "md5": "0a4e72490101f6f1a492c81ea9ac8f03",
-      "size": 5308140,
+      "md5": "fe6cafc29c976abc1ec3dba1d17de997",
+      "size": 5311128,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-0a4e72490101f6f1.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-fe6cafc29c976abc.json"
     }
   },
   "app": {
