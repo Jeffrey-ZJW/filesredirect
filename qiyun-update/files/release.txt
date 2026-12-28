@@ -1,4 +1,4 @@
-version=--help
+version=20261228-fix206-login-form-recover
 master_md5=7a0db04c7e28192e54f93afbbdad74f3
 master_size=5361041
 master_file=master-7a0db04c7e28192e.json

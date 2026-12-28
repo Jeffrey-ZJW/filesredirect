@@ -1,7 +1,7 @@
 {
-  "version": "--help",
-  "published_at": "2026-12-28 12:06:53",
-  "published_epoch": 1798430813,
+  "version": "20261228-fix206-login-form-recover",
+  "published_at": "2026-12-28 12:07:30",
+  "published_epoch": 1798430850,
   "files": {
     "master.json": {
       "md5": "7a0db04c7e28192e54f93afbbdad74f3",
