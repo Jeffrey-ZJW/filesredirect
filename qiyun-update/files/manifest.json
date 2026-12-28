@@ -1,19 +1,19 @@
 {
-  "version": "20261228-fix210-dd-wait-guard",
-  "published_at": "2026-12-28 15:19:22",
-  "published_epoch": 1798442362,
+  "version": "20261228-fix211-zixuan-anchor-hud",
+  "published_at": "2026-12-28 17:01:57",
+  "published_epoch": 1798448517,
   "files": {
     "master.json": {
-      "md5": "2246c355714f4d3bce38e254826f3dea",
-      "size": 5408019,
+      "md5": "e490e5a703eb333b9dc2382565437380",
+      "size": 5415567,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-2246c355714f4d3b.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e490e5a703eb333b.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-26.deb",
-    "deb_md5": "6c9df9190dd89f06f515209e0a8a435e",
-    "app_version": "1.0-1-40-26"
+    "deb_slot": "qiyun-1.0-1-40-27.deb",
+    "deb_md5": "e345fbf9cf5f8951ace2d63568f47d3d",
+    "app_version": "1.0-1-40-27"
   }
 }

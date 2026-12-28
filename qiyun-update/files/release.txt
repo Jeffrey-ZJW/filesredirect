@@ -1,4 +1,4 @@
-version=20261228-fix210-dd-wait-guard
-master_md5=2246c355714f4d3bce38e254826f3dea
-master_size=5408019
-master_file=master-2246c355714f4d3b.json
+version=20261228-fix211-zixuan-anchor-hud
+master_md5=e490e5a703eb333b9dc2382565437380
+master_size=5415567
+master_file=master-e490e5a703eb333b.json
