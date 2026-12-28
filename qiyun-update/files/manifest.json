@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix212-app-version-loop",
-  "published_at": "2026-12-28 18:19:04",
-  "published_epoch": 1798453144,
+  "version": "20261228-fix213-xinshou-crossflow-guard",
+  "published_at": "2026-12-28 21:38:19",
+  "published_epoch": 1798465099,
   "files": {
     "master.json": {
-      "md5": "e490e5a703eb333b9dc2382565437380",
-      "size": 5415567,
+      "md5": "8fade3b0fcf7a4cdeabe052353d87914",
+      "size": 5418869,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e490e5a703eb333b.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-8fade3b0fcf7a4cd.json"
     }
   },
   "app": {
