@@ -40899,29 +40899,86 @@
                                           "condition": {
                                             "op": "lessThan",
                                             "field": "row.waitMs",
-                                            "equals": 60000
+                                            "equals": 30000
                                           },
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<60000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
+                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<30000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
                                             }
                                           ],
                                           "else": [
                                             {
-                                              "type": "log",
-                                              "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms (>=60000ms)仍未见目标页 → 回 聊斋_入口 重试"
-                                            },
-                                            {
-                                              "type": "setVar",
-                                              "name": "聊斋入口大厅确认",
-                                              "value": "1",
-                                              "_comment": "问题207：刚超时回入口，下一帧先只确认大厅，不在页面切换临界帧点活动"
-                                            },
-                                            {
-                                              "type": "setVar",
-                                              "name": "流程",
-                                              "value": "聊斋_入口"
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "sqlRow",
+                                                "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                                "params": [
+                                                  "${var:聊斋等页开始}"
+                                                ],
+                                                "map": {
+                                                  "waitMs": "聊斋等页等待Ms"
+                                                }
+                                              },
+                                              "condition": {
+                                                "op": "lessThan",
+                                                "field": "row.waitMs",
+                                                "equals": 60000
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "getVar",
+                                                    "name": "聊斋等页30s确认"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "value",
+                                                    "equals": "1"
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "【聊斋等页】30s确认帧仍未见目标页（可能仍在加载）→ 保持 聊斋_等页 继续逐帧OCR确认，不点击、不切入口"
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms 满30s仍未见目标页 → 先做确认：不立即回入口，继续逐帧OCR看当前界面是否已进入（页面一出即正常分流）"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "聊斋等页30s确认",
+                                                      "value": "1"
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "【聊斋等页】30s确认后到 ${var:聊斋等页等待Ms}ms (>=60000ms) 仍未见目标页 → 确认未进入，回 聊斋_入口 重试"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "聊斋入口大厅确认",
+                                                  "value": "1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "聊斋等页30s确认",
+                                                  "value": "0"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "聊斋_入口"
+                                                }
+                                              ],
+                                              "_comment": "问题207b：30秒只做确认不立刻退；确认到60秒仍未进才回入口；等待过程仍是原逐帧OCR，不额外加OCR次数"
                                             }
                                           ],
                                           "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
@@ -40939,33 +40996,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "聊斋_入口_等级页恢复",
-                          "flow": "聊斋_入口",
-                          "words": [
-                            "获取经验",
-                            "购买等级",
-                            "解锁至尊奖励",
-                            "一键领取"
-                          ],
-                          "_comment": "问题207：入口慢加载超时后误点活动(39,111)会打开聊斋妖王宝库/等级奖励页；flow 若仍是入口则在此纠正回聊斋_宝库，避免 default 空转",
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "【恢复】当前流程=聊斋_入口，但OCR见等级奖励/妖王宝库页（获取经验/购买等级/解锁至尊奖励/一键领取）→ 纠正为 聊斋_宝库（不点击）"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "聊斋入口大厅确认",
-                              "value": "0"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "聊斋_宝库"
-                            }
                           ]
                         },
                         {
@@ -41034,6 +41064,11 @@
                                       "type": "timestamp",
                                       "name": "聊斋等页开始",
                                       "_comment": "问题160：记录点击聊斋图标时刻(ms)，供 聊斋_等页 慢加载30s容忍判断"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋等页30s确认",
+                                      "value": "0"
                                     },
                                     {
                                       "type": "setVar",
@@ -41602,33 +41637,6 @@
                                   "value": "捕鱼争霸_入口"
                                 }
                               ]
-                            }
-                          ]
-                        },
-                        {
-                          "state": "聊斋_主页_等级页恢复",
-                          "flow": "聊斋_主页",
-                          "words": [
-                            "获取经验",
-                            "购买等级",
-                            "解锁至尊奖励",
-                            "一键领取"
-                          ],
-                          "_comment": "问题207：JP1 进入聊斋慢加载约52s，超时回入口后在切换临界帧误点宝库，又把流程设成聊斋_主页；宝库页无组命中导致 default 空转到17分钟活动超时。命中后不点击，纠正为聊斋_宝库由原状态机处理",
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "【恢复】当前流程=聊斋_主页，但OCR见等级奖励/妖王宝库页（获取经验/购买等级/解锁至尊奖励/一键领取）→ 纠正为 聊斋_宝库（不点击）"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "聊斋入口大厅确认",
-                              "value": "0"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "聊斋_宝库"
                             }
                           ]
                         },
@@ -92299,29 +92307,86 @@
                                           "condition": {
                                             "op": "lessThan",
                                             "field": "row.waitMs",
-                                            "equals": 60000
+                                            "equals": 30000
                                           },
                                           "actions": [
                                             {
                                               "type": "log",
-                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<60000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
+                                              "message": "【聊斋等页】未见目标页，但已等 ${var:聊斋等页等待Ms}ms (<30000ms，可能仍在加载/换页) → 保持 聊斋_等页，不点击，再等下一帧"
                                             }
                                           ],
                                           "else": [
                                             {
-                                              "type": "log",
-                                              "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms (>=60000ms)仍未见目标页 → 回 聊斋_入口 重试"
-                                            },
-                                            {
-                                              "type": "setVar",
-                                              "name": "聊斋入口大厅确认",
-                                              "value": "1",
-                                              "_comment": "问题207：刚超时回入口，下一帧先只确认大厅，不在页面切换临界帧点活动"
-                                            },
-                                            {
-                                              "type": "setVar",
-                                              "name": "流程",
-                                              "value": "聊斋_入口"
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "sqlRow",
+                                                "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                "sql": "SELECT (strftime('%s','now')*1000 - CAST(? AS INTEGER)) AS waitMs",
+                                                "params": [
+                                                  "${var:聊斋等页开始}"
+                                                ],
+                                                "map": {
+                                                  "waitMs": "聊斋等页等待Ms"
+                                                }
+                                              },
+                                              "condition": {
+                                                "op": "lessThan",
+                                                "field": "row.waitMs",
+                                                "equals": 60000
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "getVar",
+                                                    "name": "聊斋等页30s确认"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "value",
+                                                    "equals": "1"
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "【聊斋等页】30s确认帧仍未见目标页（可能仍在加载）→ 保持 聊斋_等页 继续逐帧OCR确认，不点击、不切入口"
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "【聊斋等页】已等 ${var:聊斋等页等待Ms}ms 满30s仍未见目标页 → 先做确认：不立即回入口，继续逐帧OCR看当前界面是否已进入（页面一出即正常分流）"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "聊斋等页30s确认",
+                                                      "value": "1"
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "【聊斋等页】30s确认后到 ${var:聊斋等页等待Ms}ms (>=60000ms) 仍未见目标页 → 确认未进入，回 聊斋_入口 重试"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "聊斋入口大厅确认",
+                                                  "value": "1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "聊斋等页30s确认",
+                                                  "value": "0"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "聊斋_入口"
+                                                }
+                                              ],
+                                              "_comment": "问题207b：30秒只做确认不立刻退；确认到60秒仍未进才回入口；等待过程仍是原逐帧OCR，不额外加OCR次数"
                                             }
                                           ],
                                           "_comment": "问题160：加载中有上限，避免长期卡在加载动画等到活动总超时"
@@ -92339,33 +92404,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "聊斋_入口_等级页恢复",
-                          "flow": "聊斋_入口",
-                          "words": [
-                            "获取经验",
-                            "购买等级",
-                            "解锁至尊奖励",
-                            "一键领取"
-                          ],
-                          "_comment": "问题207：入口慢加载超时后误点活动(39,111)会打开聊斋妖王宝库/等级奖励页；flow 若仍是入口则在此纠正回聊斋_宝库，避免 default 空转",
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "【恢复】当前流程=聊斋_入口，但OCR见等级奖励/妖王宝库页（获取经验/购买等级/解锁至尊奖励/一键领取）→ 纠正为 聊斋_宝库（不点击）"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "聊斋入口大厅确认",
-                              "value": "0"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "聊斋_宝库"
-                            }
                           ]
                         },
                         {
@@ -92434,6 +92472,11 @@
                                       "type": "timestamp",
                                       "name": "聊斋等页开始",
                                       "_comment": "问题160：记录点击聊斋图标时刻(ms)，供 聊斋_等页 慢加载30s容忍判断"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋等页30s确认",
+                                      "value": "0"
                                     },
                                     {
                                       "type": "setVar",
@@ -93002,33 +93045,6 @@
                                   "value": "捕鱼争霸_入口"
                                 }
                               ]
-                            }
-                          ]
-                        },
-                        {
-                          "state": "聊斋_主页_等级页恢复",
-                          "flow": "聊斋_主页",
-                          "words": [
-                            "获取经验",
-                            "购买等级",
-                            "解锁至尊奖励",
-                            "一键领取"
-                          ],
-                          "_comment": "问题207：JP1 进入聊斋慢加载约52s，超时回入口后在切换临界帧误点宝库，又把流程设成聊斋_主页；宝库页无组命中导致 default 空转到17分钟活动超时。命中后不点击，纠正为聊斋_宝库由原状态机处理",
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "【恢复】当前流程=聊斋_主页，但OCR见等级奖励/妖王宝库页（获取经验/购买等级/解锁至尊奖励/一键领取）→ 纠正为 聊斋_宝库（不点击）"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "聊斋入口大厅确认",
-                              "value": "0"
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "聊斋_宝库"
                             }
                           ]
                         },
