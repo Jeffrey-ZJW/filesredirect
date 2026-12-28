@@ -1,4 +1,4 @@
-version=20261228-fix201-closebag
-master_md5=fe6cafc29c976abc1ec3dba1d17de997
-master_size=5311128
-master_file=master-fe6cafc29c976abc.json
+version=20261228-fix202-fuli
+master_md5=ee58ef4024de98c8e5bef2488801ab75
+master_size=5311862
+master_file=master-ee58ef4024de98c8.json

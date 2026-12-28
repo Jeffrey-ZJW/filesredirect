@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix201-closebag",
-  "published_at": "2026-12-28 10:24:27",
-  "published_epoch": 1798424667,
+  "version": "20261228-fix202-fuli",
+  "published_at": "2026-12-28 10:48:24",
+  "published_epoch": 1798426104,
   "files": {
     "master.json": {
-      "md5": "fe6cafc29c976abc1ec3dba1d17de997",
-      "size": 5311128,
+      "md5": "ee58ef4024de98c8e5bef2488801ab75",
+      "size": 5311862,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-fe6cafc29c976abc.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-ee58ef4024de98c8.json"
     }
   },
   "app": {
