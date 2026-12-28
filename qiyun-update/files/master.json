@@ -5865,6 +5865,262 @@
                           "_comment": "红包能量已满：#10"
                         },
                         {
+                          "state": "loginFormRecover",
+                          "words": [
+                            "请输入11位手机号"
+                          ],
+                          "_comment": "问题206：养号线进大厅状态机——/enter 未生效时点手机登录会落到账号登录短信表单，原状态机无组命中导致 default 无限空转。检测到短信表单就按启动第5步同口径重试 /enter；注入成功后杀旧游戏→重启→等 /inject，让新进程读取凭证；再清登录计数回选择页由 select 重新点手机登录，不走短信/接码。",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "识别到账号登录短信表单（/enter 未生效/失败）→ 不填短信表单；保持当前页重试 /enter，成功后重启游戏读取凭证"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "tokenExpired"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": 1
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "1",
+                                  "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "",
+                                  "_comment": "票未到期正常注入，空串不带 expires_in"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "fishEnter",
+                                "seed": "${var:seed}",
+                                "appid": "${var:当前账号}",
+                                "openid": "${var:openid}",
+                                "token": "${var:token}",
+                                "refresh": "${var:refreshtoken}",
+                                "phone": "${var:手机号}",
+                                "nickname": "${var:昵称}",
+                                "wipe": false,
+                                "expires_in": "${var:loginFormExpiresIn}",
+                                "_comment": "问题206：在登录表单页重试 /enter，成功才重启游戏"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ /enter 凭证注入成功 → 杀掉无凭证游戏并重启，让新进程启动时读取新凭证"
+                                },
+                                {
+                                  "type": "killApp",
+                                  "bundleId": "com.gzlj.fishdecisive",
+                                  "_comment": "旧进程未读入新凭证，必须杀干净再按先注入后拉起顺序重启"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "killProcessUntilGone",
+                                    "processName": "Fuel5",
+                                    "maxAttempts": 2,
+                                    "interval": 0.3
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "✅ 已确认旧游戏进程 Fuel5 已关闭"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "旧游戏进程还在退出，最多等 25 秒确认关闭后再重启…"
+                                    },
+                                    {
+                                      "type": "while",
+                                      "timeout": 25,
+                                      "interval": 0.5,
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 2,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": false
+                                      },
+                                      "actions": []
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 1,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "✅ 补杀成功，已确认旧游戏进程 Fuel5 已关闭"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "⚠️ 旧游戏进程 Fuel5 仍未关闭，仍尝试拉起；若下一帧还是登录表单会继续恢复"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "runApp",
+                                    "bundleId": "com.gzlj.fishdecisive"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "游戏重启拉起指令已返回成功"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 8.0
+                                },
+                                {
+                                  "type": "while",
+                                  "timeout": 120,
+                                  "interval": 2.0,
+                                  "probe": {
+                                    "type": "fishInject",
+                                    "timeout": 5
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "injectOk",
+                                    "equals": false
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等待并补拉一次…"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "runApp",
+                                        "bundleId": "com.gzlj.fishdecisive"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [],
+                                      "else": []
+                                    }
+                                  ],
+                                  "_comment": "问题206：与新进程启动同口径，等 /inject 就绪再回选择页，最多120s"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "selectTapped"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginTapCount"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFirstStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginWaitNoted"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginProbe"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFormExpiresIn"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "进大厅"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "✅ 游戏已带注入凭证重启完成，回选择页重新点手机登录（不再卡短信表单）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ /enter 注入仍未成功（8888 未就绪），保留表单等待下一帧自动重试；不填短信验证码"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
                           "state": "select",
                           "words": [
                             "手机登录",
@@ -9369,6 +9625,262 @@
                             }
                           ],
                           "_comment": "问题32：去掉flow门槛保证点空可重试；词表去「经典渔场」防轮播卡片误命中，只用大厅网格锚词"
+                        },
+                        {
+                          "state": "loginFormRecover",
+                          "words": [
+                            "请输入11位手机号"
+                          ],
+                          "_comment": "问题206：养号线进大厅状态机——/enter 未生效时点手机登录会落到账号登录短信表单，原状态机无组命中导致 default 无限空转。检测到短信表单就按启动第5步同口径重试 /enter；注入成功后杀旧游戏→重启→等 /inject，让新进程读取凭证；再清登录计数回选择页由 select 重新点手机登录，不走短信/接码。",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "识别到账号登录短信表单（/enter 未生效/失败）→ 不填短信表单；保持当前页重试 /enter，成功后重启游戏读取凭证"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "tokenExpired"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": 1
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "1",
+                                  "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "",
+                                  "_comment": "票未到期正常注入，空串不带 expires_in"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "fishEnter",
+                                "seed": "${var:seed}",
+                                "appid": "${var:当前账号}",
+                                "openid": "${var:openid}",
+                                "token": "${var:token}",
+                                "refresh": "${var:refreshtoken}",
+                                "phone": "${var:手机号}",
+                                "nickname": "${var:昵称}",
+                                "wipe": false,
+                                "expires_in": "${var:loginFormExpiresIn}",
+                                "_comment": "问题206：在登录表单页重试 /enter，成功才重启游戏"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ /enter 凭证注入成功 → 杀掉无凭证游戏并重启，让新进程启动时读取新凭证"
+                                },
+                                {
+                                  "type": "killApp",
+                                  "bundleId": "com.gzlj.fishdecisive",
+                                  "_comment": "旧进程未读入新凭证，必须杀干净再按先注入后拉起顺序重启"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "killProcessUntilGone",
+                                    "processName": "Fuel5",
+                                    "maxAttempts": 2,
+                                    "interval": 0.3
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "✅ 已确认旧游戏进程 Fuel5 已关闭"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "旧游戏进程还在退出，最多等 25 秒确认关闭后再重启…"
+                                    },
+                                    {
+                                      "type": "while",
+                                      "timeout": 25,
+                                      "interval": 0.5,
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 2,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": false
+                                      },
+                                      "actions": []
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 1,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "✅ 补杀成功，已确认旧游戏进程 Fuel5 已关闭"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "⚠️ 旧游戏进程 Fuel5 仍未关闭，仍尝试拉起；若下一帧还是登录表单会继续恢复"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "runApp",
+                                    "bundleId": "com.gzlj.fishdecisive"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "游戏重启拉起指令已返回成功"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 8.0
+                                },
+                                {
+                                  "type": "while",
+                                  "timeout": 120,
+                                  "interval": 2.0,
+                                  "probe": {
+                                    "type": "fishInject",
+                                    "timeout": 5
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "injectOk",
+                                    "equals": false
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等待并补拉一次…"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "runApp",
+                                        "bundleId": "com.gzlj.fishdecisive"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [],
+                                      "else": []
+                                    }
+                                  ],
+                                  "_comment": "问题206：与新进程启动同口径，等 /inject 就绪再回选择页，最多120s"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "selectTapped"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginTapCount"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFirstStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginWaitNoted"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginProbe"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFormExpiresIn"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "进大厅"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "✅ 游戏已带注入凭证重启完成，回选择页重新点手机登录（不再卡短信表单）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ /enter 注入仍未成功（8888 未就绪），保留表单等待下一帧自动重试；不填短信验证码"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         {
                           "state": "select",
@@ -17762,6 +18274,262 @@
                             }
                           ],
                           "_comment": "问题32：去掉flow门槛保证点空可重试；词表去「经典渔场」防轮播卡片误命中，只用大厅网格锚词"
+                        },
+                        {
+                          "state": "loginFormRecover",
+                          "words": [
+                            "请输入11位手机号"
+                          ],
+                          "_comment": "问题206：养号线进大厅状态机——/enter 未生效时点手机登录会落到账号登录短信表单，原状态机无组命中导致 default 无限空转。检测到短信表单就按启动第5步同口径重试 /enter；注入成功后杀旧游戏→重启→等 /inject，让新进程读取凭证；再清登录计数回选择页由 select 重新点手机登录，不走短信/接码。",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "识别到账号登录短信表单（/enter 未生效/失败）→ 不填短信表单；保持当前页重试 /enter，成功后重启游戏读取凭证"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "tokenExpired"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": 1
+                              },
+                              "actions": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "1",
+                                  "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "setVar",
+                                  "name": "loginFormExpiresIn",
+                                  "value": "",
+                                  "_comment": "票未到期正常注入，空串不带 expires_in"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "fishEnter",
+                                "seed": "${var:seed}",
+                                "appid": "${var:当前账号}",
+                                "openid": "${var:openid}",
+                                "token": "${var:token}",
+                                "refresh": "${var:refreshtoken}",
+                                "phone": "${var:手机号}",
+                                "nickname": "${var:昵称}",
+                                "wipe": false,
+                                "expires_in": "${var:loginFormExpiresIn}",
+                                "_comment": "问题206：在登录表单页重试 /enter，成功才重启游戏"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ /enter 凭证注入成功 → 杀掉无凭证游戏并重启，让新进程启动时读取新凭证"
+                                },
+                                {
+                                  "type": "killApp",
+                                  "bundleId": "com.gzlj.fishdecisive",
+                                  "_comment": "旧进程未读入新凭证，必须杀干净再按先注入后拉起顺序重启"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "killProcessUntilGone",
+                                    "processName": "Fuel5",
+                                    "maxAttempts": 2,
+                                    "interval": 0.3
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "✅ 已确认旧游戏进程 Fuel5 已关闭"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "旧游戏进程还在退出，最多等 25 秒确认关闭后再重启…"
+                                    },
+                                    {
+                                      "type": "while",
+                                      "timeout": 25,
+                                      "interval": 0.5,
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 2,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": false
+                                      },
+                                      "actions": []
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "killProcessUntilGone",
+                                        "processName": "Fuel5",
+                                        "maxAttempts": 1,
+                                        "interval": 0.3
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "✅ 补杀成功，已确认旧游戏进程 Fuel5 已关闭"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "⚠️ 旧游戏进程 Fuel5 仍未关闭，仍尝试拉起；若下一帧还是登录表单会继续恢复"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "runApp",
+                                    "bundleId": "com.gzlj.fishdecisive"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "游戏重启拉起指令已返回成功"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️ 重启拉起游戏返回失败，继续等待 /inject 就绪…"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 8.0
+                                },
+                                {
+                                  "type": "while",
+                                  "timeout": 120,
+                                  "interval": 2.0,
+                                  "probe": {
+                                    "type": "fishInject",
+                                    "timeout": 5
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "injectOk",
+                                    "equals": false
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "重启后游戏还没起来（/inject 未就绪），继续等待并补拉一次…"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "runApp",
+                                        "bundleId": "com.gzlj.fishdecisive"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [],
+                                      "else": []
+                                    }
+                                  ],
+                                  "_comment": "问题206：与新进程启动同口径，等 /inject 就绪再回选择页，最多120s"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "selectTapped"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginTapCount"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFirstStart"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginWaitNoted"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginProbe"
+                                },
+                                {
+                                  "type": "deleteVar",
+                                  "name": "loginFormExpiresIn"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "进大厅"
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "✅ 游戏已带注入凭证重启完成，回选择页重新点手机登录（不再卡短信表单）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ /enter 注入仍未成功（8888 未就绪），保留表单等待下一帧自动重试；不填短信验证码"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         {
                           "state": "select",

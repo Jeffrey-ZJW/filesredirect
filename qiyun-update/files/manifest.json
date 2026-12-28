@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix205-cleanup",
-  "published_at": "2026-12-28 11:24:22",
-  "published_epoch": 1798428262,
+  "version": "--help",
+  "published_at": "2026-12-28 12:06:53",
+  "published_epoch": 1798430813,
   "files": {
     "master.json": {
-      "md5": "baeaf577a135623949454450591d69e5",
-      "size": 5319626,
+      "md5": "7a0db04c7e28192e54f93afbbdad74f3",
+      "size": 5361041,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-baeaf577a1356239.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-7a0db04c7e28192e.json"
     }
   },
   "app": {
