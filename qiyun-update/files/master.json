@@ -25323,6 +25323,12 @@
                             },
                             {
                               "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：每次进入邮件页重置，本号只允许点一次快速领取"
+                            },
+                            {
+                              "type": "setVar",
                               "name": "流程",
                               "value": "邮件_领"
                             }
@@ -25469,6 +25475,12 @@
                             },
                             {
                               "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：每次进入邮件页重置，本号只允许点一次快速领取"
+                            },
+                            {
+                              "type": "setVar",
                               "name": "流程",
                               "value": "邮件_领"
                             }
@@ -25483,36 +25495,68 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[领取] 【邮件】识别到可领按钮 → 点领取"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370.0,
-                              "y": 335.0,
-                              "unit": "logical",
-                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
-                            },
-                            {
-                              "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "邮件已领"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[检查] 【邮件】已点过快速领取且未见奖励弹窗 → 视为已领完，返回大厅"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 30,
+                                  "y": 20,
+                                  "unit": "logical",
+                                  "_comment": "邮件页左上返回箭头"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.5
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "⏱[计时] 切换模块→福利大厅"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "福利_进"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[领取] 【邮件】识别到常驻「快速领取」按钮 → 本号只点一次快速领取（无奖励/已领完下一帧即退出）"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "邮件已领",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "快速领取",
+                                  "unit": "logical",
+                                  "_comment": "只点邮件页右下常驻快速领取按钮；奖励弹窗由前置 奖励弹窗 组点（370,335）"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.5
+                                }
+                              ]
                             }
                           ],
-                          "flow": "邮件_领"
+                          "flow": "邮件_领",
+                          "_comment_fix214": "问题214：邮件页右下「快速领取」按钮常驻且OCR含「领取」，旧逻辑每轮无条件点它→领完后永久循环14分钟。改为按进入邮件页重置的 邮件已领 变量做一次性领取：首次命中点一次 快速领取；再次回到邮件页且已领过→确认无奖励弹窗可处理，点左上(30,20)回大厅并切 福利_进。不再盲点(370,335)、不改等待阈值、不加refresh:true。"
                         },
                         {
                           "state": "邮件_空",
@@ -52971,6 +53015,12 @@
                             {
                               "type": "log",
                               "message": "[恢复] 【邮件】画面已在邮件页但当前流程不是邮件模块（疑似邮件入口加载慢期间流程已跳过）→ 转 邮件_领 统一处理"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：误入邮件页转邮件_领前重置本号快速领取标记"
                             },
                             {
                               "type": "setVar",
@@ -77136,6 +77186,12 @@
                             },
                             {
                               "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：每次进入邮件页重置，本号只允许点一次快速领取"
+                            },
+                            {
+                              "type": "setVar",
                               "name": "流程",
                               "value": "邮件_领"
                             }
@@ -77282,6 +77338,12 @@
                             },
                             {
                               "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：每次进入邮件页重置，本号只允许点一次快速领取"
+                            },
+                            {
+                              "type": "setVar",
                               "name": "流程",
                               "value": "邮件_领"
                             }
@@ -77296,36 +77358,68 @@
                           ],
                           "actions": [
                             {
-                              "type": "log",
-                              "message": "[领取] 【邮件】识别到可领按钮 → 点领取"
-                            },
-                            {
-                              "type": "tap",
-                              "from": "ocr",
-                              "matchText": "领取",
-                              "unit": "logical"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.5
-                            },
-                            {
-                              "type": "tap",
-                              "x": 370.0,
-                              "y": 335.0,
-                              "unit": "logical",
-                              "_comment": "[优化] 领取后固定点「点击继续」(370,335)，跳过OCR"
-                            },
-                            {
-                              "type": "log",
-                              "message": "[优化] 领完后等0.5秒 → 固定点「点击继续」(370,335)，跳过OCR"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 1.2
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "邮件已领"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "value",
+                                "equals": "1"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "[检查] 【邮件】已点过快速领取且未见奖励弹窗 → 视为已领完，返回大厅"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 30,
+                                  "y": 20,
+                                  "unit": "logical",
+                                  "_comment": "邮件页左上返回箭头"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.5
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "⏱[计时] 切换模块→福利大厅"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "福利_进"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "[领取] 【邮件】识别到常驻「快速领取」按钮 → 本号只点一次快速领取（无奖励/已领完下一帧即退出）"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "邮件已领",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "快速领取",
+                                  "unit": "logical",
+                                  "_comment": "只点邮件页右下常驻快速领取按钮；奖励弹窗由前置 奖励弹窗 组点（370,335）"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.5
+                                }
+                              ]
                             }
                           ],
-                          "flow": "邮件_领"
+                          "flow": "邮件_领",
+                          "_comment_fix214": "问题214：邮件页右下「快速领取」按钮常驻且OCR含「领取」，旧逻辑每轮无条件点它→领完后永久循环14分钟。改为按进入邮件页重置的 邮件已领 变量做一次性领取：首次命中点一次 快速领取；再次回到邮件页且已领过→确认无奖励弹窗可处理，点左上(30,20)回大厅并切 福利_进。不再盲点(370,335)、不改等待阈值、不加refresh:true。"
                         },
                         {
                           "state": "邮件_空",
@@ -104784,6 +104878,12 @@
                             {
                               "type": "log",
                               "message": "[恢复] 【邮件】画面已在邮件页但当前流程不是邮件模块（疑似邮件入口加载慢期间流程已跳过）→ 转 邮件_领 统一处理"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "邮件已领",
+                              "value": "0",
+                              "_comment": "fix214：误入邮件页转邮件_领前重置本号快速领取标记"
                             },
                             {
                               "type": "setVar",

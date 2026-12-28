@@ -1,4 +1,4 @@
-version=20261228-fix213-xinshou-crossflow-guard
-master_md5=8fade3b0fcf7a4cdeabe052353d87914
-master_size=5418869
-master_file=master-8fade3b0fcf7a4cd.json
+version=20261229-fix214-mail-claim-once
+master_md5=48971ca7a33dc6564f766de85c9752c4
+master_size=5425189
+master_file=master-48971ca7a33dc656.json
