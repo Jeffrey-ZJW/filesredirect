@@ -1,4 +1,4 @@
-version=20261228-fix202-fuli
-master_md5=ee58ef4024de98c8e5bef2488801ab75
-master_size=5311862
-master_file=master-ee58ef4024de98c8.json
+version=20261228-fix203-fuli-x
+master_md5=c5eab5a861b4f78a00cebd943d5bbab3
+master_size=5314858
+master_file=master-c5eab5a861b4f78a.json

@@ -1,13 +1,13 @@
 {
-  "version": "20261228-fix202-fuli",
-  "published_at": "2026-12-28 10:48:24",
-  "published_epoch": 1798426104,
+  "version": "20261228-fix203-fuli-x",
+  "published_at": "2026-12-28 10:53:47",
+  "published_epoch": 1798426427,
   "files": {
     "master.json": {
-      "md5": "ee58ef4024de98c8e5bef2488801ab75",
-      "size": 5311862,
+      "md5": "c5eab5a861b4f78a00cebd943d5bbab3",
+      "size": 5314858,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-ee58ef4024de98c8.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-c5eab5a861b4f78a.json"
     }
   },
   "app": {
