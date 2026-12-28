@@ -24678,6 +24678,56 @@
                           ]
                         },
                         {
+                          "state": "全局弹窗_钱包满_取消前往渔场",
+                          "words": [
+                            "钱袋子太满",
+                            "前往渔场捕鱼"
+                          ],
+                          "notWords": [
+                            "自动开炮"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【福利摇钱树】识别到「钱袋子太满，请前往渔场捕鱼后再回来领」提示 → 点「取消」留在福利页，绝不点「确定」（确定会被游戏送进渔场）"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "取消"
+                                ],
+                                "refresh": false
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "取消",
+                                  "unit": "logical"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "【福利摇钱树】钱包满提示本帧未识别到「取消」按钮 → 不盲点，下一帧重试"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ],
+                          "_comment": "问题208：JP1实测摇钱树领取触发钱包上限提示，全局奖励确认组误点「确定」把角色带进渔场（自动开炮）；必须在奖励确认之前截获并点取消"
+                        },
+                        {
                           "state": "奖励确认",
                           "words": [
                             "确定"
@@ -76084,6 +76134,56 @@
                               "seconds": 1.2
                             }
                           ]
+                        },
+                        {
+                          "state": "全局弹窗_钱包满_取消前往渔场",
+                          "words": [
+                            "钱袋子太满",
+                            "前往渔场捕鱼"
+                          ],
+                          "notWords": [
+                            "自动开炮"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【福利摇钱树】识别到「钱袋子太满，请前往渔场捕鱼后再回来领」提示 → 点「取消」留在福利页，绝不点「确定」（确定会被游戏送进渔场）"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "ocrFind",
+                                "words": [
+                                  "取消"
+                                ],
+                                "refresh": false
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "hit",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "tap",
+                                  "from": "ocr",
+                                  "matchText": "取消",
+                                  "unit": "logical"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "【福利摇钱树】钱包满提示本帧未识别到「取消」按钮 → 不盲点，下一帧重试"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 1.2
+                            }
+                          ],
+                          "_comment": "问题208：JP1实测摇钱树领取触发钱包上限提示，全局奖励确认组误点「确定」把角色带进渔场（自动开炮）；必须在奖励确认之前截获并点取消"
                         },
                         {
                           "state": "奖励确认",

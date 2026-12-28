@@ -1,4 +1,4 @@
-version=20261228-fix207b-liaozhai-confirm
-master_md5=93706f732b9bb9bbb14c82062c6a0668
-master_size=5373999
-master_file=master-93706f732b9bb9bb.json
+version=20261228-fix208-wallet-full-cancel
+master_md5=daab88b7db1a0daf7f7bd8c9f2b4e190
+master_size=5379135
+master_file=master-daab88b7db1a0daf.json
