@@ -1,4 +1,4 @@
-version=20261229-fix217-shuangdan-entry-confirm
+version=--help
 master_md5=885c13937f51089384aaa68338894479
 master_size=5478389
 master_file=master-885c13937f510893.json
