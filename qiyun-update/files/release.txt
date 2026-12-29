@@ -1,4 +1,4 @@
-version=20261229-fix216-zixuan-daily-shop
-master_md5=60f35dad54f2fe307f822f7f66311e5b
-master_size=5430489
-master_file=master-60f35dad54f2fe30.json
+version=20261229-fix217-shuangdan-entry-confirm
+master_md5=885c13937f51089384aaa68338894479
+master_size=5478389
+master_file=master-885c13937f510893.json

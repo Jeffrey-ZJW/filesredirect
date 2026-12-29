@@ -1,13 +1,13 @@
 {
-  "version": "20261229-fix216-zixuan-daily-shop",
-  "published_at": "2026-12-29 16:16:56",
-  "published_epoch": 1798532216,
+  "version": "20261229-fix217-shuangdan-entry-confirm",
+  "published_at": "2026-12-29 16:27:00",
+  "published_epoch": 1798532820,
   "files": {
     "master.json": {
-      "md5": "60f35dad54f2fe307f822f7f66311e5b",
-      "size": 5430489,
+      "md5": "885c13937f51089384aaa68338894479",
+      "size": 5478389,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-60f35dad54f2fe30.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-885c13937f510893.json"
     }
   },
   "app": {
