@@ -1,7 +1,7 @@
 {
-  "version": "20261229-fix214-mail-claim-once",
-  "published_at": "2026-12-29 02:28:42",
-  "published_epoch": 1798482522,
+  "version": "20261229-fix215-call-keepalive",
+  "published_at": "2026-12-29 12:14:39",
+  "published_epoch": 1798517679,
   "files": {
     "master.json": {
       "md5": "48971ca7a33dc6564f766de85c9752c4",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-28.deb",
-    "deb_md5": "75467636edcd4cd81bdd2bf3b4c18258",
-    "app_version": "1.0-1-40-28"
+    "deb_slot": "qiyun-1.0-1-40-29.deb",
+    "deb_md5": "5570ceea57b6efc5169a979c30bdac89",
+    "app_version": "1.0-1-40-29"
   }
 }
