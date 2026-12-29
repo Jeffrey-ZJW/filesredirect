@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix219-login-form-prefilled",
-  "published_at": "2026-12-30 00:54:09",
-  "published_epoch": 1798563249,
+  "version": "20261230-fix220-ban-counts-quota",
+  "published_at": "2026-12-30 02:30:43",
+  "published_epoch": 1798569043,
   "files": {
     "master.json": {
-      "md5": "403b34bc48d8554858228e356d848940",
-      "size": 5488997,
+      "md5": "e083940842a321f133813c0a9f9dcd24",
+      "size": 5572181,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-403b34bc48d85548.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e083940842a321f1.json"
     }
   },
   "app": {
