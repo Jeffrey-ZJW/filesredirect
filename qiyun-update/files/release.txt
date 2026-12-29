@@ -1,4 +1,4 @@
-version=20261229-161619
+version=20261229-fix216-zixuan-daily-shop
 master_md5=60f35dad54f2fe307f822f7f66311e5b
 master_size=5430489
 master_file=master-60f35dad54f2fe30.json
