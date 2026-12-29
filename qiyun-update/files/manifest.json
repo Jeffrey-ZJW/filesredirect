@@ -1,13 +1,13 @@
 {
-  "version": "20261229-fix215-call-keepalive",
-  "published_at": "2026-12-29 12:14:39",
-  "published_epoch": 1798517679,
+  "version": "20261229-161619",
+  "published_at": "2026-12-29 16:16:19",
+  "published_epoch": 1798532179,
   "files": {
     "master.json": {
-      "md5": "48971ca7a33dc6564f766de85c9752c4",
-      "size": 5425189,
+      "md5": "60f35dad54f2fe307f822f7f66311e5b",
+      "size": 5430489,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-48971ca7a33dc656.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-60f35dad54f2fe30.json"
     }
   },
   "app": {
