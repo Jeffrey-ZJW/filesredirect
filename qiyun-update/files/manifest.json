@@ -1,7 +1,7 @@
 {
-  "version": "20261230-fix222-shuangdan-mibao-x",
-  "published_at": "2026-12-30 14:19:33",
-  "published_epoch": 1798611573,
+  "version": "20261230-fix224-captcha-target",
+  "published_at": "2026-12-30 16:09:44",
+  "published_epoch": 1798618184,
   "files": {
     "master.json": {
       "md5": "25dfa88e4f5d13decbaaeccf261bf5d2",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-29.deb",
-    "deb_md5": "5570ceea57b6efc5169a979c30bdac89",
-    "app_version": "1.0-1-40-29"
+    "deb_slot": "qiyun-1.0-1-40-30.deb",
+    "deb_md5": "dc6f1c63c198acddfbe66a75ddf6b879",
+    "app_version": "1.0-1-40-30"
   }
 }
