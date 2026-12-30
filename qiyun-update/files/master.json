@@ -41753,6 +41753,11 @@
                                         },
                                         {
                                           "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
                                           "name": "流程",
                                           "value": "聊斋_签到"
                                         }
@@ -42155,7 +42160,8 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "match": "equals"
                         },
                         {
                           "state": "聊斋_妖王悬签",
@@ -42490,6 +42496,11 @@
                                 },
                                 {
                                   "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
                                   "name": "流程",
                                   "value": "聊斋_主页"
                                 }
@@ -42518,12 +42529,18 @@
                                 },
                                 {
                                   "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
                                   "name": "流程",
                                   "value": "聊斋_主页"
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "match": "equals"
                         },
                         {
                           "state": "捕鱼争霸_入口_等页锚点",
@@ -42619,6 +42636,25 @@
                             {
                               "type": "sleep",
                               "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "捕鱼争霸_等页"
+                            }
+                          ]
+                        },
+                        {
+                          "state": "捕鱼争霸_榜页优先确认",
+                          "flow": "捕鱼争霸_入口",
+                          "words": [
+                            "捕鱼争霸榜"
+                          ],
+                          "_comment": "fix228 锚点区分：捕鱼争霸榜是榜单页独有锚点，必须先于网格入口的短词「捕鱼争霸」；避免把榜单页当活动网格去点图标",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=捕鱼争霸_入口 但OCR命中榜单页独有锚点「捕鱼争霸榜」→ 优先按榜单页处理(转捕鱼争霸_等页回主榜)，不走网格入口短词"
                             },
                             {
                               "type": "setVar",
@@ -43359,6 +43395,25 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
+                          ]
+                        },
+                        {
+                          "state": "成长_签到页优先确认",
+                          "flow": "成长_入口",
+                          "words": [
+                            "签到领取成长挑战石"
+                          ],
+                          "_comment": "fix228 锚点区分：签到领取成长挑战石是成长签到页独有锚点，必须先于网格入口的短词「成长挑战」；避免在签到页误点活动网格",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=成长_入口 但OCR命中成长签到页独有锚点「签到领取成长挑战石」→ 优先转成长_签到处理，不走网格入口短词"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成长_签到"
+                            }
                           ]
                         },
                         {
@@ -52127,6 +52182,25 @@
                           ]
                         },
                         {
+                          "state": "成就_页优先确认",
+                          "flow": "成就_入口",
+                          "words": [
+                            "累计成就大奖"
+                          ],
+                          "_comment": "fix228 锚点区分：累计成就大奖是成就主页独有锚点，必须先于网格入口的短词「成就」；避免已进成就页还把标题误当网格图标点",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=成就_入口 但OCR命中成就页独有锚点「累计成就大奖」→ 优先转成就_页，不走网格入口短词"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_页"
+                            }
+                          ]
+                        },
+                        {
                           "state": "成就_网格入口",
                           "flow": "成就_入口",
                           "words": [
@@ -53933,6 +54007,117 @@
                           "_comment_fix210": "fix210：见加载后绝不再把大厅帧当“入口未打开”跳荣耀，避免荣耀在过渡帧上点活动/切成就后双旦页延迟覆盖导致跨流程卡死"
                         },
                         {
+                          "state": "聊斋_签到_任务列表有界兜底",
+                          "flow": "聊斋_签到",
+                          "words": [
+                            "每天0点重置",
+                            "购买后可立即签到全部",
+                            "使用任意技能卡10"
+                          ],
+                          "notWords": [
+                            "补签"
+                          ],
+                          "_comment": "fix228：聊斋签到页族变体（任务列表页）有界观察4帧后安全退出，杜绝长久 default 空等；普通补签页由前面的聊斋_签到组优先处理",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【聊斋-签到】OCR为签到任务列表页(使用任意技能卡10/每天0点重置，非补签页) → 有界观察补签按钮出现，计=${var:聊斋签到_异页计}"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "聊斋签到_异页计"
+                              },
+                              "condition": {
+                                "op": "notEquals",
+                                "field": "value",
+                                "equals": "3"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "聊斋签到_异页计"
+                                  },
+                                  "condition": {
+                                    "op": "notEquals",
+                                    "field": "value",
+                                    "equals": "2"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "聊斋签到_异页计"
+                                      },
+                                      "condition": {
+                                        "op": "notEquals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "1"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "2"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋签到_异页计",
+                                      "value": "3"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "【聊斋-签到】连续4帧仍是签到任务列表且无独立签到按钮 → 判定本号签到不可领，返回聊斋主页并标记已处理（避免20分钟空等）"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 30,
+                                  "y": 25,
+                                  "_comment": "聊斋签到任务列表页返回"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "聊斋签到已处理",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "聊斋_主页"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
                           "state": "全局_跨流程_新手成长页关闭",
                           "words": [
                             "新手成长计"
@@ -54162,6 +54347,445 @@
                             }
                           ],
                           "_comment": "问题197：活动误点进渔场后流程变量留在福利_*，stateDispatch无大厅锚点默认空等。此组无flow放末尾：任意流程见渔场常驻词「自动开炮」即退场；OCR确认大厅词（背包/宠物/新手任务，不用渔场也有的经典渔场）后才切流程=启动。"
+                        },
+                        {
+                          "state": "页面锚点归一路由",
+                          "words": [
+                            "铃音积分榜",
+                            "铃音值",
+                            "活跃任务",
+                            "捕获任务",
+                            "BOSS任务",
+                            "冲刺任务",
+                            "普通奖励",
+                            "高级奖励",
+                            "一键领取",
+                            "臻选抽奖盛典",
+                            "臻选抽奖盛奥",
+                            "海量金币积分大放送",
+                            "累计抽奖奖励",
+                            "收起",
+                            "任务详情",
+                            "完成赐福任务",
+                            "每周排名",
+                            "获取经验",
+                            "追寻1次",
+                            "悬赏任务只能完成1次",
+                            "补签",
+                            "累计成就大奖"
+                          ],
+                          "_comment": "fix228 统一页面锚点归一路由（唯一末尾全局组）：先按 流程 活动族前缀保护，再按目标页独有签名纠正错流；不抢任何既有正常组，不跨活动族抢占。",
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "双旦_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "铃音积分榜",
+                                      "铃音值",
+                                      "活跃任务",
+                                      "捕获任务",
+                                      "BOSS任务",
+                                      "冲刺任务"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "🧭【页面锚点路由】双旦悬赏页：流程=${var:流程} 但OCR确认在目标页族(铃音积分榜/铃音值/活跃任务/捕获任务/BOSS任务/冲刺任务) → 纠正流程=双旦_悬赏_检查；铃音积分榜/铃音值/四类任务页签"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "双旦_进页确认",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "双旦_悬赏_检查"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "普通奖励",
+                                          "高级奖励",
+                                          "一键领取"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】双旦战令页：流程=${var:流程} 但OCR确认在目标页族(普通奖励/高级奖励/一键领取) → 纠正流程=双旦_战令_等"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "双旦_进页确认",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "双旦_战令_等"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "ocrFind",
+                                            "words": [
+                                              "臻选抽奖盛典",
+                                              "臻选抽奖盛奥",
+                                              "海量金币积分大放送",
+                                              "累计抽奖奖励"
+                                            ],
+                                            "refresh": false
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "hit",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "🧭【页面锚点路由】双旦秘宝页：流程=${var:流程} 但OCR确认在目标页族(臻选抽奖盛典/臻选抽奖盛奥/海量金币积分大放送/累计抽奖奖励) → 纠正流程=双旦_秘宝_等；含OCR把盛典读成盛奥兜底"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "双旦_进页确认",
+                                              "value": "0"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "双旦_秘宝_等"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "ocrFind",
+                                                "words": [
+                                                  "收起"
+                                                ],
+                                                "refresh": false
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "hit",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "🧭【页面锚点路由】双旦集字任务页：流程=${var:流程} 但OCR确认在目标页族(收起) → 纠正流程=双旦_集字_任务；独有收起按钮；泛词不参与"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "双旦_进页确认",
+                                                  "value": "0"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "双旦_集字_任务"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "ocrFind",
+                                                    "words": [
+                                                      "任务详情",
+                                                      "完成赐福任务"
+                                                    ],
+                                                    "refresh": false
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "hit",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "🧭【页面锚点路由】双旦集字页：流程=${var:流程} 但OCR确认在目标页族(任务详情/完成赐福任务) → 纠正流程=双旦_集字_等；任务详情/完成赐福任务"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "双旦_进页确认",
+                                                      "value": "0"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "流程",
+                                                      "value": "双旦_集字_等"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "聊斋_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "每周排名"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "资源加载中"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋主页加载过渡帧(每周排名+资源加载中) → 跳过不抢加载"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋主页：流程=${var:流程} 但OCR确认在目标页族(每周排名) → 纠正流程=聊斋_主页；每周排名独有锚点；加载帧不抢"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_主页"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "获取经验"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋宝库：流程=${var:流程} 但OCR确认在目标页族(获取经验) → 纠正流程=聊斋_宝库；获取经验独有锚点"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_宝库"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "ocrFind",
+                                            "words": [
+                                              "追寻1次"
+                                            ],
+                                            "refresh": false
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "hit",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "🧭【页面锚点路由】聊斋妖窟：流程=${var:流程} 但OCR确认在目标页族(追寻1次) → 纠正流程=聊斋_妖窟；追寻1次独有锚点"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "聊斋_妖窟"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "ocrFind",
+                                                "words": [
+                                                  "悬赏任务只能完成1次"
+                                                ],
+                                                "refresh": false
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "hit",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "🧭【页面锚点路由】聊斋妖王悬赏：流程=${var:流程} 但OCR确认在目标页族(悬赏任务只能完成1次) → 纠正流程=聊斋_妖王悬；悬赏任务只能完成1次独有锚点"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "聊斋_妖王悬"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "ocrFind",
+                                                    "words": [
+                                                      "补签"
+                                                    ],
+                                                    "refresh": false,
+                                                    "match": "equals"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "hit",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "🧭【页面锚点路由】聊斋签到页：流程=${var:流程} 但OCR确认在目标页族(补签) → 纠正流程=聊斋_签到；补签独立条目精确匹配(equals)，防今日可补签次数误判"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "聊斋签到_异页计",
+                                                      "value": "0"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "流程",
+                                                      "value": "聊斋_签到"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "成就_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "累计成就大奖"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "🧭【页面锚点路由】成就页：流程=${var:流程} 但OCR确认在目标页族(累计成就大奖) → 纠正流程=成就_页；累计成就大奖独有锚点，防网格短词成就误判"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "成就_页"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "default": [
@@ -94271,6 +94895,11 @@
                                         },
                                         {
                                           "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
                                           "name": "流程",
                                           "value": "聊斋_签到"
                                         }
@@ -94673,7 +95302,8 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "match": "equals"
                         },
                         {
                           "state": "聊斋_妖王悬签",
@@ -95008,6 +95638,11 @@
                                 },
                                 {
                                   "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
                                   "name": "流程",
                                   "value": "聊斋_主页"
                                 }
@@ -95036,12 +95671,18 @@
                                 },
                                 {
                                   "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
                                   "name": "流程",
                                   "value": "聊斋_主页"
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "match": "equals"
                         },
                         {
                           "state": "捕鱼争霸_入口_等页锚点",
@@ -95137,6 +95778,25 @@
                             {
                               "type": "sleep",
                               "seconds": 1.0
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "捕鱼争霸_等页"
+                            }
+                          ]
+                        },
+                        {
+                          "state": "捕鱼争霸_榜页优先确认",
+                          "flow": "捕鱼争霸_入口",
+                          "words": [
+                            "捕鱼争霸榜"
+                          ],
+                          "_comment": "fix228 锚点区分：捕鱼争霸榜是榜单页独有锚点，必须先于网格入口的短词「捕鱼争霸」；避免把榜单页当活动网格去点图标",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=捕鱼争霸_入口 但OCR命中榜单页独有锚点「捕鱼争霸榜」→ 优先按榜单页处理(转捕鱼争霸_等页回主榜)，不走网格入口短词"
                             },
                             {
                               "type": "setVar",
@@ -95877,6 +96537,25 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
+                          ]
+                        },
+                        {
+                          "state": "成长_签到页优先确认",
+                          "flow": "成长_入口",
+                          "words": [
+                            "签到领取成长挑战石"
+                          ],
+                          "_comment": "fix228 锚点区分：签到领取成长挑战石是成长签到页独有锚点，必须先于网格入口的短词「成长挑战」；避免在签到页误点活动网格",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=成长_入口 但OCR命中成长签到页独有锚点「签到领取成长挑战石」→ 优先转成长_签到处理，不走网格入口短词"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成长_签到"
+                            }
                           ]
                         },
                         {
@@ -104645,6 +105324,25 @@
                           ]
                         },
                         {
+                          "state": "成就_页优先确认",
+                          "flow": "成就_入口",
+                          "words": [
+                            "累计成就大奖"
+                          ],
+                          "_comment": "fix228 锚点区分：累计成就大奖是成就主页独有锚点，必须先于网格入口的短词「成就」；避免已进成就页还把标题误当网格图标点",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "🧭【锚点优先】流程=成就_入口 但OCR命中成就页独有锚点「累计成就大奖」→ 优先转成就_页，不走网格入口短词"
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_页"
+                            }
+                          ]
+                        },
+                        {
                           "state": "成就_网格入口",
                           "flow": "成就_入口",
                           "words": [
@@ -106451,6 +107149,117 @@
                           "_comment_fix210": "fix210：见加载后绝不再把大厅帧当“入口未打开”跳荣耀，避免荣耀在过渡帧上点活动/切成就后双旦页延迟覆盖导致跨流程卡死"
                         },
                         {
+                          "state": "聊斋_签到_任务列表有界兜底",
+                          "flow": "聊斋_签到",
+                          "words": [
+                            "每天0点重置",
+                            "购买后可立即签到全部",
+                            "使用任意技能卡10"
+                          ],
+                          "notWords": [
+                            "补签"
+                          ],
+                          "_comment": "fix228：聊斋签到页族变体（任务列表页）有界观察4帧后安全退出，杜绝长久 default 空等；普通补签页由前面的聊斋_签到组优先处理",
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【聊斋-签到】OCR为签到任务列表页(使用任意技能卡10/每天0点重置，非补签页) → 有界观察补签按钮出现，计=${var:聊斋签到_异页计}"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "聊斋签到_异页计"
+                              },
+                              "condition": {
+                                "op": "notEquals",
+                                "field": "value",
+                                "equals": "3"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "getVar",
+                                    "name": "聊斋签到_异页计"
+                                  },
+                                  "condition": {
+                                    "op": "notEquals",
+                                    "field": "value",
+                                    "equals": "2"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "聊斋签到_异页计"
+                                      },
+                                      "condition": {
+                                        "op": "notEquals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "1"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "聊斋签到_异页计",
+                                          "value": "2"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "setVar",
+                                      "name": "聊斋签到_异页计",
+                                      "value": "3"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "【聊斋-签到】连续4帧仍是签到任务列表且无独立签到按钮 → 判定本号签到不可领，返回聊斋主页并标记已处理（避免20分钟空等）"
+                                },
+                                {
+                                  "type": "tap",
+                                  "x": 30,
+                                  "y": 25,
+                                  "_comment": "聊斋签到任务列表页返回"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 1.0
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "聊斋签到已处理",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "聊斋签到_异页计",
+                                  "value": "0"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "流程",
+                                  "value": "聊斋_主页"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
                           "state": "全局_跨流程_新手成长页关闭",
                           "words": [
                             "新手成长计"
@@ -106680,6 +107489,445 @@
                             }
                           ],
                           "_comment": "问题197：活动误点进渔场后流程变量留在福利_*，stateDispatch无大厅锚点默认空等。此组无flow放末尾：任意流程见渔场常驻词「自动开炮」即退场；OCR确认大厅词（背包/宠物/新手任务，不用渔场也有的经典渔场）后才切流程=启动。"
+                        },
+                        {
+                          "state": "页面锚点归一路由",
+                          "words": [
+                            "铃音积分榜",
+                            "铃音值",
+                            "活跃任务",
+                            "捕获任务",
+                            "BOSS任务",
+                            "冲刺任务",
+                            "普通奖励",
+                            "高级奖励",
+                            "一键领取",
+                            "臻选抽奖盛典",
+                            "臻选抽奖盛奥",
+                            "海量金币积分大放送",
+                            "累计抽奖奖励",
+                            "收起",
+                            "任务详情",
+                            "完成赐福任务",
+                            "每周排名",
+                            "获取经验",
+                            "追寻1次",
+                            "悬赏任务只能完成1次",
+                            "补签",
+                            "累计成就大奖"
+                          ],
+                          "_comment": "fix228 统一页面锚点归一路由（唯一末尾全局组）：先按 流程 活动族前缀保护，再按目标页独有签名纠正错流；不抢任何既有正常组，不跨活动族抢占。",
+                          "actions": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "双旦_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "铃音积分榜",
+                                      "铃音值",
+                                      "活跃任务",
+                                      "捕获任务",
+                                      "BOSS任务",
+                                      "冲刺任务"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "🧭【页面锚点路由】双旦悬赏页：流程=${var:流程} 但OCR确认在目标页族(铃音积分榜/铃音值/活跃任务/捕获任务/BOSS任务/冲刺任务) → 纠正流程=双旦_悬赏_检查；铃音积分榜/铃音值/四类任务页签"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "双旦_进页确认",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "双旦_悬赏_检查"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "普通奖励",
+                                          "高级奖励",
+                                          "一键领取"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】双旦战令页：流程=${var:流程} 但OCR确认在目标页族(普通奖励/高级奖励/一键领取) → 纠正流程=双旦_战令_等"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "双旦_进页确认",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "双旦_战令_等"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "ocrFind",
+                                            "words": [
+                                              "臻选抽奖盛典",
+                                              "臻选抽奖盛奥",
+                                              "海量金币积分大放送",
+                                              "累计抽奖奖励"
+                                            ],
+                                            "refresh": false
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "hit",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "🧭【页面锚点路由】双旦秘宝页：流程=${var:流程} 但OCR确认在目标页族(臻选抽奖盛典/臻选抽奖盛奥/海量金币积分大放送/累计抽奖奖励) → 纠正流程=双旦_秘宝_等；含OCR把盛典读成盛奥兜底"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "双旦_进页确认",
+                                              "value": "0"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "双旦_秘宝_等"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "ocrFind",
+                                                "words": [
+                                                  "收起"
+                                                ],
+                                                "refresh": false
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "hit",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "🧭【页面锚点路由】双旦集字任务页：流程=${var:流程} 但OCR确认在目标页族(收起) → 纠正流程=双旦_集字_任务；独有收起按钮；泛词不参与"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "双旦_进页确认",
+                                                  "value": "0"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "双旦_集字_任务"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "ocrFind",
+                                                    "words": [
+                                                      "任务详情",
+                                                      "完成赐福任务"
+                                                    ],
+                                                    "refresh": false
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "hit",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "🧭【页面锚点路由】双旦集字页：流程=${var:流程} 但OCR确认在目标页族(任务详情/完成赐福任务) → 纠正流程=双旦_集字_等；任务详情/完成赐福任务"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "双旦_进页确认",
+                                                      "value": "0"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "流程",
+                                                      "value": "双旦_集字_等"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "聊斋_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "每周排名"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "资源加载中"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋主页加载过渡帧(每周排名+资源加载中) → 跳过不抢加载"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋主页：流程=${var:流程} 但OCR确认在目标页族(每周排名) → 纠正流程=聊斋_主页；每周排名独有锚点；加载帧不抢"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_主页"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "ocrFind",
+                                        "words": [
+                                          "获取经验"
+                                        ],
+                                        "refresh": false
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "hit",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "log",
+                                          "message": "🧭【页面锚点路由】聊斋宝库：流程=${var:流程} 但OCR确认在目标页族(获取经验) → 纠正流程=聊斋_宝库；获取经验独有锚点"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "流程",
+                                          "value": "聊斋_宝库"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "ocrFind",
+                                            "words": [
+                                              "追寻1次"
+                                            ],
+                                            "refresh": false
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "hit",
+                                            "equals": true
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "🧭【页面锚点路由】聊斋妖窟：流程=${var:流程} 但OCR确认在目标页族(追寻1次) → 纠正流程=聊斋_妖窟；追寻1次独有锚点"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "流程",
+                                              "value": "聊斋_妖窟"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "ocrFind",
+                                                "words": [
+                                                  "悬赏任务只能完成1次"
+                                                ],
+                                                "refresh": false
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "hit",
+                                                "equals": true
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "🧭【页面锚点路由】聊斋妖王悬赏：流程=${var:流程} 但OCR确认在目标页族(悬赏任务只能完成1次) → 纠正流程=聊斋_妖王悬；悬赏任务只能完成1次独有锚点"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "流程",
+                                                  "value": "聊斋_妖王悬"
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "ocrFind",
+                                                    "words": [
+                                                      "补签"
+                                                    ],
+                                                    "refresh": false,
+                                                    "match": "equals"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "hit",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "🧭【页面锚点路由】聊斋签到页：流程=${var:流程} 但OCR确认在目标页族(补签) → 纠正流程=聊斋_签到；补签独立条目精确匹配(equals)，防今日可补签次数误判"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "聊斋签到_异页计",
+                                                      "value": "0"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "流程",
+                                                      "value": "聊斋_签到"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "流程"
+                              },
+                              "condition": {
+                                "op": "contains",
+                                "field": "value",
+                                "equals": "成就_"
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "累计成就大奖"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "🧭【页面锚点路由】成就页：流程=${var:流程} 但OCR确认在目标页族(累计成就大奖) → 纠正流程=成就_页；累计成就大奖独有锚点，防网格短词成就误判"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "成就_页"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "default": [

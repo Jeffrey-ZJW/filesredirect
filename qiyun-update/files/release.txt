@@ -1,4 +1,4 @@
-version=20261230-fix227-growth-anchor
-master_md5=d3e758b83c9b9c019b89e86c189faa4e
-master_size=5505861
-master_file=master-d3e758b83c9b9c01.json
+version=20261230-fix228-anchor-router
+master_md5=628e3d7d9f6780104bac5f8f417a70a3
+master_size=5577517
+master_file=master-628e3d7d9f678010.json
