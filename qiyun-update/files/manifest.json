@@ -1,19 +1,19 @@
 {
-  "version": "20261230-fix224-captcha-target",
-  "published_at": "2026-12-30 16:09:44",
-  "published_epoch": 1798618184,
+  "version": "20261230-fix225-cleanup",
+  "published_at": "2026-12-30 16:26:28",
+  "published_epoch": 1798619188,
   "files": {
     "master.json": {
-      "md5": "25dfa88e4f5d13decbaaeccf261bf5d2",
-      "size": 5493245,
+      "md5": "e93909345d0ee737000fbf8e34d502dc",
+      "size": 5492657,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-25dfa88e4f5d13de.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-e93909345d0ee737.json"
     }
   },
   "app": {
     "release": "app_release.txt",
     "deb_slot": "qiyun-1.0-1-40-30.deb",
-    "deb_md5": "dc6f1c63c198acddfbe66a75ddf6b879",
+    "deb_md5": "aa7a98d2acc9abe55e7a860d46de7ea5",
     "app_version": "1.0-1-40-30"
   }
 }
