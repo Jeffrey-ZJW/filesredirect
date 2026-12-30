@@ -3411,9 +3411,9 @@
                       "actions": [
                         {
                           "type": "tap",
-                          "unit": "logical",
-                          "from": "ocr",
-                          "matchText": "退出"
+                          "x": 671.3,
+                          "y": 113.7,
+                          "unit": "logical"
                         }
                       ],
                       "else": []
@@ -15630,9 +15630,9 @@
                       "actions": [
                         {
                           "type": "tap",
-                          "unit": "logical",
-                          "from": "ocr",
-                          "matchText": "退出"
+                          "x": 671.3,
+                          "y": 113.7,
+                          "unit": "logical"
                         }
                       ],
                       "else": []
@@ -24303,9 +24303,9 @@
                       "actions": [
                         {
                           "type": "tap",
-                          "unit": "logical",
-                          "from": "ocr",
-                          "matchText": "退出"
+                          "x": 671.3,
+                          "y": 113.7,
+                          "unit": "logical"
                         }
                       ],
                       "else": []
@@ -54401,8 +54401,8 @@
                                 },
                                 {
                                   "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "退出",
+                                  "x": 671.3,
+                                  "y": 113.7,
                                   "unit": "logical"
                                 }
                               ],
@@ -56142,8 +56142,8 @@
                                 },
                                 {
                                   "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "退出",
+                                  "x": 671.3,
+                                  "y": 113.7,
                                   "unit": "logical"
                                 }
                               ],
@@ -69160,9 +69160,9 @@
                   "actions": [
                     {
                       "type": "tap",
-                      "unit": "logical",
-                      "from": "ocr",
-                      "matchText": "退出"
+                      "x": 671.3,
+                      "y": 113.7,
+                      "unit": "logical"
                     }
                   ],
                   "else": []
@@ -77555,9 +77555,9 @@
                   "actions": [
                     {
                       "type": "tap",
-                      "unit": "logical",
-                      "from": "ocr",
-                      "matchText": "退出"
+                      "x": 671.3,
+                      "y": 113.7,
+                      "unit": "logical"
                     }
                   ],
                   "else": []
@@ -107651,8 +107651,8 @@
                                 },
                                 {
                                   "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "退出",
+                                  "x": 671.3,
+                                  "y": 113.7,
                                   "unit": "logical"
                                 }
                               ],
@@ -109386,8 +109386,8 @@
                                 },
                                 {
                                   "type": "tap",
-                                  "from": "ocr",
-                                  "matchText": "退出",
+                                  "x": 671.3,
+                                  "y": 113.7,
                                   "unit": "logical"
                                 }
                               ],
