@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix231-exit-fixed-coord",
-  "published_at": "2026-12-30 21:29:10",
-  "published_epoch": 1798637350,
+  "version": "20261230-fix232-grid-reflow",
+  "published_at": "2026-12-30 22:04:07",
+  "published_epoch": 1798639447,
   "files": {
     "master.json": {
-      "md5": "efd2a689b10d8860c4921e91027de563",
-      "size": 5588735,
+      "md5": "c512f87fb00ece804cc95232d83b404a",
+      "size": 5591847,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-efd2a689b10d8860.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-c512f87fb00ece80.json"
     }
   },
   "app": {
