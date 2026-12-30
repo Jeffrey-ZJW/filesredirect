@@ -1,4 +1,4 @@
-version=20261230-fix229-continue-timing
-master_md5=50ad2a7dd2b42d69948a57987afa2c43
-master_size=5577545
-master_file=master-50ad2a7dd2b42d69.json
+version=20261230-fix230-promo-carousel
+master_md5=529c7ec974b2619e04e3ad6dcae0fa8f
+master_size=5588861
+master_file=master-529c7ec974b2619e.json

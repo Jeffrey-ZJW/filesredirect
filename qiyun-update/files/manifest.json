@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix229-continue-timing",
-  "published_at": "2026-12-30 19:25:43",
-  "published_epoch": 1798629943,
+  "version": "20261230-fix230-promo-carousel",
+  "published_at": "2026-12-30 21:15:48",
+  "published_epoch": 1798636548,
   "files": {
     "master.json": {
-      "md5": "50ad2a7dd2b42d69948a57987afa2c43",
-      "size": 5577545,
+      "md5": "529c7ec974b2619e04e3ad6dcae0fa8f",
+      "size": 5588861,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-50ad2a7dd2b42d69.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-529c7ec974b2619e.json"
     }
   },
   "app": {
