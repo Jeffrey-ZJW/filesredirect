@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix221-ban-not-counted",
-  "published_at": "2026-12-30 03:22:56",
-  "published_epoch": 1798572176,
+  "version": "20261230-fix222-shuangdan-mibao-x",
+  "published_at": "2026-12-30 14:19:33",
+  "published_epoch": 1798611573,
   "files": {
     "master.json": {
-      "md5": "403b34bc48d8554858228e356d848940",
-      "size": 5488997,
+      "md5": "25dfa88e4f5d13decbaaeccf261bf5d2",
+      "size": 5493245,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-403b34bc48d85548.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-25dfa88e4f5d13de.json"
     }
   },
   "app": {
