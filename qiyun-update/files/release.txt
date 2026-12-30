@@ -1,4 +1,4 @@
-version=20261230-fix225-cleanup
-master_md5=e93909345d0ee737000fbf8e34d502dc
-master_size=5492657
-master_file=master-e93909345d0ee737.json
+version=20261230-fix227-growth-anchor
+master_md5=d3e758b83c9b9c019b89e86c189faa4e
+master_size=5505861
+master_file=master-d3e758b83c9b9c01.json
