@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix234-ocr-normalize-alias",
-  "published_at": "2026-12-30 22:53:22",
-  "published_epoch": 1798642402,
+  "version": "20261230-fix235-form-focus",
+  "published_at": "2026-12-30 23:17:25",
+  "published_epoch": 1798643845,
   "files": {
     "master.json": {
-      "md5": "328c6135b93f3e26b7a5d7b5c20e8f4d",
-      "size": 5602971,
+      "md5": "0083fd1b4e8f4138f5bf32d79f6af134",
+      "size": 5603064,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-328c6135b93f3e26.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-0083fd1b4e8f4138.json"
     }
   },
   "app": {
