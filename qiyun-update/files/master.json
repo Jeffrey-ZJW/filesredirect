@@ -31498,7 +31498,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点 raw(814,897,40,40) 色FF402A 容差45"
+                                  "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -31509,7 +31509,13 @@
                                     "x": 814,
                                     "y": 897,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "捕鱼狂欢",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -31531,14 +31537,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【狂欢入口】有红点 → 第2次点图标(290,156)进入（重试上限2次）"
+                                          "message": "[红点] 【狂欢入口】有红点 → 第2次OCR定位点击「捕鱼狂欢」进入（重试上限2次）"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 290,
-                                          "y": 156,
+                                          "from": "ocr",
+                                          "matchText": "捕鱼狂欢",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-捕鱼狂欢"
+                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -31592,14 +31599,15 @@
                                           "else": [
                                             {
                                               "type": "log",
-                                              "message": "[红点] 【狂欢入口】有红点 → 点图标(290,156)进入（第1次，未定义/0 均视为首次）"
+                                              "message": "[红点] 【狂欢入口】有红点 → OCR定位点击「捕鱼狂欢」进入（第1次，未定义/0 均视为首次）"
                                             },
                                             {
                                               "type": "tap",
-                                              "x": 290,
-                                              "y": 156,
+                                              "from": "ocr",
+                                              "matchText": "捕鱼狂欢",
+                                              "offsetY": -22,
                                               "unit": "logical",
-                                              "_comment": "活动网格-捕鱼狂欢"
+                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
                                             },
                                             {
                                               "type": "sleep",
@@ -34094,7 +34102,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【新手入口】检查「新手成长」图标右上红点 raw(998,345,38,38) 色FF402A 容差45"
+                                  "message": "【新手入口】检查「新手成长」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -34105,7 +34113,13 @@
                                     "x": 998,
                                     "y": 345,
                                     "w": 38,
-                                    "h": 38
+                                    "h": 38,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "新手成长",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -34115,14 +34129,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【新手入口】有红点 → 点图标(106,95)进入"
+                                      "message": "[红点] 【新手入口】有红点 → OCR定位点击「新手成长」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 106,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "新手成长",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-新手成长"
+                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -35473,7 +35488,13 @@
                                         "x": 992,
                                         "y": 519,
                                         "w": 54,
-                                        "h": 60
+                                        "h": 60,
+                                        "anchorFrom": "ocr",
+                                        "anchorText": "斗战修行",
+                                        "anchorOffsetX": 18,
+                                        "anchorOffsetY": -35,
+                                        "anchorW": 28,
+                                        "anchorH": 26
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -35483,14 +35504,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【斗战修行录】活动图标右上角有红点 → 点击进入(166.3,109.3)"
+                                          "message": "[红点] 【斗战修行录】活动图标右上角有红点 → OCR定位点击「斗战修行」"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 166.3,
-                                          "y": 109.3,
+                                          "from": "ocr",
+                                          "matchText": "斗战修行",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "斗战修行录-网格图标"
+                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -41296,7 +41318,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【聊斋入口】检查「聊斋志异」图标右上红点 raw(998,529,40,40) 色FF402A 容差45"
+                                  "message": "【聊斋入口】检查「聊斋志异」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -41307,7 +41329,13 @@
                                     "x": 998,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "聊斋志异",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -41317,14 +41345,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【聊斋入口】有红点 → 点图标(170,95)进入"
+                                      "message": "[红点] 【聊斋入口】有红点 → OCR定位点击「聊斋志异」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 170,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "聊斋志异",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-聊斋志异（第1行第2列·fix232网格重排）"
+                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -42799,7 +42828,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点 raw(998,897,40,40) 色FF402A 容差45"
+                                  "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -42810,7 +42839,13 @@
                                     "x": 998,
                                     "y": 897,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "捕鱼争霸",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -42820,14 +42855,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【捕鱼争霸入口】有红点 → 点图标(290,95)进入"
+                                      "message": "[红点] 【捕鱼争霸入口】有红点 → OCR定位点击「捕鱼争霸」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 290,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "捕鱼争霸",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-捕鱼争霸（第1行第4列·fix232网格重排）"
+                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -43198,7 +43234,13 @@
                                         "x": 808,
                                         "y": 335,
                                         "w": 54,
-                                        "h": 60
+                                        "h": 60,
+                                        "anchorFrom": "ocr",
+                                        "anchorText": "运动嘉年华",
+                                        "anchorOffsetX": 18,
+                                        "anchorOffsetY": -35,
+                                        "anchorW": 28,
+                                        "anchorH": 26
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -43208,14 +43250,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【运动嘉年华】活动图标右上角有红点 → 点击进入(101.7,170)"
+                                          "message": "[红点] 【运动嘉年华】活动图标右上角有红点 → OCR定位点击「运动嘉年华」"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 101.7,
-                                          "y": 170.0,
+                                          "from": "ocr",
+                                          "matchText": "运动嘉年华",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "运动嘉年华-网格图标"
+                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -43552,7 +43595,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【成长入口】检查「成长挑战」图标右上红点 raw(814,713,40,40) 色FF402A 容差45"
+                                  "message": "【成长入口】检查「成长挑战」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -43563,7 +43606,13 @@
                                     "x": 814,
                                     "y": 713,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "成长挑战",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -43573,14 +43622,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【成长入口】有红点 → 点图标(228,156)进入"
+                                      "message": "[红点] 【成长入口】有红点 → OCR定位点击「成长挑战」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 228,
-                                      "y": 156,
+                                      "from": "ocr",
+                                      "matchText": "成长挑战",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成长挑战"
+                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -44378,7 +44428,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【自选入口】检查「自选魔盒」图标右上红点 raw(600,530,75,75) 色FF402A 容差45"
+                                  "message": "【自选入口】检查「自选魔盒」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -44389,7 +44439,13 @@
                                     "x": 600,
                                     "y": 530,
                                     "w": 75,
-                                    "h": 75
+                                    "h": 75,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "自选魔盒",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -44399,14 +44455,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【自选入口】有红点 → 点图标(177,214)进入"
+                                      "message": "[红点] 【自选入口】有红点 → OCR定位点击「自选魔盒」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 177,
-                                      "y": 214,
+                                      "from": "ocr",
+                                      "matchText": "自选魔盒",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-自选魔盒"
+                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -51398,7 +51455,9 @@
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
-                                  "累充钜惠"
+                                  "累充钜惠",
+                                  "欢乐扭蛋机",
+                                  "深海探宝"
                                 ],
                                 "refresh": false
                               },
@@ -51425,7 +51484,13 @@
                                     "x": 814,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "荣耀赛车",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -51435,14 +51500,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【荣耀赛车入口】有红点 → 点图标(167,156)进入，等2.4秒"
+                                      "message": "[红点] 【荣耀赛车入口】有红点 → OCR定位点击「荣耀赛车」进入，等2.4秒"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 167,
-                                      "y": 156,
+                                      "from": "ocr",
+                                      "matchText": "荣耀赛车",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-荣耀赛车"
+                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -52339,7 +52405,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【成就入口】检查「成就」图标右上红点 raw(446,529,40,40) 色FF402A 容差45"
+                                  "message": "【成就入口】检查「成就」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -52350,7 +52416,13 @@
                                     "x": 446,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "成就",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -52360,14 +52432,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【成就入口】有红点 → 点图标(167,278)进入"
+                                      "message": "[红点] 【成就入口】有红点 → OCR定位点击「成就」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 167,
-                                      "y": 278,
+                                      "from": "ocr",
+                                      "matchText": "成就",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成就"
+                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -84780,7 +84853,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点 raw(814,897,40,40) 色FF402A 容差45"
+                                  "message": "【狂欢入口】检查「捕鱼狂欢」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -84791,7 +84864,13 @@
                                     "x": 814,
                                     "y": 897,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "捕鱼狂欢",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -84813,14 +84892,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【狂欢入口】有红点 → 第2次点图标(290,156)进入（重试上限2次）"
+                                          "message": "[红点] 【狂欢入口】有红点 → 第2次OCR定位点击「捕鱼狂欢」进入（重试上限2次）"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 290,
-                                          "y": 156,
+                                          "from": "ocr",
+                                          "matchText": "捕鱼狂欢",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-捕鱼狂欢"
+                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -84874,14 +84954,15 @@
                                           "else": [
                                             {
                                               "type": "log",
-                                              "message": "[红点] 【狂欢入口】有红点 → 点图标(290,156)进入（第1次，未定义/0 均视为首次）"
+                                              "message": "[红点] 【狂欢入口】有红点 → OCR定位点击「捕鱼狂欢」进入（第1次，未定义/0 均视为首次）"
                                             },
                                             {
                                               "type": "tap",
-                                              "x": 290,
-                                              "y": 156,
+                                              "from": "ocr",
+                                              "matchText": "捕鱼狂欢",
+                                              "offsetY": -22,
                                               "unit": "logical",
-                                              "_comment": "活动网格-捕鱼狂欢"
+                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
                                             },
                                             {
                                               "type": "sleep",
@@ -87376,7 +87457,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【新手入口】检查「新手成长」图标右上红点 raw(998,345,38,38) 色FF402A 容差45"
+                                  "message": "【新手入口】检查「新手成长」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -87387,7 +87468,13 @@
                                     "x": 998,
                                     "y": 345,
                                     "w": 38,
-                                    "h": 38
+                                    "h": 38,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "新手成长",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -87397,14 +87484,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【新手入口】有红点 → 点图标(106,95)进入"
+                                      "message": "[红点] 【新手入口】有红点 → OCR定位点击「新手成长」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 106,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "新手成长",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-新手成长"
+                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -88755,7 +88843,13 @@
                                         "x": 992,
                                         "y": 519,
                                         "w": 54,
-                                        "h": 60
+                                        "h": 60,
+                                        "anchorFrom": "ocr",
+                                        "anchorText": "斗战修行",
+                                        "anchorOffsetX": 18,
+                                        "anchorOffsetY": -35,
+                                        "anchorW": 28,
+                                        "anchorH": 26
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -88765,14 +88859,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【斗战修行录】活动图标右上角有红点 → 点击进入(166.3,109.3)"
+                                          "message": "[红点] 【斗战修行录】活动图标右上角有红点 → OCR定位点击「斗战修行」"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 166.3,
-                                          "y": 109.3,
+                                          "from": "ocr",
+                                          "matchText": "斗战修行",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "斗战修行录-网格图标"
+                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -94578,7 +94673,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【聊斋入口】检查「聊斋志异」图标右上红点 raw(998,529,40,40) 色FF402A 容差45"
+                                  "message": "【聊斋入口】检查「聊斋志异」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -94589,7 +94684,13 @@
                                     "x": 998,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "聊斋志异",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -94599,14 +94700,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【聊斋入口】有红点 → 点图标(170,95)进入"
+                                      "message": "[红点] 【聊斋入口】有红点 → OCR定位点击「聊斋志异」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 170,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "聊斋志异",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-聊斋志异（第1行第2列·fix232网格重排）"
+                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -96081,7 +96183,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点 raw(998,897,40,40) 色FF402A 容差45"
+                                  "message": "【捕鱼争霸入口】检查「捕鱼争霸」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -96092,7 +96194,13 @@
                                     "x": 998,
                                     "y": 897,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "捕鱼争霸",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96102,14 +96210,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【捕鱼争霸入口】有红点 → 点图标(290,95)进入"
+                                      "message": "[红点] 【捕鱼争霸入口】有红点 → OCR定位点击「捕鱼争霸」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 290,
-                                      "y": 95,
+                                      "from": "ocr",
+                                      "matchText": "捕鱼争霸",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-捕鱼争霸（第1行第4列·fix232网格重排）"
+                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -96480,7 +96589,13 @@
                                         "x": 808,
                                         "y": 335,
                                         "w": 54,
-                                        "h": 60
+                                        "h": 60,
+                                        "anchorFrom": "ocr",
+                                        "anchorText": "运动嘉年华",
+                                        "anchorOffsetX": 18,
+                                        "anchorOffsetY": -35,
+                                        "anchorW": 28,
+                                        "anchorH": 26
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -96490,14 +96605,15 @@
                                       "actions": [
                                         {
                                           "type": "log",
-                                          "message": "[红点] 【运动嘉年华】活动图标右上角有红点 → 点击进入(101.7,170)"
+                                          "message": "[红点] 【运动嘉年华】活动图标右上角有红点 → OCR定位点击「运动嘉年华」"
                                         },
                                         {
                                           "type": "tap",
-                                          "x": 101.7,
-                                          "y": 170.0,
+                                          "from": "ocr",
+                                          "matchText": "运动嘉年华",
+                                          "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "运动嘉年华-网格图标"
+                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）"
                                         },
                                         {
                                           "type": "sleep",
@@ -96834,7 +96950,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【成长入口】检查「成长挑战」图标右上红点 raw(814,713,40,40) 色FF402A 容差45"
+                                  "message": "【成长入口】检查「成长挑战」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -96845,7 +96961,13 @@
                                     "x": 814,
                                     "y": 713,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "成长挑战",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96855,14 +96977,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【成长入口】有红点 → 点图标(228,156)进入"
+                                      "message": "[红点] 【成长入口】有红点 → OCR定位点击「成长挑战」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 228,
-                                      "y": 156,
+                                      "from": "ocr",
+                                      "matchText": "成长挑战",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成长挑战"
+                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -97660,7 +97783,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【自选入口】检查「自选魔盒」图标右上红点 raw(600,530,75,75) 色FF402A 容差45"
+                                  "message": "【自选入口】检查「自选魔盒」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -97671,7 +97794,13 @@
                                     "x": 600,
                                     "y": 530,
                                     "w": 75,
-                                    "h": 75
+                                    "h": 75,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "自选魔盒",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -97681,14 +97810,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【自选入口】有红点 → 点图标(177,214)进入"
+                                      "message": "[红点] 【自选入口】有红点 → OCR定位点击「自选魔盒」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 177,
-                                      "y": 214,
+                                      "from": "ocr",
+                                      "matchText": "自选魔盒",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-自选魔盒"
+                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -104680,7 +104810,9 @@
                               "probe": {
                                 "type": "ocrFind",
                                 "words": [
-                                  "累充钜惠"
+                                  "累充钜惠",
+                                  "欢乐扭蛋机",
+                                  "深海探宝"
                                 ],
                                 "refresh": false
                               },
@@ -104707,7 +104839,13 @@
                                     "x": 814,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "荣耀赛车",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -104717,14 +104855,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【荣耀赛车入口】有红点 → 点图标(167,156)进入，等2.4秒"
+                                      "message": "[红点] 【荣耀赛车入口】有红点 → OCR定位点击「荣耀赛车」进入，等2.4秒"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 167,
-                                      "y": 156,
+                                      "from": "ocr",
+                                      "matchText": "荣耀赛车",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-荣耀赛车"
+                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
@@ -105621,7 +105760,7 @@
                                 },
                                 {
                                   "type": "log",
-                                  "message": "【成就入口】检查「成就」图标右上红点 raw(446,529,40,40) 色FF402A 容差45"
+                                  "message": "【成就入口】检查「成就」图标右上红点（相对OCR定位动态取色） 色FF402A 容差45"
                                 },
                                 {
                                   "type": "condition",
@@ -105632,7 +105771,13 @@
                                     "x": 446,
                                     "y": 529,
                                     "w": 40,
-                                    "h": 40
+                                    "h": 40,
+                                    "anchorFrom": "ocr",
+                                    "anchorText": "成就",
+                                    "anchorOffsetX": 18,
+                                    "anchorOffsetY": -35,
+                                    "anchorW": 28,
+                                    "anchorH": 26
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -105642,14 +105787,15 @@
                                   "actions": [
                                     {
                                       "type": "log",
-                                      "message": "[红点] 【成就入口】有红点 → 点图标(167,278)进入"
+                                      "message": "[红点] 【成就入口】有红点 → OCR定位点击「成就」进入"
                                     },
                                     {
                                       "type": "tap",
-                                      "x": 167,
-                                      "y": 278,
+                                      "from": "ocr",
+                                      "matchText": "成就",
+                                      "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成就"
+                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）"
                                     },
                                     {
                                       "type": "sleep",
