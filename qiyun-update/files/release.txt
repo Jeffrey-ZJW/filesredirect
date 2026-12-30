@@ -1,4 +1,4 @@
-version=20261230-fix233-ocr-grid
-master_md5=6ffe3640716f51cc2173ae309f06ba51
-master_size=5601957
-master_file=master-6ffe3640716f51cc.json
+version=20261230-fix234-ocr-normalize-alias
+master_md5=328c6135b93f3e26b7a5d7b5c20e8f4d
+master_size=5602971
+master_file=master-328c6135b93f3e26.json

@@ -51490,7 +51490,12 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "anchorTexts": [
+                                      "荣耀赛车",
+                                      "耀赛车",
+                                      "赛车"
+                                    ]
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -51508,7 +51513,12 @@
                                       "matchText": "荣耀赛车",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）",
+                                      "matchTexts": [
+                                        "荣耀赛车",
+                                        "耀赛车",
+                                        "赛车"
+                                      ]
                                     },
                                     {
                                       "type": "sleep",
@@ -104845,7 +104855,12 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "anchorTexts": [
+                                      "荣耀赛车",
+                                      "耀赛车",
+                                      "赛车"
+                                    ]
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -104863,7 +104878,12 @@
                                       "matchText": "荣耀赛车",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-荣耀赛车（OCR定位；禁止固定坐标）",
+                                      "matchTexts": [
+                                        "荣耀赛车",
+                                        "耀赛车",
+                                        "赛车"
+                                      ]
                                     },
                                     {
                                       "type": "sleep",
