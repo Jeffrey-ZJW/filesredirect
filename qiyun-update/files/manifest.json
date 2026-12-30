@@ -1,13 +1,13 @@
 {
-  "version": "20261230-fix228-anchor-router",
-  "published_at": "2026-12-30 18:59:06",
-  "published_epoch": 1798628346,
+  "version": "20261230-fix229-continue-timing",
+  "published_at": "2026-12-30 19:25:43",
+  "published_epoch": 1798629943,
   "files": {
     "master.json": {
-      "md5": "628e3d7d9f6780104bac5f8f417a70a3",
-      "size": 5577517,
+      "md5": "50ad2a7dd2b42d69948a57987afa2c43",
+      "size": 5577545,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-628e3d7d9f678010.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-50ad2a7dd2b42d69.json"
     }
   },
   "app": {
