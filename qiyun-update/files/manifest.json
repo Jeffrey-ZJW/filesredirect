@@ -1,13 +1,13 @@
 {
-  "version": "20261231-fix239-zhengba4",
-  "published_at": "2027-01-01 00:40:21",
-  "published_epoch": 1798735221,
+  "version": "20270101-fix240-zixuan-redraw",
+  "published_at": "2027-01-01 02:20:12",
+  "published_epoch": 1798741212,
   "files": {
     "master.json": {
-      "md5": "5c464116fd10097f8e1533d10fac166c",
-      "size": 5432521,
+      "md5": "dcc3a6dbe6a07c7aa81eeda784ab9afd",
+      "size": 5434625,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-5c464116fd10097f.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-dcc3a6dbe6a07c7a.json"
     }
   },
   "app": {
