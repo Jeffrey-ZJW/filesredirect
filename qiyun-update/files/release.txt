@@ -1,4 +1,4 @@
-version=20270101-fix241-jizi-allchars
-master_md5=c3902db170928bf20c7ee2043e133fd6
-master_size=5524669
-master_file=master-c3902db170928bf2.json
+version=20270101-fix241b-jizi-timing
+master_md5=6df11f2e1913aeda36f4ec574ffc818e
+master_size=5524859
+master_file=master-6df11f2e1913aeda.json

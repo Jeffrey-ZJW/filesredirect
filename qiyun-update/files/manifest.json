@@ -1,13 +1,13 @@
 {
-  "version": "20270101-fix241-jizi-allchars",
-  "published_at": "2027-01-01 03:04:40",
-  "published_epoch": 1798743880,
+  "version": "20270101-fix241b-jizi-timing",
+  "published_at": "2027-01-01 03:13:43",
+  "published_epoch": 1798744423,
   "files": {
     "master.json": {
-      "md5": "c3902db170928bf20c7ee2043e133fd6",
-      "size": 5524669,
+      "md5": "6df11f2e1913aeda36f4ec574ffc818e",
+      "size": 5524859,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-c3902db170928bf2.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-6df11f2e1913aeda.json"
     }
   },
   "app": {
