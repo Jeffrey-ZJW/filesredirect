@@ -1,13 +1,13 @@
 {
-  "version": "20270101-fix241b-jizi-timing",
-  "published_at": "2027-01-01 03:13:43",
-  "published_epoch": 1798744423,
+  "version": "20270101-fix242-ledger-239",
+  "published_at": "2027-01-01 04:44:21",
+  "published_epoch": 1798749861,
   "files": {
     "master.json": {
-      "md5": "6df11f2e1913aeda36f4ec574ffc818e",
-      "size": 5524859,
+      "md5": "c49aca0eb4bb4e2f02ea66a4aee2932b",
+      "size": 5735781,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-6df11f2e1913aeda.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-c49aca0eb4bb4e2f.json"
     }
   },
   "app": {
