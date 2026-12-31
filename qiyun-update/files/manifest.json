@@ -1,19 +1,19 @@
 {
-  "version": "20261231-fix236-grid-hud-ocrbox",
-  "published_at": "2026-12-31 09:29:57",
-  "published_epoch": 1798680597,
+  "version": "20261231-fix237-netwait",
+  "published_at": "2026-12-31 16:55:47",
+  "published_epoch": 1798707347,
   "files": {
     "master.json": {
-      "md5": "9619a0a42d17966e383a8ba0c958f44d",
-      "size": 5643230,
+      "md5": "d68c0c7a923b636b11b2cc5b3f0150a8",
+      "size": 5643857,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-9619a0a42d17966e.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d68c0c7a923b636b.json"
     }
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-33.deb",
-    "deb_md5": "da42c5f23622b7870464f61bf25c93c2",
-    "app_version": "1.0-1-40-33"
+    "deb_slot": "qiyun-1.0-1-40-34.deb",
+    "deb_md5": "e3bd2f7ca48108384957edf7411cf72f",
+    "app_version": "1.0-1-40-34"
   }
 }

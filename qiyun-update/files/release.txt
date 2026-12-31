@@ -1,4 +1,4 @@
-version=20261231-fix236-grid-hud-ocrbox
-master_md5=9619a0a42d17966e383a8ba0c958f44d
-master_size=5643230
-master_file=master-9619a0a42d17966e.json
+version=20261231-fix237-netwait
+master_md5=d68c0c7a923b636b11b2cc5b3f0150a8
+master_size=5643857
+master_file=master-d68c0c7a923b636b.json
