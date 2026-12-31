@@ -1,4 +1,4 @@
-version=20270101-fix240-zixuan-redraw
-master_md5=dcc3a6dbe6a07c7aa81eeda784ab9afd
-master_size=5434625
-master_file=master-dcc3a6dbe6a07c7a.json
+version=20270101-fix241-jizi-allchars
+master_md5=c3902db170928bf20c7ee2043e133fd6
+master_size=5524669
+master_file=master-c3902db170928bf2.json
