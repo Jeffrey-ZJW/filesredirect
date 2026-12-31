@@ -1,13 +1,13 @@
 {
-  "version": "20261231-fix237-netwait",
-  "published_at": "2026-12-31 16:55:47",
-  "published_epoch": 1798707347,
+  "version": "20261231-fix238-batch-claim",
+  "published_at": "2026-12-31 21:51:01",
+  "published_epoch": 1798725061,
   "files": {
     "master.json": {
-      "md5": "d68c0c7a923b636b11b2cc5b3f0150a8",
-      "size": 5643857,
+      "md5": "77062105958f41edc25f49718bf8ef10",
+      "size": 5434695,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d68c0c7a923b636b.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-77062105958f41ed.json"
     }
   },
   "app": {

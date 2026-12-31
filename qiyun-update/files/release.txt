@@ -1,4 +1,4 @@
-version=20261231-fix237-netwait
-master_md5=d68c0c7a923b636b11b2cc5b3f0150a8
-master_size=5643857
-master_file=master-d68c0c7a923b636b.json
+version=20261231-fix238-batch-claim
+master_md5=77062105958f41edc25f49718bf8ef10
+master_size=5434695
+master_file=master-77062105958f41ed.json
