@@ -1,13 +1,13 @@
 {
-  "version": "20261231-fix238-batch-claim",
-  "published_at": "2026-12-31 21:51:01",
-  "published_epoch": 1798725061,
+  "version": "20261231-fix238-batch-claim-r2",
+  "published_at": "2026-12-31 21:53:40",
+  "published_epoch": 1798725220,
   "files": {
     "master.json": {
-      "md5": "77062105958f41edc25f49718bf8ef10",
-      "size": 5434695,
+      "md5": "5fffe9a4c14ac0d3453eacbe988a0c0b",
+      "size": 5434941,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-77062105958f41ed.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-5fffe9a4c14ac0d3.json"
     }
   },
   "app": {

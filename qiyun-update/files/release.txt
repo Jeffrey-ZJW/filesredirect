@@ -1,4 +1,4 @@
-version=20261231-fix238-batch-claim
-master_md5=77062105958f41edc25f49718bf8ef10
-master_size=5434695
-master_file=master-77062105958f41ed.json
+version=20261231-fix238-batch-claim-r2
+master_md5=5fffe9a4c14ac0d3453eacbe988a0c0b
+master_size=5434941
+master_file=master-5fffe9a4c14ac0d3.json
