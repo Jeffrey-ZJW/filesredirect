@@ -31484,7 +31484,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -31515,7 +31521,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -31545,7 +31557,13 @@
                                           "matchText": "捕鱼狂欢",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -31607,7 +31625,13 @@
                                               "matchText": "捕鱼狂欢",
                                               "offsetY": -22,
                                               "unit": "logical",
-                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
+                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）",
+                                              "ocrBox": {
+                                                "x": 0,
+                                                "y": 55,
+                                                "w": 736,
+                                                "h": 310
+                                              }
                                             },
                                             {
                                               "type": "sleep",
@@ -31659,7 +31683,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "狂欢_网格缺图标",
@@ -31691,7 +31721,13 @@
                               "name": "流程",
                               "value": "新手_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "狂欢_大厅展开网格",
@@ -31714,7 +31750,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -34088,7 +34130,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -34119,7 +34167,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -34137,7 +34191,13 @@
                                       "matchText": "新手成长",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -34180,7 +34240,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "新手_网格缺图标",
@@ -34212,7 +34278,13 @@
                               "name": "流程",
                               "value": "斗战_进"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "新手_大厅展开网格",
@@ -34235,7 +34307,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -35451,7 +35529,13 @@
                                 "words": [
                                   "斗战修行"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -35467,7 +35551,13 @@
                                       "深海探宝",
                                       "自选魔盒"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -35494,7 +35584,13 @@
                                         "anchorOffsetX": 18,
                                         "anchorOffsetY": -35,
                                         "anchorW": 28,
-                                        "anchorH": 26
+                                        "anchorH": 26,
+                                        "ocrBox": {
+                                          "x": 0,
+                                          "y": 55,
+                                          "w": 736,
+                                          "h": 310
+                                        }
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -35512,7 +35608,13 @@
                                           "matchText": "斗战修行",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -35564,7 +35666,13 @@
                               ]
                             }
                           ],
-                          "flow": "斗战_网格"
+                          "flow": "斗战_网格",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "斗战_网格_缺图标兜底",
@@ -35596,7 +35704,13 @@
                               "name": "流程",
                               "value": "集卡_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "斗战_大厅展开网格",
@@ -35618,7 +35732,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -41304,7 +41424,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -41335,7 +41461,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -41353,7 +41485,13 @@
                                       "matchText": "聊斋志异",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -41406,7 +41544,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "聊斋_网格缺图标",
@@ -41468,7 +41612,13 @@
                               ],
                               "_comment": "问题160：加载中时不能把流程跳去 捕鱼争霸_入口，否则聊斋页加载出来后 flow 错位空等"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "聊斋_大厅展开网格",
@@ -41514,7 +41664,13 @@
                                       "成就",
                                       "荣耀赛车"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -42814,7 +42970,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -42845,7 +43007,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -42863,7 +43031,13 @@
                                       "matchText": "捕鱼争霸",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -42906,7 +43080,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "捕鱼争霸_网格缺图标",
@@ -42938,7 +43118,13 @@
                               "name": "流程",
                               "value": "运动_进"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "捕鱼争霸_大厅展开网格",
@@ -42961,7 +43147,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -43197,7 +43389,13 @@
                                 "words": [
                                   "运动嘉年华"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -43213,7 +43411,13 @@
                                       "深海探宝",
                                       "自选魔盒"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -43240,7 +43444,13 @@
                                         "anchorOffsetX": 18,
                                         "anchorOffsetY": -35,
                                         "anchorW": 28,
-                                        "anchorH": 26
+                                        "anchorH": 26,
+                                        "ocrBox": {
+                                          "x": 0,
+                                          "y": 55,
+                                          "w": 736,
+                                          "h": 310
+                                        }
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -43258,7 +43468,13 @@
                                           "matchText": "运动嘉年华",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -43294,7 +43510,13 @@
                               ]
                             }
                           ],
-                          "flow": "运动_进"
+                          "flow": "运动_进",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "运动_网格_缺图标兜底",
@@ -43326,7 +43548,13 @@
                               "name": "流程",
                               "value": "成长_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "运动_大厅展开网格",
@@ -43348,7 +43576,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -43581,7 +43815,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -43612,7 +43852,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -43630,7 +43876,13 @@
                                       "matchText": "成长挑战",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -43673,7 +43925,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_网格缺图标",
@@ -43705,7 +43963,13 @@
                               "name": "流程",
                               "value": "成长_跳过确认"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_大厅展开网格",
@@ -43728,7 +43992,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -44080,7 +44350,13 @@
                               "seconds": 0.35
                             }
                           ],
-                          "_comment_fix227": "fix227：收网格后仍见网格锚点则补点一次，保持 成长_跳过确认 等大厅锚点"
+                          "_comment_fix227": "fix227：收网格后仍见网格锚点则补点一次，保持 成长_跳过确认 等大厅锚点",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_签到",
@@ -44414,7 +44690,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -44445,7 +44727,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -44463,7 +44751,13 @@
                                       "matchText": "自选魔盒",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -44506,7 +44800,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "自选_网格缺图标",
@@ -44538,7 +44838,13 @@
                               "name": "流程",
                               "value": "双旦_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "自选_大厅展开网格",
@@ -44561,7 +44867,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -51459,7 +51771,13 @@
                                   "欢乐扭蛋机",
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -51495,7 +51813,13 @@
                                       "荣耀赛车",
                                       "耀赛车",
                                       "赛车"
-                                    ]
+                                    ],
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -51518,7 +51842,13 @@
                                         "荣耀赛车",
                                         "耀赛车",
                                         "赛车"
-                                      ]
+                                      ],
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -51561,7 +51891,51 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
+                        },
+                        {
+                          "state": "荣耀_网格缺图标",
+                          "flow": "荣耀_入口",
+                          "words": [
+                            "深海探宝",
+                            "累充钜惠",
+                            "翻牌有礼",
+                            "欢乐扭蛋机"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【荣耀赛车入口】网格未见「荣耀赛车」，但见到网格锚点「累充钜惠」→ 收网格结束"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "关闭活动网格"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_入口"
+                            }
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "荣耀_大厅展开网格",
@@ -51584,7 +51958,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -51619,38 +51999,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "荣耀_网格缺图标",
-                          "flow": "荣耀_入口",
-                          "words": [
-                            "深海探宝",
-                            "累充钜惠",
-                            "翻牌有礼",
-                            "欢乐扭蛋机"
-                          ],
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "[检查] 【荣耀赛车入口】网格未见「荣耀赛车」，但见到网格锚点「累充钜惠」→ 收网格结束"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "成就_入口"
-                            }
                           ]
                         },
                         {
@@ -51715,11 +52063,43 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "【荣耀赛车入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                  "message": "【荣耀赛车入口】未出「总进度」，检查是否已回大厅（活动下线/图标缺失/点击未生效）"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 0.6
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "经典渔场"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【荣耀赛车入口】见「经典渔场」→ 目标页未进入，回 荣耀_入口 重查活动网格（缺图标则自动跳过下一活动/收尾）"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "荣耀_入口"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【荣耀赛车入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.6
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -52401,7 +52781,13 @@
                                   "深海探宝",
                                   "翻牌有礼"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -52432,7 +52818,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -52450,7 +52842,13 @@
                                       "matchText": "成就",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -52493,7 +52891,51 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
+                        },
+                        {
+                          "state": "成就_网格缺图标",
+                          "flow": "成就_入口",
+                          "words": [
+                            "深海探宝",
+                            "累充钜惠",
+                            "翻牌有礼",
+                            "欢乐扭蛋机"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就入口】网格未见「成就」图标，但见到网格锚点「累充钜惠」→ 收网格结束"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "关闭活动网格"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "完成"
+                            }
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成就_大厅展开网格",
@@ -52516,7 +52958,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -52551,38 +52999,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "成就_网格缺图标",
-                          "flow": "成就_入口",
-                          "words": [
-                            "深海探宝",
-                            "累充钜惠",
-                            "翻牌有礼",
-                            "欢乐扭蛋机"
-                          ],
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "[检查] 【成就入口】网格未见「成就」图标，但见到网格锚点「累充钜惠」→ 收网格结束"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "完成"
-                            }
                           ]
                         },
                         {
@@ -52622,11 +53038,43 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "【成就入口】页面未出锚点「累计成就大奖」→ 只等不重复点，等0.6秒"
+                                  "message": "【成就入口】未出「累计成就大奖」，检查是否已回大厅（活动下线/图标缺失/点击未生效）"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 0.6
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "经典渔场"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【成就入口】见「经典渔场」→ 目标页未进入，回 成就_入口 重查活动网格（缺图标则自动跳过下一活动/收尾）"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "成就_入口"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【成就入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.6
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -84849,7 +85297,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -84880,7 +85334,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -84910,7 +85370,13 @@
                                           "matchText": "捕鱼狂欢",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -84972,7 +85438,13 @@
                                               "matchText": "捕鱼狂欢",
                                               "offsetY": -22,
                                               "unit": "logical",
-                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）"
+                                              "_comment": "活动网格-捕鱼狂欢（OCR定位；禁止固定坐标）",
+                                              "ocrBox": {
+                                                "x": 0,
+                                                "y": 55,
+                                                "w": 736,
+                                                "h": 310
+                                              }
                                             },
                                             {
                                               "type": "sleep",
@@ -85024,7 +85496,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "狂欢_网格缺图标",
@@ -85056,7 +85534,13 @@
                               "name": "流程",
                               "value": "新手_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "狂欢_大厅展开网格",
@@ -85079,7 +85563,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -87453,7 +87943,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -87484,7 +87980,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -87502,7 +88004,13 @@
                                       "matchText": "新手成长",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-新手成长（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -87545,7 +88053,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "新手_网格缺图标",
@@ -87577,7 +88091,13 @@
                               "name": "流程",
                               "value": "斗战_进"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "新手_大厅展开网格",
@@ -87600,7 +88120,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -88816,7 +89342,13 @@
                                 "words": [
                                   "斗战修行"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -88832,7 +89364,13 @@
                                       "深海探宝",
                                       "自选魔盒"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -88859,7 +89397,13 @@
                                         "anchorOffsetX": 18,
                                         "anchorOffsetY": -35,
                                         "anchorW": 28,
-                                        "anchorH": 26
+                                        "anchorH": 26,
+                                        "ocrBox": {
+                                          "x": 0,
+                                          "y": 55,
+                                          "w": 736,
+                                          "h": 310
+                                        }
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -88877,7 +89421,13 @@
                                           "matchText": "斗战修行",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-斗战修行（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -88929,7 +89479,13 @@
                               ]
                             }
                           ],
-                          "flow": "斗战_网格"
+                          "flow": "斗战_网格",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "斗战_网格_缺图标兜底",
@@ -88961,7 +89517,13 @@
                               "name": "流程",
                               "value": "集卡_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "斗战_大厅展开网格",
@@ -88983,7 +89545,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -94669,7 +95237,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -94700,7 +95274,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -94718,7 +95298,13 @@
                                       "matchText": "聊斋志异",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-聊斋志异（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -94771,7 +95357,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "聊斋_网格缺图标",
@@ -94833,7 +95425,13 @@
                               ],
                               "_comment": "问题160：加载中时不能把流程跳去 捕鱼争霸_入口，否则聊斋页加载出来后 flow 错位空等"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "聊斋_大厅展开网格",
@@ -94879,7 +95477,13 @@
                                       "成就",
                                       "荣耀赛车"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96179,7 +96783,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -96210,7 +96820,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96228,7 +96844,13 @@
                                       "matchText": "捕鱼争霸",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-捕鱼争霸（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -96271,7 +96893,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "捕鱼争霸_网格缺图标",
@@ -96303,7 +96931,13 @@
                               "name": "流程",
                               "value": "运动_进"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "捕鱼争霸_大厅展开网格",
@@ -96326,7 +96960,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -96562,7 +97202,13 @@
                                 "words": [
                                   "运动嘉年华"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -96578,7 +97224,13 @@
                                       "深海探宝",
                                       "自选魔盒"
                                     ],
-                                    "refresh": false
+                                    "refresh": false,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96605,7 +97257,13 @@
                                         "anchorOffsetX": 18,
                                         "anchorOffsetY": -35,
                                         "anchorW": 28,
-                                        "anchorH": 26
+                                        "anchorH": 26,
+                                        "ocrBox": {
+                                          "x": 0,
+                                          "y": 55,
+                                          "w": 736,
+                                          "h": 310
+                                        }
                                       },
                                       "condition": {
                                         "op": "equals",
@@ -96623,7 +97281,13 @@
                                           "matchText": "运动嘉年华",
                                           "offsetY": -22,
                                           "unit": "logical",
-                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）"
+                                          "_comment": "活动网格-运动嘉年华（OCR定位；禁止固定坐标）",
+                                          "ocrBox": {
+                                            "x": 0,
+                                            "y": 55,
+                                            "w": 736,
+                                            "h": 310
+                                          }
                                         },
                                         {
                                           "type": "sleep",
@@ -96659,7 +97323,13 @@
                               ]
                             }
                           ],
-                          "flow": "运动_进"
+                          "flow": "运动_进",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "运动_网格_缺图标兜底",
@@ -96691,7 +97361,13 @@
                               "name": "流程",
                               "value": "成长_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "运动_大厅展开网格",
@@ -96713,7 +97389,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -96946,7 +97628,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -96977,7 +97665,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -96995,7 +97689,13 @@
                                       "matchText": "成长挑战",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-成长挑战（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -97038,7 +97738,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_网格缺图标",
@@ -97070,7 +97776,13 @@
                               "name": "流程",
                               "value": "成长_跳过确认"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_大厅展开网格",
@@ -97093,7 +97805,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -97445,7 +98163,13 @@
                               "seconds": 0.35
                             }
                           ],
-                          "_comment_fix227": "fix227：收网格后仍见网格锚点则补点一次，保持 成长_跳过确认 等大厅锚点"
+                          "_comment_fix227": "fix227：收网格后仍见网格锚点则补点一次，保持 成长_跳过确认 等大厅锚点",
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成长_签到",
@@ -97779,7 +98503,13 @@
                                 "words": [
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -97810,7 +98540,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -97828,7 +98564,13 @@
                                       "matchText": "自选魔盒",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-自选魔盒（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -97871,7 +98613,13 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "自选_网格缺图标",
@@ -97903,7 +98651,13 @@
                               "name": "流程",
                               "value": "双旦_入口"
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "自选_大厅展开网格",
@@ -97926,7 +98680,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -104824,7 +105584,13 @@
                                   "欢乐扭蛋机",
                                   "深海探宝"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -104860,7 +105626,13 @@
                                       "荣耀赛车",
                                       "耀赛车",
                                       "赛车"
-                                    ]
+                                    ],
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -104883,7 +105655,13 @@
                                         "荣耀赛车",
                                         "耀赛车",
                                         "赛车"
-                                      ]
+                                      ],
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -104926,7 +105704,51 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
+                        },
+                        {
+                          "state": "荣耀_网格缺图标",
+                          "flow": "荣耀_入口",
+                          "words": [
+                            "深海探宝",
+                            "累充钜惠",
+                            "翻牌有礼",
+                            "欢乐扭蛋机"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【荣耀赛车入口】网格未见「荣耀赛车」，但见到网格锚点「累充钜惠」→ 收网格结束"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "关闭活动网格"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "成就_入口"
+                            }
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "荣耀_大厅展开网格",
@@ -104949,7 +105771,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -104984,38 +105812,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "荣耀_网格缺图标",
-                          "flow": "荣耀_入口",
-                          "words": [
-                            "深海探宝",
-                            "累充钜惠",
-                            "翻牌有礼",
-                            "欢乐扭蛋机"
-                          ],
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "[检查] 【荣耀赛车入口】网格未见「荣耀赛车」，但见到网格锚点「累充钜惠」→ 收网格结束"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "成就_入口"
-                            }
                           ]
                         },
                         {
@@ -105080,11 +105876,43 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "【荣耀赛车入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                  "message": "【荣耀赛车入口】未出「总进度」，检查是否已回大厅（活动下线/图标缺失/点击未生效）"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 0.6
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "经典渔场"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【荣耀赛车入口】见「经典渔场」→ 目标页未进入，回 荣耀_入口 重查活动网格（缺图标则自动跳过下一活动/收尾）"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "荣耀_入口"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【荣耀赛车入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.6
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -105766,7 +106594,13 @@
                                   "深海探宝",
                                   "翻牌有礼"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -105797,7 +106631,13 @@
                                     "anchorOffsetX": 18,
                                     "anchorOffsetY": -35,
                                     "anchorW": 28,
-                                    "anchorH": 26
+                                    "anchorH": 26,
+                                    "ocrBox": {
+                                      "x": 0,
+                                      "y": 55,
+                                      "w": 736,
+                                      "h": 310
+                                    }
                                   },
                                   "condition": {
                                     "op": "equals",
@@ -105815,7 +106655,13 @@
                                       "matchText": "成就",
                                       "offsetY": -22,
                                       "unit": "logical",
-                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）"
+                                      "_comment": "活动网格-成就（OCR定位；禁止固定坐标）",
+                                      "ocrBox": {
+                                        "x": 0,
+                                        "y": 55,
+                                        "w": 736,
+                                        "h": 310
+                                      }
                                     },
                                     {
                                       "type": "sleep",
@@ -105858,7 +106704,51 @@
                                 }
                               ]
                             }
-                          ]
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
+                        },
+                        {
+                          "state": "成就_网格缺图标",
+                          "flow": "成就_入口",
+                          "words": [
+                            "深海探宝",
+                            "累充钜惠",
+                            "翻牌有礼",
+                            "欢乐扭蛋机"
+                          ],
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "[检查] 【成就入口】网格未见「成就」图标，但见到网格锚点「累充钜惠」→ 收网格结束"
+                            },
+                            {
+                              "type": "tap",
+                              "x": 39,
+                              "y": 111,
+                              "unit": "logical",
+                              "_comment": "关闭活动网格"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 0.35
+                            },
+                            {
+                              "type": "setVar",
+                              "name": "流程",
+                              "value": "完成"
+                            }
+                          ],
+                          "box": {
+                            "x": 0,
+                            "y": 55,
+                            "w": 736,
+                            "h": 310
+                          }
                         },
                         {
                           "state": "成就_大厅展开网格",
@@ -105881,7 +106771,13 @@
                                   "成就",
                                   "荣耀赛车"
                                 ],
-                                "refresh": false
+                                "refresh": false,
+                                "ocrBox": {
+                                  "x": 0,
+                                  "y": 55,
+                                  "w": 736,
+                                  "h": 310
+                                }
                               },
                               "condition": {
                                 "op": "equals",
@@ -105916,38 +106812,6 @@
                           "notWords": [
                             "自动开炮",
                             "炮台升级"
-                          ]
-                        },
-                        {
-                          "state": "成就_网格缺图标",
-                          "flow": "成就_入口",
-                          "words": [
-                            "深海探宝",
-                            "累充钜惠",
-                            "翻牌有礼",
-                            "欢乐扭蛋机"
-                          ],
-                          "actions": [
-                            {
-                              "type": "log",
-                              "message": "[检查] 【成就入口】网格未见「成就」图标，但见到网格锚点「累充钜惠」→ 收网格结束"
-                            },
-                            {
-                              "type": "tap",
-                              "x": 39,
-                              "y": 111,
-                              "unit": "logical",
-                              "_comment": "关闭活动网格"
-                            },
-                            {
-                              "type": "sleep",
-                              "seconds": 0.35
-                            },
-                            {
-                              "type": "setVar",
-                              "name": "流程",
-                              "value": "完成"
-                            }
                           ]
                         },
                         {
@@ -105987,11 +106851,43 @@
                               "else": [
                                 {
                                   "type": "log",
-                                  "message": "【成就入口】页面未出锚点「累计成就大奖」→ 只等不重复点，等0.6秒"
+                                  "message": "【成就入口】未出「累计成就大奖」，检查是否已回大厅（活动下线/图标缺失/点击未生效）"
                                 },
                                 {
-                                  "type": "sleep",
-                                  "seconds": 0.6
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "ocrFind",
+                                    "words": [
+                                      "经典渔场"
+                                    ],
+                                    "refresh": false
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "hit",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【成就入口】见「经典渔场」→ 目标页未进入，回 成就_入口 重查活动网格（缺图标则自动跳过下一活动/收尾）"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "流程",
+                                      "value": "成就_入口"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "【成就入口】资源加载中/页面未出锚点 → 只等不重复点，等0.6秒"
+                                    },
+                                    {
+                                      "type": "sleep",
+                                      "seconds": 0.6
+                                    }
+                                  ]
                                 }
                               ]
                             }
