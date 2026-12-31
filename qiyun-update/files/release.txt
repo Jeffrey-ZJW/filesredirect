@@ -1,4 +1,4 @@
-version=--help
+version=20261231-fix239-zhengba4
 master_md5=5c464116fd10097f8e1533d10fac166c
 master_size=5432521
 master_file=master-5c464116fd10097f.json
