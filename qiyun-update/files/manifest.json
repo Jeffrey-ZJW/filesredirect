@@ -1,7 +1,7 @@
 {
-  "version": "20270102-fix251-runner-race2",
-  "published_at": "2027-01-02 01:53:52",
-  "published_epoch": 1798826032,
+  "version": "20270102-fix252-seed-all-uploads",
+  "published_at": "2027-01-02 02:30:22",
+  "published_epoch": 1798828222,
   "files": {
     "master.json": {
       "md5": "a7317983efc3af6a0a5e3937c8124c75",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-36.deb",
-    "deb_md5": "9b05e907189281b0b36744c774274912",
-    "app_version": "1.0-1-40-36"
+    "deb_slot": "qiyun-1.0-1-40-37.deb",
+    "deb_md5": "9b12536583ade95ddb911b84df6e285d",
+    "app_version": "1.0-1-40-37"
   }
 }
