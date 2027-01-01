@@ -1865,19 +1865,73 @@
                       },
                       "actions": [
                         {
-                          "type": "log",
-                          "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，重启路由器（连接断开属正常），随后等 80 秒重拨"
-                        },
-                        {
-                          "type": "http",
-                          "method": "POST",
-                          "url": "http://192.168.100.1/reqproc/proc_post",
-                          "headers": {
-                            "Content-Type": "application/x-www-form-urlencoded"
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "GET",
+                            "url": "http://192.168.100.1/",
+                            "timeout": 3,
+                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
                           },
-                          "body": "goformId=REBOOT_DEVICE",
-                          "timeout": 5,
-                          "_comment": "随身WiFi重启命令：只写代码不进UI；以后换路由器/命令只改这里的 url 和 body"
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                            },
+                            {
+                              "type": "http",
+                              "method": "POST",
+                              "url": "http://192.168.100.1/reqproc/proc_post",
+                              "headers": {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                              },
+                              "body": "goformId=REBOOT_DEVICE",
+                              "timeout": 5,
+                              "_comment": "随身WiFi重启命令：100网段（POST）"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "GET",
+                                "url": "http://192.168.0.1/",
+                                "timeout": 3,
+                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                                },
+                                {
+                                  "type": "http",
+                                  "method": "GET",
+                                  "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                                  "timeout": 5,
+                                  "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                                }
+                              ]
+                            }
+                          ],
+                          "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
                         }
                       ],
                       "else": [
@@ -58620,19 +58674,73 @@
                   },
                   "actions": [
                     {
-                      "type": "log",
-                      "message": "随身WiFi换IP：POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE，重启路由器（连接断开属正常），随后等 80 秒重拨"
-                    },
-                    {
-                      "type": "http",
-                      "method": "POST",
-                      "url": "http://192.168.100.1/reqproc/proc_post",
-                      "headers": {
-                        "Content-Type": "application/x-www-form-urlencoded"
+                      "type": "condition",
+                      "probe": {
+                        "type": "http",
+                        "method": "GET",
+                        "url": "http://192.168.100.1/",
+                        "timeout": 3,
+                        "_comment": "问题245：只读探测根页是否可达，不触发重启"
                       },
-                      "body": "goformId=REBOOT_DEVICE",
-                      "timeout": 5,
-                      "_comment": "随身WiFi重启命令：只写代码不进UI；以后换路由器/命令只改这里的 url 和 body"
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                        },
+                        {
+                          "type": "http",
+                          "method": "POST",
+                          "url": "http://192.168.100.1/reqproc/proc_post",
+                          "headers": {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                          },
+                          "body": "goformId=REBOOT_DEVICE",
+                          "timeout": 5,
+                          "_comment": "随身WiFi重启命令：100网段（POST）"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "GET",
+                            "url": "http://192.168.0.1/",
+                            "timeout": 3,
+                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                            },
+                            {
+                              "type": "http",
+                              "method": "GET",
+                              "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                              "timeout": 5,
+                              "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                            }
+                          ]
+                        }
+                      ],
+                      "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
                     }
                   ],
                   "else": [

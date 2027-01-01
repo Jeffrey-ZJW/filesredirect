@@ -1,13 +1,13 @@
 {
-  "version": "20270101-fix244-lucky-sql",
-  "published_at": "2027-01-01 12:16:53",
-  "published_epoch": 1798777013,
+  "version": "20270101-fix245-wifi-router",
+  "published_at": "2027-01-01 15:01:31",
+  "published_epoch": 1798786891,
   "files": {
     "master.json": {
-      "md5": "5bd9f3082965a8f81c0c42c1d799f516",
-      "size": 5735817,
+      "md5": "3eee988bb551ccdc588bfb98e61e0e0b",
+      "size": 5741591,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-5bd9f3082965a8f8.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-3eee988bb551ccdc.json"
     }
   },
   "app": {

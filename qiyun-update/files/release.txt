@@ -1,4 +1,4 @@
-version=20270101-fix244-lucky-sql
-master_md5=5bd9f3082965a8f81c0c42c1d799f516
-master_size=5735817
-master_file=master-5bd9f3082965a8f8.json
+version=20270101-fix245-wifi-router
+master_md5=3eee988bb551ccdc588bfb98e61e0e0b
+master_size=5741591
+master_file=master-3eee988bb551ccdc.json
