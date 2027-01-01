@@ -1,7 +1,7 @@
 {
-  "version": "20270102-fix250-csh-seed",
-  "published_at": "2027-01-02 01:00:46",
-  "published_epoch": 1798822846,
+  "version": "20270102-fix251-runner-race",
+  "published_at": "2027-01-02 01:51:06",
+  "published_epoch": 1798825866,
   "files": {
     "master.json": {
       "md5": "a7317983efc3af6a0a5e3937c8124c75",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-34.deb",
-    "deb_md5": "e3bd2f7ca48108384957edf7411cf72f",
-    "app_version": "1.0-1-40-34"
+    "deb_slot": "qiyun-1.0-1-40-35.deb",
+    "deb_md5": "8aa4488d1c3d1f4dafe76c6ab5c030f1",
+    "app_version": "1.0-1-40-35"
   }
 }
