@@ -31216,7 +31216,7 @@
                                     {
                                       "type": "sqlRow",
                                       "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                                      "sql": "SELECT CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN 1 ELSE 0 END AS ok, CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN CAST(? AS INTEGER)/10 ELSE 0 END AS q, CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN CAST(? AS INTEGER)%10 ELSE 0 END AS r",
+                                      "sql": "SELECT CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN 1 ELSE 0 END AS ok, CAST(? AS INTEGER)/10 AS q, CAST(? AS INTEGER)%10 AS r",
                                       "params": [
                                         "${var:幸运钩数}",
                                         "${var:幸运钩数}",
@@ -31226,7 +31226,8 @@
                                         "ok": "幸运读数有效",
                                         "q": "幸运十连数",
                                         "r": "幸运单抽数"
-                                      }
+                                      },
+                                      "_comment": "fix243：鱼钩0..200校验+十连/余数计算；SQL占位符必须与params数量一致"
                                     },
                                     {
                                       "type": "condition",
@@ -85875,7 +85876,7 @@
                                     {
                                       "type": "sqlRow",
                                       "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                                      "sql": "SELECT CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN 1 ELSE 0 END AS ok, CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN CAST(? AS INTEGER)/10 ELSE 0 END AS q, CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN CAST(? AS INTEGER)%10 ELSE 0 END AS r",
+                                      "sql": "SELECT CASE WHEN CAST(? AS INTEGER) BETWEEN 0 AND 200 THEN 1 ELSE 0 END AS ok, CAST(? AS INTEGER)/10 AS q, CAST(? AS INTEGER)%10 AS r",
                                       "params": [
                                         "${var:幸运钩数}",
                                         "${var:幸运钩数}",
@@ -85885,7 +85886,8 @@
                                         "ok": "幸运读数有效",
                                         "q": "幸运十连数",
                                         "r": "幸运单抽数"
-                                      }
+                                      },
+                                      "_comment": "fix243：鱼钩0..200校验+十连/余数计算；SQL占位符必须与params数量一致"
                                     },
                                     {
                                       "type": "condition",

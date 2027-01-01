@@ -1,4 +1,4 @@
-version=20270101-fix242-ledger-239
-master_md5=c49aca0eb4bb4e2f02ea66a4aee2932b
-master_size=5735781
-master_file=master-c49aca0eb4bb4e2f.json
+version=20270101-fix244-lucky-sql
+master_md5=5bd9f3082965a8f81c0c42c1d799f516
+master_size=5735817
+master_file=master-5bd9f3082965a8f8.json
