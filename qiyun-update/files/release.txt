@@ -1,4 +1,4 @@
-version=--help
+version=20270102-fix250-csh-seed
 master_md5=a7317983efc3af6a0a5e3937c8124c75
 master_size=5804883
 master_file=master-a7317983efc3af6a.json

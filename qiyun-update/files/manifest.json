@@ -1,7 +1,7 @@
 {
-  "version": "--help",
-  "published_at": "2027-01-02 01:00:08",
-  "published_epoch": 1798822808,
+  "version": "20270102-fix250-csh-seed",
+  "published_at": "2027-01-02 01:00:46",
+  "published_epoch": 1798822846,
   "files": {
     "master.json": {
       "md5": "a7317983efc3af6a0a5e3937c8124c75",
