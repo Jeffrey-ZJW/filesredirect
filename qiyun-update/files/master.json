@@ -58353,22 +58353,30 @@
                         {
                           "type": "condition",
                           "probe": {
-                            "type": "reportCsh",
-                            "varName": "上报结果",
-                            "fields": {
-                              "当前账号": "${var:当前账号}",
-                              "手机号": "${var:手机号}",
+                            "type": "http",
+                            "method": "POST",
+                            "url": "http://113.47.10.70:8091/sjk/add_csh",
+                            "headers": {
+                              "Content-Type": "application/json"
+                            },
+                            "body": {
+                              "appid": "${var:当前账号}",
+                              "account": "${var:手机号}",
                               "sms": "${var:sms}",
-                              "昵称": "${var:昵称}",
+                              "nickname": "${var:昵称}",
                               "token": "${var:token}",
                               "refreshtoken": "${var:refreshtoken}",
-                              "openid": "${var:openid}"
-                            }
+                              "openid": "${var:openid}",
+                              "seed": "${var:seed}",
+                              "fetched": "0"
+                            },
+                            "timeout": 15,
+                            "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
                           },
                           "condition": {
                             "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "field": "text",
+                            "equals": "ok"
                           },
                           "actions": [
                             {
@@ -58386,16 +58394,122 @@
                           ],
                           "else": [
                             {
-                              "type": "sqlExec",
-                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "UPDATE \"账号表单\" SET \"运行中\"='1' WHERE \"seed\"=?",
-                              "params": [
-                                "${var:seed}"
-                              ]
+                              "type": "log",
+                              "message": "⚠️ 上交 CSH 第1次未回 ok，5秒后重试：${var:当前账号}"
                             },
                             {
-                              "type": "log",
-                              "message": "上交未回 ok，保留台账行，保守留存"
+                              "type": "sleep",
+                              "seconds": 5
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "POST",
+                                "url": "http://113.47.10.70:8091/sjk/add_csh",
+                                "headers": {
+                                  "Content-Type": "application/json"
+                                },
+                                "body": {
+                                  "appid": "${var:当前账号}",
+                                  "account": "${var:手机号}",
+                                  "sms": "${var:sms}",
+                                  "nickname": "${var:昵称}",
+                                  "token": "${var:token}",
+                                  "refreshtoken": "${var:refreshtoken}",
+                                  "openid": "${var:openid}",
+                                  "seed": "${var:seed}",
+                                  "fetched": "0"
+                                },
+                                "timeout": 15,
+                                "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "text",
+                                "equals": "ok"
+                              },
+                              "actions": [
+                                {
+                                  "type": "sqlExec",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "DELETE FROM \"账号表单\" WHERE \"seed\"=?",
+                                  "params": [
+                                    "${var:seed}"
+                                  ]
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "上交成功，已删台账行"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 上交 CSH 第2次未回 ok，5秒后重试：${var:当前账号}"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 5
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "http",
+                                    "method": "POST",
+                                    "url": "http://113.47.10.70:8091/sjk/add_csh",
+                                    "headers": {
+                                      "Content-Type": "application/json"
+                                    },
+                                    "body": {
+                                      "appid": "${var:当前账号}",
+                                      "account": "${var:手机号}",
+                                      "sms": "${var:sms}",
+                                      "nickname": "${var:昵称}",
+                                      "token": "${var:token}",
+                                      "refreshtoken": "${var:refreshtoken}",
+                                      "openid": "${var:openid}",
+                                      "seed": "${var:seed}",
+                                      "fetched": "0"
+                                    },
+                                    "timeout": 15,
+                                    "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "text",
+                                    "equals": "ok"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "sqlExec",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "DELETE FROM \"账号表单\" WHERE \"seed\"=?",
+                                      "params": [
+                                        "${var:seed}"
+                                      ]
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "上交成功，已删台账行"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "sqlExec",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "UPDATE \"账号表单\" SET \"运行中\"='1' WHERE \"seed\"=?",
+                                      "params": [
+                                        "${var:seed}"
+                                      ]
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "上交未回 ok，保留台账行，保守留存"
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         }
@@ -113339,22 +113453,30 @@
                         {
                           "type": "condition",
                           "probe": {
-                            "type": "reportCsh",
-                            "varName": "上报结果",
-                            "fields": {
-                              "当前账号": "${var:当前账号}",
-                              "手机号": "${var:手机号}",
+                            "type": "http",
+                            "method": "POST",
+                            "url": "http://113.47.10.70:8091/sjk/add_csh",
+                            "headers": {
+                              "Content-Type": "application/json"
+                            },
+                            "body": {
+                              "appid": "${var:当前账号}",
+                              "account": "${var:手机号}",
                               "sms": "${var:sms}",
-                              "昵称": "${var:昵称}",
+                              "nickname": "${var:昵称}",
                               "token": "${var:token}",
                               "refreshtoken": "${var:refreshtoken}",
-                              "openid": "${var:openid}"
-                            }
+                              "openid": "${var:openid}",
+                              "seed": "${var:seed}",
+                              "fetched": "0"
+                            },
+                            "timeout": 15,
+                            "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
                           },
                           "condition": {
                             "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "field": "text",
+                            "equals": "ok"
                           },
                           "actions": [
                             {
@@ -113372,16 +113494,122 @@
                           ],
                           "else": [
                             {
-                              "type": "sqlExec",
-                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
-                              "sql": "UPDATE \"账号表单\" SET \"运行中\"='1' WHERE \"seed\"=?",
-                              "params": [
-                                "${var:seed}"
-                              ]
+                              "type": "log",
+                              "message": "⚠️ 上交 CSH 第1次未回 ok，5秒后重试：${var:当前账号}"
                             },
                             {
-                              "type": "log",
-                              "message": "上交未回 ok，保留台账行，保守留存"
+                              "type": "sleep",
+                              "seconds": 5
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "POST",
+                                "url": "http://113.47.10.70:8091/sjk/add_csh",
+                                "headers": {
+                                  "Content-Type": "application/json"
+                                },
+                                "body": {
+                                  "appid": "${var:当前账号}",
+                                  "account": "${var:手机号}",
+                                  "sms": "${var:sms}",
+                                  "nickname": "${var:昵称}",
+                                  "token": "${var:token}",
+                                  "refreshtoken": "${var:refreshtoken}",
+                                  "openid": "${var:openid}",
+                                  "seed": "${var:seed}",
+                                  "fetched": "0"
+                                },
+                                "timeout": 15,
+                                "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "text",
+                                "equals": "ok"
+                              },
+                              "actions": [
+                                {
+                                  "type": "sqlExec",
+                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                  "sql": "DELETE FROM \"账号表单\" WHERE \"seed\"=?",
+                                  "params": [
+                                    "${var:seed}"
+                                  ]
+                                },
+                                {
+                                  "type": "log",
+                                  "message": "上交成功，已删台账行"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 上交 CSH 第2次未回 ok，5秒后重试：${var:当前账号}"
+                                },
+                                {
+                                  "type": "sleep",
+                                  "seconds": 5
+                                },
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "http",
+                                    "method": "POST",
+                                    "url": "http://113.47.10.70:8091/sjk/add_csh",
+                                    "headers": {
+                                      "Content-Type": "application/json"
+                                    },
+                                    "body": {
+                                      "appid": "${var:当前账号}",
+                                      "account": "${var:手机号}",
+                                      "sms": "${var:sms}",
+                                      "nickname": "${var:昵称}",
+                                      "token": "${var:token}",
+                                      "refreshtoken": "${var:refreshtoken}",
+                                      "openid": "${var:openid}",
+                                      "seed": "${var:seed}",
+                                      "fetched": "0"
+                                    },
+                                    "timeout": 15,
+                                    "_comment": "上交CSH：按 /sjk/add_csh 报文字段直连，带 seed 参数（原 reportCsh 固定只发8字段，不带 seed）"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "text",
+                                    "equals": "ok"
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "sqlExec",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "DELETE FROM \"账号表单\" WHERE \"seed\"=?",
+                                      "params": [
+                                        "${var:seed}"
+                                      ]
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "上交成功，已删台账行"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "sqlExec",
+                                      "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                      "sql": "UPDATE \"账号表单\" SET \"运行中\"='1' WHERE \"seed\"=?",
+                                      "params": [
+                                        "${var:seed}"
+                                      ]
+                                    },
+                                    {
+                                      "type": "log",
+                                      "message": "上交未回 ok，保留台账行，保守留存"
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         }
