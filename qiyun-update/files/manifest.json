@@ -1,13 +1,13 @@
 {
-  "version": "20270101-fix245-wifi-router",
-  "published_at": "2027-01-01 15:01:31",
-  "published_epoch": 1798786891,
+  "version": "20270101-fix249-zhengba-login243",
+  "published_at": "2027-01-01 22:02:47",
+  "published_epoch": 1798812167,
   "files": {
     "master.json": {
-      "md5": "3eee988bb551ccdc588bfb98e61e0e0b",
-      "size": 5741591,
+      "md5": "d265514c64e55f02c4303955c4da1be6",
+      "size": 5792173,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-3eee988bb551ccdc.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-d265514c64e55f02.json"
     }
   },
   "app": {

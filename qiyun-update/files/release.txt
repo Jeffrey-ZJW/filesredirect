@@ -1,4 +1,4 @@
-version=20270101-fix245-wifi-router
-master_md5=3eee988bb551ccdc588bfb98e61e0e0b
-master_size=5741591
-master_file=master-3eee988bb551ccdc.json
+version=20270101-fix249-zhengba-login243
+master_md5=d265514c64e55f02c4303955c4da1be6
+master_size=5792173
+master_file=master-d265514c64e55f02.json
