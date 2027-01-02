@@ -3296,6 +3296,50 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "fishEnter",
+                        "seed": "${var:seed}",
+                        "appid": "${var:当前账号}",
+                        "openid": "${var:openid}",
+                        "token": "${var:token}",
+                        "refresh": "${var:refreshtoken}",
+                        "phone": "${var:手机号}",
+                        "nickname": "${var:昵称}",
+                        "wipe": false,
+                        "expires_in": "100000"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "✅ /enter 凭证注入成功（插件8888已就绪）→ 允许拉起游戏"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起游戏（避免旧缓存号顶替），发 Bark 并停止脚本"
+                        },
+                        {
+                          "type": "barkReport",
+                          "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                          "sound": "alarm",
+                          "level": "critical",
+                          "timeout": 10,
+                          "varName": "注入失败Bark结果"
+                        },
+                        {
+                          "type": "stopAllThreads"
+                        }
+                      ],
+                      "_comment": "fix257：/enter 结果必须 ok==true 才允许继续拉游戏；while超时后不能再无条件往下走"
                     }
                   ],
                   "else": [
@@ -3376,6 +3420,49 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "fishEnter",
+                    "seed": "${var:seed}",
+                    "appid": "${var:当前账号}",
+                    "openid": "${var:openid}",
+                    "token": "${var:token}",
+                    "refresh": "${var:refreshtoken}",
+                    "phone": "${var:手机号}",
+                    "nickname": "${var:昵称}",
+                    "wipe": false
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "ok",
+                    "equals": true
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "✅ /enter 凭证注入成功（插件8888已就绪）→ 允许拉起游戏"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起游戏（避免旧缓存号顶替），发 Bark 并停止脚本"
+                    },
+                    {
+                      "type": "barkReport",
+                      "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                      "sound": "alarm",
+                      "level": "critical",
+                      "timeout": 10,
+                      "varName": "注入失败Bark结果"
+                    },
+                    {
+                      "type": "stopAllThreads"
+                    }
+                  ],
+                  "_comment": "fix257：/enter 结果必须 ok==true 才允许继续拉游戏；while超时后不能再无条件往下走"
                 }
               ],
               "_comment": "fix256：原 ticket 到期只写 expires_in=1 赌游戏自换票，旧票过久时游戏不换导致登录时效已过期/短信表单。现改为脚本主动 refresh_token 换票+回写+校验，成功注入新票(100000)，失败停止不硬登。"
@@ -7640,37 +7727,21 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "⚠️ 旧进程已清但 /enter 25秒内仍未成功（8888未就绪）→ 先重新拉起游戏回登录界面，下一帧继续恢复"
+                                      "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起旧缓存游戏，发 Bark 并停止脚本"
                                     },
                                     {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "已重新拉起游戏，等待页面回到登录选择/表单后自动继续"
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "log",
-                                          "message": "⚠️ 重新拉起游戏返回失败，等待下一帧继续恢复"
-                                        }
-                                      ]
+                                      "type": "barkReport",
+                                      "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                                      "sound": "alarm",
+                                      "level": "critical",
+                                      "timeout": 10,
+                                      "varName": "注入失败Bark结果"
                                     },
                                     {
-                                      "type": "sleep",
-                                      "seconds": 8.0
+                                      "type": "stopAllThreads"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix257：清场后 /enter 必须 ok==true；失败不再拉起旧缓存游戏死循环，统一Bark并停止"
                                 }
                               ],
                               "else": [
@@ -11975,37 +12046,21 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "⚠️ 旧进程已清但 /enter 25秒内仍未成功（8888未就绪）→ 先重新拉起游戏回登录界面，下一帧继续恢复"
+                                      "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起旧缓存游戏，发 Bark 并停止脚本"
                                     },
                                     {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "已重新拉起游戏，等待页面回到登录选择/表单后自动继续"
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "log",
-                                          "message": "⚠️ 重新拉起游戏返回失败，等待下一帧继续恢复"
-                                        }
-                                      ]
+                                      "type": "barkReport",
+                                      "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                                      "sound": "alarm",
+                                      "level": "critical",
+                                      "timeout": 10,
+                                      "varName": "注入失败Bark结果"
                                     },
                                     {
-                                      "type": "sleep",
-                                      "seconds": 8.0
+                                      "type": "stopAllThreads"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix257：清场后 /enter 必须 ok==true；失败不再拉起旧缓存游戏死循环，统一Bark并停止"
                                 }
                               ],
                               "else": [
@@ -21265,37 +21320,21 @@
                                   "else": [
                                     {
                                       "type": "log",
-                                      "message": "⚠️ 旧进程已清但 /enter 25秒内仍未成功（8888未就绪）→ 先重新拉起游戏回登录界面，下一帧继续恢复"
+                                      "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起旧缓存游戏，发 Bark 并停止脚本"
                                     },
                                     {
-                                      "type": "condition",
-                                      "probe": {
-                                        "type": "runApp",
-                                        "bundleId": "com.gzlj.fishdecisive"
-                                      },
-                                      "condition": {
-                                        "op": "equals",
-                                        "field": "ok",
-                                        "equals": true
-                                      },
-                                      "actions": [
-                                        {
-                                          "type": "log",
-                                          "message": "已重新拉起游戏，等待页面回到登录选择/表单后自动继续"
-                                        }
-                                      ],
-                                      "else": [
-                                        {
-                                          "type": "log",
-                                          "message": "⚠️ 重新拉起游戏返回失败，等待下一帧继续恢复"
-                                        }
-                                      ]
+                                      "type": "barkReport",
+                                      "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                                      "sound": "alarm",
+                                      "level": "critical",
+                                      "timeout": 10,
+                                      "varName": "注入失败Bark结果"
                                     },
                                     {
-                                      "type": "sleep",
-                                      "seconds": 8.0
+                                      "type": "stopAllThreads"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix257：清场后 /enter 必须 ok==true；失败不再拉起旧缓存游戏死循环，统一Bark并停止"
                                 }
                               ],
                               "else": [
@@ -62594,8 +62633,47 @@
               "_comment": "问题243：注册线拉起前先确认 /enter 清场写入成功（等8888就绪），再 runApp"
             },
             {
-              "type": "log",
-              "message": "清场 /enter 注入就绪，本号 seed 已写入并清除上一号残留凭证"
+              "type": "condition",
+              "probe": {
+                "type": "fishEnter",
+                "seed": "${var:seed}",
+                "appid": "${var:当前账号}",
+                "openid": "${var:openid}",
+                "token": "${var:token}",
+                "refresh": "${var:refreshtoken}",
+                "phone": "${var:手机号}",
+                "nickname": "${var:昵称}",
+                "wipe": true
+              },
+              "condition": {
+                "op": "equals",
+                "field": "ok",
+                "equals": true
+              },
+              "actions": [
+                {
+                  "type": "log",
+                  "message": "✅ 清场 /enter 注入成功（本号 seed 已写入并清除上一号残留凭证）"
+                }
+              ],
+              "else": [
+                {
+                  "type": "log",
+                  "message": "❌ /enter 凭证注入失败（插件8888未就绪/超时）→ 禁止拉起游戏（避免旧缓存号顶替），发 Bark 并停止脚本"
+                },
+                {
+                  "type": "barkReport",
+                  "title": "CS${var:手机名}:${var:当前账号}----凭证注入失败，停止启动",
+                  "sound": "alarm",
+                  "level": "critical",
+                  "timeout": 10,
+                  "varName": "注入失败Bark结果"
+                },
+                {
+                  "type": "stopAllThreads"
+                }
+              ],
+              "_comment": "fix257：/enter 结果必须 ok==true 才允许继续拉游戏；while超时后不能再无条件往下走"
             },
             {
               "type": "log",
