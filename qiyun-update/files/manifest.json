@@ -1,13 +1,13 @@
 {
-  "version": "20270102-fix254-ip-change-gate",
-  "published_at": "2027-01-02 11:20:16",
-  "published_epoch": 1798860016,
+  "version": "20270102-fix255-sd-grid-overlay-router",
+  "published_at": "2027-01-02 14:02:08",
+  "published_epoch": 1798869728,
   "files": {
     "master.json": {
-      "md5": "089b8395cb26f90c98d51eb0f2ef08d3",
-      "size": 5842586,
+      "md5": "1103556b38062b76d749415580884807",
+      "size": 5855674,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-089b8395cb26f90c.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-1103556b38062b76.json"
     }
   },
   "app": {
