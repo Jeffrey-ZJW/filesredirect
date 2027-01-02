@@ -432,17 +432,17 @@
           "_comment": "问题182：runAccounts 超过 999 时封顶 999（长期不限号请勾一直循环）"
         },
         {
-          "type": "shell",
-          "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nS=/var/mobile/Documents/IosAutoEngine\nF=\"$S/run-progress.count\"\nC=\"$S/run-continue.flag\"\nP=\"$S/recover-progress.json\"\nKEEP=0\nif [ -f \"$C\" ]; then\n  rm -f \"$C\" 2>/dev/null || true\n  KEEP=1\nfi\nif [ -f \"$P\" ]; then\n  PJ=$(cat \"$P\" 2>/dev/null)\n  case \"$PJ\" in *'\"active\":true'*) KEEP=1;; esac\nfi\nif [ \"$KEEP\" = \"1\" ] && [ -f \"$F\" ]; then\n  N=$(cat \"$F\" 2>/dev/null | tr -cd '0-9')\nelse\n  N=0\nfi\n[ -n \"$N\" ] || N=0\necho \"$N\" > \"$F\" 2>/dev/null || true\necho \"$N\"\n",
-          "varName": "已跑号数",
-          "_comment": "问题182：读取本批次已跑号数；脚本更新重启/App 更新续跑/断点恢复保留计数，手动新开批次归零"
+          "type": "setVar",
+          "name": "已跑号数",
+          "value": 0,
+          "_comment": "问题253：批次已完成数不再依赖 run-progress.count 文件；每号收尾按账号表 运行中=1 实时统计，这里仅做变量占位"
         },
         {
           "type": "log",
-          "message": "📊 问题182 批次计数：已跑 ${var:已跑号数} 个号｜设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}"
+          "message": "📊 问题182 批次计数：按账号表 运行中=1 实时统计（收尾后刷新）｜设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}"
         }
       ],
-      "_comment": "问题182：顶层设置解析与批次计数初始化（包住原 actions[49] 断点文件初始化，保持外层 while 下标不变）"
+      "_comment": "问题182/253：顶层设置解析与批次计数初始化（包住原 actions[49] 断点文件初始化，保持外层 while 下标不变；计数在收尾按账号表运行中=1实时读取）"
     },
     {
       "type": "shell",
@@ -113935,14 +113935,17 @@
           },
           "actions": [
             {
-              "type": "shell",
-              "cmd": "S=/var/mobile/Documents/IosAutoEngine\nF=\"$S/run-progress.count\"\nN=$(cat \"$F\" 2>/dev/null | tr -cd '0-9')\n[ -n \"$N\" ] || N=0\nN=$((N+1))\necho \"$N\" > \"$F\" 2>/dev/null || true\necho \"$N\"\n",
-              "varName": "已跑号数",
-              "_comment": "问题182：本号收尾（养号/注册均算1个）持久计数+1，跨更新续跑不丢"
+              "type": "sqlRow",
+              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+              "sql": "SELECT COUNT(*) AS n FROM \"账号表单\" WHERE \"运行中\"='1'",
+              "map": {
+                "n": "已跑号数"
+              },
+              "_comment": "问题253：本批次已完成数改为按账号表运行中=1实时统计，不再用易残留/多算的 run-progress.count"
             },
             {
               "type": "log",
-              "message": "📊 问题182 本批次已完成 ${var:已跑号数} 个号（设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}）"
+              "message": "📊 问题182 本批次已完成 ${var:已跑号数} 个号（账号表 运行中=1 统计；设置=运行 ${var:计划跑号数} 个号 / 一直循环=${var:循环跑号}）"
             },
             {
               "type": "condition",
@@ -113970,12 +113973,12 @@
                   "actions": [
                     {
                       "type": "log",
-                      "message": "⏹ 问题182：已按设置跑完 ${var:计划跑号数} 个号（本批次实际=${var:已跑号数}），停止脚本，不再接下一号"
+                      "message": "⏹ 问题182：账号表 运行中=1 已达 ${var:已跑号数} 个（设置=运行 ${var:计划跑号数} 个号），停止脚本，不再接下一号"
                     },
                     {
                       "type": "shell",
                       "cmd": "rm -f /var/mobile/Documents/IosAutoEngine/run-progress.count /var/mobile/Documents/IosAutoEngine/run-continue.flag 2>/dev/null || true",
-                      "_comment": "问题182：限量跑完清批次计数，下次手动启动重新从0计"
+                      "_comment": "问题182/253：限量跑完清遗留计数/续跑标记（计数已改按账号表，不再依赖此文件）"
                     },
                     {
                       "type": "stopAllThreads"
@@ -113998,7 +114001,7 @@
               "_comment": "问题182：循环跑号=true 一直循环；false 时按 runAccounts 跑满即停（养号/注册各算1个）"
             }
           ],
-          "_comment": "问题182：单号停止闸门升级为“运行几个号”批量计数闸门（原位包壳，保持历史下标不变）"
+          "_comment": "问题182/253：单号停止闸门升级为按账号表 运行中=1 统计的批量计数闸门（原位包壳，保持历史下标不变）"
         },
         {
           "type": "deleteVar",

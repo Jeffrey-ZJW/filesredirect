@@ -1,13 +1,13 @@
 {
-  "version": "20270102-fix252-seed-all-uploads",
-  "published_at": "2027-01-02 02:30:22",
-  "published_epoch": 1798828222,
+  "version": "20270102-fix253-count-running1",
+  "published_at": "2027-01-02 10:50:49",
+  "published_epoch": 1798858249,
   "files": {
     "master.json": {
-      "md5": "a7317983efc3af6a0a5e3937c8124c75",
-      "size": 5804883,
+      "md5": "86764e0a7d9940cd04b2dab51707a267",
+      "size": 5804498,
       "url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master.json",
-      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-a7317983efc3af6a.json"
+      "unique_url": "https://raw.githubusercontent.com/Jeffrey-ZJW/filesredirect/main/qiyun-update/files/master-86764e0a7d9940cd.json"
     }
   },
   "app": {
