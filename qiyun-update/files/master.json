@@ -1865,6 +1865,43 @@
                       },
                       "actions": [
                         {
+                          "type": "deleteVar",
+                          "name": "重启前IP",
+                          "_comment": "问题254：清掉上一轮重启前IP，防读失败沿用旧值"
+                        },
+                        {
+                          "type": "publicIp",
+                          "varName": "重启前IP",
+                          "_comment": "问题254：发送重启命令前先记录本轮重启前出口IP"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "重启前IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "问题254：重启前出口IP：${var:重启前IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 问题254：重启前读不到出口IP，未发送重启命令，停止脚本不启动游戏"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ]
+                        },
+                        {
                           "type": "condition",
                           "probe": {
                             "type": "http",
@@ -2034,7 +2071,7 @@
                           "_comment": "问题176：direct 本地WiFi直连跳过流量卡飞行模式；else 内为原有流量卡逻辑原样保留"
                         }
                       ],
-                      "_comment": "问题176：四选一 networkMode：wifi 走重启随身WiFi；direct 由 else 内守卫直接跳过；其余 traffic/空/旧值走原流量卡飞行模式"
+                      "_comment": "问题254：wifi模式发送重启命令前先记录当前出口IP"
                     }
                   ],
                   "_comment": "按 App 设置 networkMode 四选一：direct 本地WiFi直连(不点酷熊/不开飞行模式/不切流量卡)；proxy 代理软件；wifi 随身WiFi；其余流量卡"
@@ -2051,6 +2088,11 @@
                     "equals": "wifi"
                   },
                   "actions": [
+                    {
+                      "type": "deleteVar",
+                      "name": "本次IP",
+                      "_comment": "问题254：清掉旧本次IP，确保轮询拿到的必须是本次重启后的出口IP"
+                    },
                     {
                       "type": "sleep",
                       "seconds": 80.0,
@@ -2103,9 +2145,343 @@
                         }
                       ],
                       "_comment": "二次闸门：轮询超时且没拿到IP就停脚本，绝不带空IP启动游戏"
+                    },
+                    {
+                      "type": "log",
+                      "message": "问题254：重启后出口IP：${var:本次IP}（重启前：${var:重启前IP}）"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "本次IP"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "${var:重启前IP}"
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⚠️ 问题254：重启后出口IP未变化（仍为 ${var:本次IP}），开始第2次重启随身WiFi..."
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "本次IP",
+                          "_comment": "问题254：清掉旧IP，确保下面拿到的是本次重启后的新出口IP"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "GET",
+                            "url": "http://192.168.100.1/",
+                            "timeout": 3,
+                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                            },
+                            {
+                              "type": "http",
+                              "method": "POST",
+                              "url": "http://192.168.100.1/reqproc/proc_post",
+                              "headers": {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                              },
+                              "body": "goformId=REBOOT_DEVICE",
+                              "timeout": 5,
+                              "_comment": "随身WiFi重启命令：100网段（POST）"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "GET",
+                                "url": "http://192.168.0.1/",
+                                "timeout": 3,
+                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                                },
+                                {
+                                  "type": "http",
+                                  "method": "GET",
+                                  "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                                  "timeout": 5,
+                                  "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                                }
+                              ]
+                            }
+                          ],
+                          "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 80.0,
+                          "_comment": "问题254：重试重启后等约80秒（真机实测WiFi恢复约55~60秒）"
+                        },
+                        {
+                          "type": "log",
+                          "message": "问题254：随身WiFi第2次重启已等待80秒，开始轮询确认新出口IP"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 180,
+                          "interval": 3.0,
+                          "probe": {
+                            "type": "publicIp",
+                            "varName": "本次IP",
+                            "_comment": "问题254：轮询重启后的出口IP；失败ok=false继续轮询"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "_comment": "问题254：最多额外轮询180秒，期间不启动游戏"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "问题254：第2次重启后出口IP：${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 问题254：随身WiFi第2次重启后等待超时仍未拿到出口IP，停止脚本，不启动游戏"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "${var:重启前IP}"
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⚠️ 问题254：重启后出口IP未变化（仍为 ${var:本次IP}），开始第3次重启随身WiFi..."
+                            },
+                            {
+                              "type": "deleteVar",
+                              "name": "本次IP",
+                              "_comment": "问题254：清掉旧IP，确保下面拿到的是本次重启后的新出口IP"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "GET",
+                                "url": "http://192.168.100.1/",
+                                "timeout": 3,
+                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                                },
+                                {
+                                  "type": "http",
+                                  "method": "POST",
+                                  "url": "http://192.168.100.1/reqproc/proc_post",
+                                  "headers": {
+                                    "Content-Type": "application/x-www-form-urlencoded"
+                                  },
+                                  "body": "goformId=REBOOT_DEVICE",
+                                  "timeout": 5,
+                                  "_comment": "随身WiFi重启命令：100网段（POST）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "http",
+                                    "method": "GET",
+                                    "url": "http://192.168.0.1/",
+                                    "timeout": 3,
+                                    "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "ok",
+                                    "equals": true
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                                    },
+                                    {
+                                      "type": "http",
+                                      "method": "GET",
+                                      "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                                      "timeout": 5,
+                                      "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
+                            },
+                            {
+                              "type": "sleep",
+                              "seconds": 80.0,
+                              "_comment": "问题254：重试重启后等约80秒（真机实测WiFi恢复约55~60秒）"
+                            },
+                            {
+                              "type": "log",
+                              "message": "问题254：随身WiFi第3次重启已等待80秒，开始轮询确认新出口IP"
+                            },
+                            {
+                              "type": "while",
+                              "timeout": 180,
+                              "interval": 3.0,
+                              "probe": {
+                                "type": "publicIp",
+                                "varName": "本次IP",
+                                "_comment": "问题254：轮询重启后的出口IP；失败ok=false继续轮询"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": false
+                              },
+                              "_comment": "问题254：最多额外轮询180秒，期间不启动游戏"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "本次IP"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "exists",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "问题254：第3次重启后出口IP：${var:本次IP}"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⛔ 问题254：随身WiFi第3次重启后等待超时仍未拿到出口IP，停止脚本，不启动游戏"
+                                },
+                                {
+                                  "type": "stopAllThreads"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "getVar",
+                                "name": "本次IP"
+                              },
+                              "condition": {
+                                "op": "notEquals",
+                                "field": "value",
+                                "equals": "${var:重启前IP}"
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⛔ 问题254：随身WiFi连续3次重启后出口IP仍未变化（仍为 ${var:重启前IP}），停止脚本，不启动游戏"
+                                },
+                                {
+                                  "type": "stopAllThreads"
+                                }
+                              ],
+                              "_comment": "问题254：最终重试后仍与重启前IP相同则停止，绝不带着相同IP启动游戏"
+                            }
+                          ],
+                          "_comment": "问题254：第2次重试后仍不变则进入第3次重试；变化则放行"
+                        }
+                      ],
+                      "_comment": "问题254：只有重启后出口IP与重启前不同才继续；相同则最多再重启2次，仍相同停止脚本"
                     }
                   ],
-                  "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
+                  "_comment": "问题254：重启后等80秒轮询新IP，并与重启前IP比对；不变自动重试最多2次，仍不变停止，不启动游戏"
                 },
                 {
                   "type": "condition",
@@ -59238,6 +59614,43 @@
                   },
                   "actions": [
                     {
+                      "type": "deleteVar",
+                      "name": "重启前IP",
+                      "_comment": "问题254：清掉上一轮重启前IP，防读失败沿用旧值"
+                    },
+                    {
+                      "type": "publicIp",
+                      "varName": "重启前IP",
+                      "_comment": "问题254：发送重启命令前先记录本轮重启前出口IP"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "重启前IP"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "exists",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "问题254：重启前出口IP：${var:重启前IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⛔ 问题254：重启前读不到出口IP，未发送重启命令，停止脚本不启动游戏"
+                        },
+                        {
+                          "type": "stopAllThreads"
+                        }
+                      ]
+                    },
+                    {
                       "type": "condition",
                       "probe": {
                         "type": "http",
@@ -59407,7 +59820,7 @@
                       "_comment": "问题176：direct 本地WiFi直连跳过流量卡飞行模式；else 内为原有流量卡逻辑原样保留"
                     }
                   ],
-                  "_comment": "问题176：四选一 networkMode：wifi 走重启随身WiFi；direct 由 else 内守卫直接跳过；其余 traffic/空/旧值走原流量卡飞行模式"
+                  "_comment": "问题254：wifi模式发送重启命令前先记录当前出口IP"
                 }
               ],
               "_comment": "按 App 设置 networkMode 四选一：direct 本地WiFi直连(不点酷熊/不开飞行模式/不切流量卡)；proxy 代理软件；wifi 随身WiFi；其余流量卡"
@@ -59424,6 +59837,11 @@
                 "equals": "wifi"
               },
               "actions": [
+                {
+                  "type": "deleteVar",
+                  "name": "本次IP",
+                  "_comment": "问题254：清掉旧本次IP，确保轮询拿到的必须是本次重启后的出口IP"
+                },
                 {
                   "type": "sleep",
                   "seconds": 80.0,
@@ -59476,9 +59894,343 @@
                     }
                   ],
                   "_comment": "二次闸门：轮询超时且没拿到IP就停脚本，绝不带空IP启动游戏"
+                },
+                {
+                  "type": "log",
+                  "message": "问题254：重启后出口IP：${var:本次IP}（重启前：${var:重启前IP}）"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "本次IP"
+                  },
+                  "condition": {
+                    "op": "notEquals",
+                    "field": "value",
+                    "equals": "${var:重启前IP}"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "⚠️ 问题254：重启后出口IP未变化（仍为 ${var:本次IP}），开始第2次重启随身WiFi..."
+                    },
+                    {
+                      "type": "deleteVar",
+                      "name": "本次IP",
+                      "_comment": "问题254：清掉旧IP，确保下面拿到的是本次重启后的新出口IP"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "http",
+                        "method": "GET",
+                        "url": "http://192.168.100.1/",
+                        "timeout": 3,
+                        "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                        },
+                        {
+                          "type": "http",
+                          "method": "POST",
+                          "url": "http://192.168.100.1/reqproc/proc_post",
+                          "headers": {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                          },
+                          "body": "goformId=REBOOT_DEVICE",
+                          "timeout": 5,
+                          "_comment": "随身WiFi重启命令：100网段（POST）"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "GET",
+                            "url": "http://192.168.0.1/",
+                            "timeout": 3,
+                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                            },
+                            {
+                              "type": "http",
+                              "method": "GET",
+                              "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                              "timeout": 5,
+                              "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                            }
+                          ]
+                        }
+                      ],
+                      "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
+                    },
+                    {
+                      "type": "sleep",
+                      "seconds": 80.0,
+                      "_comment": "问题254：重试重启后等约80秒（真机实测WiFi恢复约55~60秒）"
+                    },
+                    {
+                      "type": "log",
+                      "message": "问题254：随身WiFi第2次重启已等待80秒，开始轮询确认新出口IP"
+                    },
+                    {
+                      "type": "while",
+                      "timeout": 180,
+                      "interval": 3.0,
+                      "probe": {
+                        "type": "publicIp",
+                        "varName": "本次IP",
+                        "_comment": "问题254：轮询重启后的出口IP；失败ok=false继续轮询"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "ok",
+                        "equals": false
+                      },
+                      "_comment": "问题254：最多额外轮询180秒，期间不启动游戏"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "本次IP"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "exists",
+                        "equals": true
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "问题254：第2次重启后出口IP：${var:本次IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⛔ 问题254：随身WiFi第2次重启后等待超时仍未拿到出口IP，停止脚本，不启动游戏"
+                        },
+                        {
+                          "type": "stopAllThreads"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "本次IP"
+                      },
+                      "condition": {
+                        "op": "notEquals",
+                        "field": "value",
+                        "equals": "${var:重启前IP}"
+                      },
+                      "actions": [
+                        {
+                          "type": "log",
+                          "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "⚠️ 问题254：重启后出口IP未变化（仍为 ${var:本次IP}），开始第3次重启随身WiFi..."
+                        },
+                        {
+                          "type": "deleteVar",
+                          "name": "本次IP",
+                          "_comment": "问题254：清掉旧IP，确保下面拿到的是本次重启后的新出口IP"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "http",
+                            "method": "GET",
+                            "url": "http://192.168.100.1/",
+                            "timeout": 3,
+                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "随身WiFi换IP：探测到当前连接100网段路由器 192.168.100.1 → 使用100网段命令 POST http://192.168.100.1/reqproc/proc_post goformId=REBOOT_DEVICE（重启断线属正常，随后等80秒重拨）"
+                            },
+                            {
+                              "type": "http",
+                              "method": "POST",
+                              "url": "http://192.168.100.1/reqproc/proc_post",
+                              "headers": {
+                                "Content-Type": "application/x-www-form-urlencoded"
+                              },
+                              "body": "goformId=REBOOT_DEVICE",
+                              "timeout": 5,
+                              "_comment": "随身WiFi重启命令：100网段（POST）"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "http",
+                                "method": "GET",
+                                "url": "http://192.168.0.1/",
+                                "timeout": 3,
+                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "log",
+                                  "message": "随身WiFi换IP：探测到当前连接0网段路由器 192.168.0.1 → 使用0网段命令 GET http://192.168.0.1/jsonp_reset?callback=test&_=1（重启断线属正常，随后等80秒重拨）"
+                                },
+                                {
+                                  "type": "http",
+                                  "method": "GET",
+                                  "url": "http://192.168.0.1/jsonp_reset?callback=test&_=1",
+                                  "timeout": 5,
+                                  "_comment": "问题245：0网段随身WiFi重启命令（GET，无body）"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "⚠️ 随身WiFi换IP：192.168.100.1 与 192.168.0.1 均不可达（或当前未连随身WiFi），未发送重启命令，继续后续出口IP确认"
+                                }
+                              ]
+                            }
+                          ],
+                          "_comment": "问题245：探测100网段根页→不可达再探测0网段；不凭猜盲发重启"
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 80.0,
+                          "_comment": "问题254：重试重启后等约80秒（真机实测WiFi恢复约55~60秒）"
+                        },
+                        {
+                          "type": "log",
+                          "message": "问题254：随身WiFi第3次重启已等待80秒，开始轮询确认新出口IP"
+                        },
+                        {
+                          "type": "while",
+                          "timeout": 180,
+                          "interval": 3.0,
+                          "probe": {
+                            "type": "publicIp",
+                            "varName": "本次IP",
+                            "_comment": "问题254：轮询重启后的出口IP；失败ok=false继续轮询"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "_comment": "问题254：最多额外轮询180秒，期间不启动游戏"
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "exists",
+                            "equals": true
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "问题254：第3次重启后出口IP：${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 问题254：随身WiFi第3次重启后等待超时仍未拿到出口IP，停止脚本，不启动游戏"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "本次IP"
+                          },
+                          "condition": {
+                            "op": "notEquals",
+                            "field": "value",
+                            "equals": "${var:重启前IP}"
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "✅ 问题254：随身WiFi重启后出口IP已变化：${var:重启前IP} → ${var:本次IP}"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "type": "log",
+                              "message": "⛔ 问题254：随身WiFi连续3次重启后出口IP仍未变化（仍为 ${var:重启前IP}），停止脚本，不启动游戏"
+                            },
+                            {
+                              "type": "stopAllThreads"
+                            }
+                          ],
+                          "_comment": "问题254：最终重试后仍与重启前IP相同则停止，绝不带着相同IP启动游戏"
+                        }
+                      ],
+                      "_comment": "问题254：第2次重试后仍不变则进入第3次重试；变化则放行"
+                    }
+                  ],
+                  "_comment": "问题254：只有重启后出口IP与重启前不同才继续；相同则最多再重启2次，仍相同停止脚本"
                 }
               ],
-              "_comment": "单独放外层：重启路由会让POST连接断开，http失败会中止所在分支剩余动作；放外层保证wifi一定等满80秒再查出口IP"
+              "_comment": "问题254：重启后等80秒轮询新IP，并与重启前IP比对；不变自动重试最多2次，仍不变停止，不启动游戏"
             },
             {
               "type": "condition",
