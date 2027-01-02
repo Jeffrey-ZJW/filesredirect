@@ -2764,13 +2764,13 @@
               "actions": [
                 {
                   "type": "log",
-                  "message": "票已到期，强制换票注入（expires_in=1）"
+                  "message": "===【主动换票】票已到期（tokenExpired=1）→ 先主动 POST 换票刷新 token，再注入新票（不再直接拿旧票 expires_in=1）==="
                 },
                 {
                   "type": "condition",
                   "probe": {
                     "type": "getVar",
-                    "name": "恢复模式"
+                    "name": "tokenExpired"
                   },
                   "condition": {
                     "op": "equals",
@@ -2779,46 +2779,541 @@
                   },
                   "actions": [
                     {
-                      "type": "fishEnter",
-                      "seed": "${var:seed}",
-                      "appid": "${var:当前账号}",
-                      "openid": "${var:openid}",
-                      "token": "${var:token}",
-                      "refresh": "${var:refreshtoken}",
-                      "phone": "${var:手机号}",
-                      "nickname": "${var:昵称}",
-                      "wipe": false,
-                      "expires_in": "1"
-                    }
-                  ],
-                  "else": [
+                      "type": "setVar",
+                      "name": "主动换票成功",
+                      "value": "0"
+                    },
                     {
-                      "type": "while",
-                      "timeout": 30,
-                      "interval": 1.0,
+                      "type": "setVar",
+                      "name": "主动换票已尝试",
+                      "value": "1"
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "主动换票失败原因",
+                      "value": ""
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "换票新token",
+                      "value": ""
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "换票新refresh",
+                      "value": "${var:refreshtoken}"
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "换票响应原文",
+                      "value": ""
+                    },
+                    {
+                      "type": "setVar",
+                      "name": "换票wget码",
+                      "value": ""
+                    },
+                    {
+                      "type": "log",
+                      "message": "===【主动换票】票已到期（tokenExpired=1）→ 不再拿旧票硬登；先主动 POST 换票接口换新 access_token/refresh_token 并回写台账 ==="
+                    },
+                    {
+                      "type": "repeat",
+                      "count": 2,
+                      "actions": [
+                        {
+                          "type": "condition",
+                          "probe": {
+                            "type": "getVar",
+                            "name": "主动换票成功"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "value",
+                            "equals": "0"
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "【主动换票】POST oauth2 refresh_token 换新票（第${var:主动换票尝试轮}轮，seed=${var:seed} 账号=${var:当前账号}）"
+                            },
+                            {
+                              "type": "shell",
+                              "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nD=/var/mobile/Documents/IosAutoEngine/tmp\nmkdir -p \"$D\" 2>/dev/null || true\nrm -f \"$D/token_refresh.json\" \"$D/token_refresh.rc\"\n/usr/bin/wget --no-check-certificate -q -T 15 -O \"$D/token_refresh.json\" --header='Authorization: Basic MTAwMTlIdWltTG9SMldZRFhpYjJXOVk4UmswdkhxZzU6WmUxUUxVRmoyOTZUQWhvMldpYzZPTjNwT2VycnpRbzE=' --header='Content-Type: application/x-www-form-urlencoded' --post-data='grant_type=refresh_token&refresh_token=${var:refreshtoken}' 'https://oauth2.buyuios.com/connect/token?api-version=1'\nRC=$?\n[ -f \"$D/token_refresh.json\" ] || : > \"$D/token_refresh.json\"\nprintf '%s' \"$RC\" > \"$D/token_refresh.rc\"\nexit 0",
+                              "_comment": "fix256：GNU wget POST refresh_token；--no-check-certificate；失败也exit0保证读响应判断"
+                            },
+                            {
+                              "type": "read",
+                              "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.json",
+                              "varName": "换票响应原文"
+                            },
+                            {
+                              "type": "read",
+                              "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.rc",
+                              "varName": "换票wget码"
+                            },
+                            {
+                              "type": "condition",
+                              "probe": {
+                                "type": "jsonParse",
+                                "text": "${var:换票响应原文}",
+                                "key": "access_token",
+                                "valueVar": "换票新token"
+                              },
+                              "condition": {
+                                "op": "equals",
+                                "field": "ok",
+                                "equals": true
+                              },
+                              "actions": [
+                                {
+                                  "type": "condition",
+                                  "probe": {
+                                    "type": "regex",
+                                    "text": "${var:换票新token}",
+                                    "pattern": "^[A-Za-z0-9_-]{43}$"
+                                  },
+                                  "condition": {
+                                    "op": "equals",
+                                    "field": "matchCount",
+                                    "equals": 1
+                                  },
+                                  "actions": [
+                                    {
+                                      "type": "log",
+                                      "message": "【主动换票】拿到 access_token，继续解析 refresh_token 并校验长度"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "jsonParse",
+                                        "text": "${var:换票响应原文}",
+                                        "key": "refresh_token",
+                                        "valueVar": "换票新refresh"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "ok",
+                                        "equals": true
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "regex",
+                                            "text": "${var:换票新refresh}",
+                                            "pattern": "^[A-Za-z0-9_-]{43}$"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "matchCount",
+                                            "equals": 1
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "timestamp",
+                                              "name": "刷新时间戳",
+                                              "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "writeOk",
+                                              "value": "0",
+                                              "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                              "params": [
+                                                "${var:换票新token}",
+                                                "${var:换票新refresh}",
+                                                "${var:刷新时间戳}",
+                                                "${var:seed}"
+                                              ],
+                                              "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                            },
+                                            {
+                                              "type": "sqlRow",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                              "params": [
+                                                "${var:换票新token}",
+                                                "${var:换票新refresh}",
+                                                "${var:刷新时间戳}",
+                                                "${var:seed}"
+                                              ],
+                                              "map": {
+                                                "writeOk": "writeOk"
+                                              }
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "getVar",
+                                                "name": "writeOk"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "value",
+                                                "equals": 1
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "token",
+                                                  "value": "${var:换票新token}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "refreshtoken",
+                                                  "value": "${var:换票新refresh}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "换票时间",
+                                                  "value": "${var:刷新时间戳}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "tokenExpired",
+                                                  "value": "0",
+                                                  "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票成功",
+                                                  "value": "1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "loginFormExpiresIn",
+                                                  "value": "100000"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票失败原因",
+                                                  "value": ""
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票失败原因",
+                                                  "value": "台账回写校验失败"
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "主动换票失败原因",
+                                              "value": "refresh_token格式无效"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "❌【主动换票】响应 JSON 解析 refresh_token 失败（已保留旧 refresh 继续校验）"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "regex",
+                                            "text": "${var:换票新refresh}",
+                                            "pattern": "^[A-Za-z0-9_-]{43}$"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "matchCount",
+                                            "equals": 1
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "timestamp",
+                                              "name": "刷新时间戳",
+                                              "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "writeOk",
+                                              "value": "0",
+                                              "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                            },
+                                            {
+                                              "type": "sqlExec",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                              "params": [
+                                                "${var:换票新token}",
+                                                "${var:换票新refresh}",
+                                                "${var:刷新时间戳}",
+                                                "${var:seed}"
+                                              ],
+                                              "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                            },
+                                            {
+                                              "type": "sqlRow",
+                                              "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                              "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                              "params": [
+                                                "${var:换票新token}",
+                                                "${var:换票新refresh}",
+                                                "${var:刷新时间戳}",
+                                                "${var:seed}"
+                                              ],
+                                              "map": {
+                                                "writeOk": "writeOk"
+                                              }
+                                            },
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "getVar",
+                                                "name": "writeOk"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "value",
+                                                "equals": 1
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "token",
+                                                  "value": "${var:换票新token}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "refreshtoken",
+                                                  "value": "${var:换票新refresh}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "换票时间",
+                                                  "value": "${var:刷新时间戳}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "tokenExpired",
+                                                  "value": "0",
+                                                  "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票成功",
+                                                  "value": "1"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "loginFormExpiresIn",
+                                                  "value": "100000"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票失败原因",
+                                                  "value": ""
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                },
+                                                {
+                                                  "type": "setVar",
+                                                  "name": "主动换票失败原因",
+                                                  "value": "台账回写校验失败"
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                            },
+                                            {
+                                              "type": "setVar",
+                                              "name": "主动换票失败原因",
+                                              "value": "refresh_token格式无效"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "type": "log",
+                                      "message": "❌【主动换票】接口响应没有有效 access_token（缺失/长度≠43），wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                    },
+                                    {
+                                      "type": "setVar",
+                                      "name": "主动换票失败原因",
+                                      "value": "access_token缺失或长度无效"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "type": "log",
+                                  "message": "❌【主动换票】接口响应非JSON/为空，wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                },
+                                {
+                                  "type": "setVar",
+                                  "name": "主动换票失败原因",
+                                  "value": "换票响应非JSON或为空"
+                                }
+                              ]
+                            }
+                          ],
+                          "else": []
+                        },
+                        {
+                          "type": "sleep",
+                          "seconds": 0.5
+                        }
+                      ],
+                      "_comment": "fix256：网络/SSL 偶发失败最多试2轮；第一轮成功后主动换票成功=1，第二轮条件为假不再请求"
+                    },
+                    {
+                      "type": "condition",
                       "probe": {
-                        "type": "fishEnter",
-                        "seed": "${var:seed}",
-                        "appid": "${var:当前账号}",
-                        "openid": "${var:openid}",
-                        "token": "${var:token}",
-                        "refresh": "${var:refreshtoken}",
-                        "phone": "${var:手机号}",
-                        "nickname": "${var:昵称}",
-                        "wipe": false,
-                        "expires_in": "1"
+                        "type": "getVar",
+                        "name": "主动换票成功"
                       },
                       "condition": {
                         "op": "equals",
-                        "field": "ok",
-                        "equals": false
+                        "field": "value",
+                        "equals": "1"
                       },
                       "actions": [
                         {
                           "type": "log",
-                          "message": "⚠️ /enter 注入未就绪（插件8888未响应），等待重试…"
+                          "message": "✅【主动换票】完成：使用刷新后的新票继续注入（expires_in=100000，不再依赖游戏 SDK 用旧票自换）"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "log",
+                          "message": "❌【主动换票】2轮后仍失败（${var:主动换票失败原因}）：禁止拿旧票继续点登录；调用方应发 Bark 并停止脚本"
                         }
                       ]
+                    }
+                  ],
+                  "else": [],
+                  "_comment": "fix256：到期票主动换票公共流程。成功：更新内存 token/refreshtoken/换票时间/tokenExpired=0/主动换票成功=1；失败：主动换票成功=0，调用方停止注入，避免登录时效已过期→短信表单死循环。"
+                },
+                {
+                  "type": "condition",
+                  "probe": {
+                    "type": "getVar",
+                    "name": "主动换票成功"
+                  },
+                  "condition": {
+                    "op": "equals",
+                    "field": "value",
+                    "equals": "1"
+                  },
+                  "actions": [
+                    {
+                      "type": "log",
+                      "message": "✅【主动换票】已换到新票并回写台账 → 注入新凭证（expires_in=100000）"
+                    },
+                    {
+                      "type": "condition",
+                      "probe": {
+                        "type": "getVar",
+                        "name": "恢复模式"
+                      },
+                      "condition": {
+                        "op": "equals",
+                        "field": "value",
+                        "equals": 1
+                      },
+                      "actions": [
+                        {
+                          "type": "fishEnter",
+                          "seed": "${var:seed}",
+                          "appid": "${var:当前账号}",
+                          "openid": "${var:openid}",
+                          "token": "${var:token}",
+                          "refresh": "${var:refreshtoken}",
+                          "phone": "${var:手机号}",
+                          "nickname": "${var:昵称}",
+                          "wipe": false,
+                          "expires_in": "100000"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "type": "while",
+                          "timeout": 30,
+                          "interval": 1.0,
+                          "probe": {
+                            "type": "fishEnter",
+                            "seed": "${var:seed}",
+                            "appid": "${var:当前账号}",
+                            "openid": "${var:openid}",
+                            "token": "${var:token}",
+                            "refresh": "${var:refreshtoken}",
+                            "phone": "${var:手机号}",
+                            "nickname": "${var:昵称}",
+                            "wipe": false,
+                            "expires_in": "100000"
+                          },
+                          "condition": {
+                            "op": "equals",
+                            "field": "ok",
+                            "equals": false
+                          },
+                          "actions": [
+                            {
+                              "type": "log",
+                              "message": "⚠️ /enter 注入未就绪（插件8888未响应），等待重试…"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "log",
+                      "message": "❌【主动换票】失败（${var:主动换票失败原因}）→ 禁止拿旧票继续登录，发 Bark 并停止脚本"
+                    },
+                    {
+                      "type": "barkReport",
+                      "title": "CS${var:手机名}:${var:当前账号}----主动换票失败，停止登录",
+                      "sound": "alarm",
+                      "level": "critical",
+                      "timeout": 10,
+                      "varName": "换票失败Bark结果",
+                      "_comment": "fix256：到期票主动换票失败，不再拿旧票硬登循环短信表单"
+                    },
+                    {
+                      "type": "stopAllThreads"
                     }
                   ]
                 }
@@ -2882,7 +3377,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "_comment": "fix256：原 ticket 到期只写 expires_in=1 赌游戏自换票，旧票过久时游戏不换导致登录时效已过期/短信表单。现改为脚本主动 refresh_token 换票+回写+校验，成功注入新票(100000)，失败停止不硬登。"
             },
             {
               "type": "log",
@@ -6473,10 +6969,505 @@
                                   },
                                   "actions": [
                                     {
-                                      "type": "setVar",
-                                      "name": "loginFormExpiresIn",
-                                      "value": "1",
-                                      "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "tokenExpired"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": 1
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票成功",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票已尝试",
+                                          "value": "1"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票失败原因",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新token",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新refresh",
+                                          "value": "${var:refreshtoken}"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票响应原文",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票wget码",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "===【主动换票】票已到期（tokenExpired=1）→ 不再拿旧票硬登；先主动 POST 换票接口换新 access_token/refresh_token 并回写台账 ==="
+                                        },
+                                        {
+                                          "type": "repeat",
+                                          "count": 2,
+                                          "actions": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "getVar",
+                                                "name": "主动换票成功"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "value",
+                                                "equals": "0"
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "【主动换票】POST oauth2 refresh_token 换新票（第${var:主动换票尝试轮}轮，seed=${var:seed} 账号=${var:当前账号}）"
+                                                },
+                                                {
+                                                  "type": "shell",
+                                                  "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nD=/var/mobile/Documents/IosAutoEngine/tmp\nmkdir -p \"$D\" 2>/dev/null || true\nrm -f \"$D/token_refresh.json\" \"$D/token_refresh.rc\"\n/usr/bin/wget --no-check-certificate -q -T 15 -O \"$D/token_refresh.json\" --header='Authorization: Basic MTAwMTlIdWltTG9SMldZRFhpYjJXOVk4UmswdkhxZzU6WmUxUUxVRmoyOTZUQWhvMldpYzZPTjNwT2VycnpRbzE=' --header='Content-Type: application/x-www-form-urlencoded' --post-data='grant_type=refresh_token&refresh_token=${var:refreshtoken}' 'https://oauth2.buyuios.com/connect/token?api-version=1'\nRC=$?\n[ -f \"$D/token_refresh.json\" ] || : > \"$D/token_refresh.json\"\nprintf '%s' \"$RC\" > \"$D/token_refresh.rc\"\nexit 0",
+                                                  "_comment": "fix256：GNU wget POST refresh_token；--no-check-certificate；失败也exit0保证读响应判断"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.json",
+                                                  "varName": "换票响应原文"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.rc",
+                                                  "varName": "换票wget码"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "jsonParse",
+                                                    "text": "${var:换票响应原文}",
+                                                    "key": "access_token",
+                                                    "valueVar": "换票新token"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "condition",
+                                                      "probe": {
+                                                        "type": "regex",
+                                                        "text": "${var:换票新token}",
+                                                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                      },
+                                                      "condition": {
+                                                        "op": "equals",
+                                                        "field": "matchCount",
+                                                        "equals": 1
+                                                      },
+                                                      "actions": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "【主动换票】拿到 access_token，继续解析 refresh_token 并校验长度"
+                                                        },
+                                                        {
+                                                          "type": "condition",
+                                                          "probe": {
+                                                            "type": "jsonParse",
+                                                            "text": "${var:换票响应原文}",
+                                                            "key": "refresh_token",
+                                                            "valueVar": "换票新refresh"
+                                                          },
+                                                          "condition": {
+                                                            "op": "equals",
+                                                            "field": "ok",
+                                                            "equals": true
+                                                          },
+                                                          "actions": [
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "else": [
+                                                            {
+                                                              "type": "log",
+                                                              "message": "❌【主动换票】响应 JSON 解析 refresh_token 失败（已保留旧 refresh 继续校验）"
+                                                            },
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "else": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "❌【主动换票】接口响应没有有效 access_token（缺失/长度≠43），wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                        },
+                                                        {
+                                                          "type": "setVar",
+                                                          "name": "主动换票失败原因",
+                                                          "value": "access_token缺失或长度无效"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "❌【主动换票】接口响应非JSON/为空，wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "主动换票失败原因",
+                                                      "value": "换票响应非JSON或为空"
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "else": []
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 0.5
+                                            }
+                                          ],
+                                          "_comment": "fix256：网络/SSL 偶发失败最多试2轮；第一轮成功后主动换票成功=1，第二轮条件为假不再请求"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "主动换票成功"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "value",
+                                            "equals": "1"
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅【主动换票】完成：使用刷新后的新票继续注入（expires_in=100000，不再依赖游戏 SDK 用旧票自换）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "❌【主动换票】2轮后仍失败（${var:主动换票失败原因}）：禁止拿旧票继续点登录；调用方应发 Bark 并停止脚本"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "else": [],
+                                      "_comment": "fix256：到期票主动换票公共流程。成功：更新内存 token/refreshtoken/换票时间/tokenExpired=0/主动换票成功=1；失败：主动换票成功=0，调用方停止注入，避免登录时效已过期→短信表单死循环。"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "主动换票成功"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginFormExpiresIn",
+                                          "value": "",
+                                          "_comment": "fix256：已主动换成新票，按正常长有效期注入（插件默认100000）"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "✅【登录短信表单恢复】已主动换到新票并回写台账 → 用新票重试 /enter，不再带旧票 expires_in=1"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "❌【登录短信表单恢复】主动换票失败（${var:主动换票失败原因}）→ 禁止旧票硬登，发 Bark 并停止脚本"
+                                        },
+                                        {
+                                          "type": "barkReport",
+                                          "title": "CS${var:手机名}:${var:当前账号}----主动换票失败，停止登录",
+                                          "sound": "alarm",
+                                          "level": "critical",
+                                          "timeout": 10,
+                                          "varName": "换票失败Bark结果",
+                                          "_comment": "fix256：到期票主动换票失败，不再拿旧票反复切短信表单"
+                                        },
+                                        {
+                                          "type": "stopAllThreads"
+                                        }
+                                      ]
                                     }
                                   ],
                                   "else": [
@@ -6486,7 +7477,8 @@
                                       "value": "",
                                       "_comment": "票未到期正常注入，空串不带 expires_in"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix256：tokenExpired=1 时先主动换票并回写；成功用新票正常注入，失败Bark并停止，不走旧票 expires_in=1。"
                                 },
                                 {
                                   "type": "while",
@@ -10312,10 +11304,505 @@
                                   },
                                   "actions": [
                                     {
-                                      "type": "setVar",
-                                      "name": "loginFormExpiresIn",
-                                      "value": "1",
-                                      "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "tokenExpired"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": 1
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票成功",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票已尝试",
+                                          "value": "1"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票失败原因",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新token",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新refresh",
+                                          "value": "${var:refreshtoken}"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票响应原文",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票wget码",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "===【主动换票】票已到期（tokenExpired=1）→ 不再拿旧票硬登；先主动 POST 换票接口换新 access_token/refresh_token 并回写台账 ==="
+                                        },
+                                        {
+                                          "type": "repeat",
+                                          "count": 2,
+                                          "actions": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "getVar",
+                                                "name": "主动换票成功"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "value",
+                                                "equals": "0"
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "【主动换票】POST oauth2 refresh_token 换新票（第${var:主动换票尝试轮}轮，seed=${var:seed} 账号=${var:当前账号}）"
+                                                },
+                                                {
+                                                  "type": "shell",
+                                                  "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nD=/var/mobile/Documents/IosAutoEngine/tmp\nmkdir -p \"$D\" 2>/dev/null || true\nrm -f \"$D/token_refresh.json\" \"$D/token_refresh.rc\"\n/usr/bin/wget --no-check-certificate -q -T 15 -O \"$D/token_refresh.json\" --header='Authorization: Basic MTAwMTlIdWltTG9SMldZRFhpYjJXOVk4UmswdkhxZzU6WmUxUUxVRmoyOTZUQWhvMldpYzZPTjNwT2VycnpRbzE=' --header='Content-Type: application/x-www-form-urlencoded' --post-data='grant_type=refresh_token&refresh_token=${var:refreshtoken}' 'https://oauth2.buyuios.com/connect/token?api-version=1'\nRC=$?\n[ -f \"$D/token_refresh.json\" ] || : > \"$D/token_refresh.json\"\nprintf '%s' \"$RC\" > \"$D/token_refresh.rc\"\nexit 0",
+                                                  "_comment": "fix256：GNU wget POST refresh_token；--no-check-certificate；失败也exit0保证读响应判断"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.json",
+                                                  "varName": "换票响应原文"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.rc",
+                                                  "varName": "换票wget码"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "jsonParse",
+                                                    "text": "${var:换票响应原文}",
+                                                    "key": "access_token",
+                                                    "valueVar": "换票新token"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "condition",
+                                                      "probe": {
+                                                        "type": "regex",
+                                                        "text": "${var:换票新token}",
+                                                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                      },
+                                                      "condition": {
+                                                        "op": "equals",
+                                                        "field": "matchCount",
+                                                        "equals": 1
+                                                      },
+                                                      "actions": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "【主动换票】拿到 access_token，继续解析 refresh_token 并校验长度"
+                                                        },
+                                                        {
+                                                          "type": "condition",
+                                                          "probe": {
+                                                            "type": "jsonParse",
+                                                            "text": "${var:换票响应原文}",
+                                                            "key": "refresh_token",
+                                                            "valueVar": "换票新refresh"
+                                                          },
+                                                          "condition": {
+                                                            "op": "equals",
+                                                            "field": "ok",
+                                                            "equals": true
+                                                          },
+                                                          "actions": [
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "else": [
+                                                            {
+                                                              "type": "log",
+                                                              "message": "❌【主动换票】响应 JSON 解析 refresh_token 失败（已保留旧 refresh 继续校验）"
+                                                            },
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "else": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "❌【主动换票】接口响应没有有效 access_token（缺失/长度≠43），wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                        },
+                                                        {
+                                                          "type": "setVar",
+                                                          "name": "主动换票失败原因",
+                                                          "value": "access_token缺失或长度无效"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "❌【主动换票】接口响应非JSON/为空，wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "主动换票失败原因",
+                                                      "value": "换票响应非JSON或为空"
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "else": []
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 0.5
+                                            }
+                                          ],
+                                          "_comment": "fix256：网络/SSL 偶发失败最多试2轮；第一轮成功后主动换票成功=1，第二轮条件为假不再请求"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "主动换票成功"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "value",
+                                            "equals": "1"
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅【主动换票】完成：使用刷新后的新票继续注入（expires_in=100000，不再依赖游戏 SDK 用旧票自换）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "❌【主动换票】2轮后仍失败（${var:主动换票失败原因}）：禁止拿旧票继续点登录；调用方应发 Bark 并停止脚本"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "else": [],
+                                      "_comment": "fix256：到期票主动换票公共流程。成功：更新内存 token/refreshtoken/换票时间/tokenExpired=0/主动换票成功=1；失败：主动换票成功=0，调用方停止注入，避免登录时效已过期→短信表单死循环。"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "主动换票成功"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginFormExpiresIn",
+                                          "value": "",
+                                          "_comment": "fix256：已主动换成新票，按正常长有效期注入（插件默认100000）"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "✅【登录短信表单恢复】已主动换到新票并回写台账 → 用新票重试 /enter，不再带旧票 expires_in=1"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "❌【登录短信表单恢复】主动换票失败（${var:主动换票失败原因}）→ 禁止旧票硬登，发 Bark 并停止脚本"
+                                        },
+                                        {
+                                          "type": "barkReport",
+                                          "title": "CS${var:手机名}:${var:当前账号}----主动换票失败，停止登录",
+                                          "sound": "alarm",
+                                          "level": "critical",
+                                          "timeout": 10,
+                                          "varName": "换票失败Bark结果",
+                                          "_comment": "fix256：到期票主动换票失败，不再拿旧票反复切短信表单"
+                                        },
+                                        {
+                                          "type": "stopAllThreads"
+                                        }
+                                      ]
                                     }
                                   ],
                                   "else": [
@@ -10325,7 +11812,8 @@
                                       "value": "",
                                       "_comment": "票未到期正常注入，空串不带 expires_in"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix256：tokenExpired=1 时先主动换票并回写；成功用新票正常注入，失败Bark并停止，不走旧票 expires_in=1。"
                                 },
                                 {
                                   "type": "while",
@@ -19106,10 +20594,505 @@
                                   },
                                   "actions": [
                                     {
-                                      "type": "setVar",
-                                      "name": "loginFormExpiresIn",
-                                      "value": "1",
-                                      "_comment": "票到期时重试注入同样带 expires_in=1 强制换票"
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "tokenExpired"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": 1
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票成功",
+                                          "value": "0"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票已尝试",
+                                          "value": "1"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "主动换票失败原因",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新token",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票新refresh",
+                                          "value": "${var:refreshtoken}"
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票响应原文",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "setVar",
+                                          "name": "换票wget码",
+                                          "value": ""
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "===【主动换票】票已到期（tokenExpired=1）→ 不再拿旧票硬登；先主动 POST 换票接口换新 access_token/refresh_token 并回写台账 ==="
+                                        },
+                                        {
+                                          "type": "repeat",
+                                          "count": 2,
+                                          "actions": [
+                                            {
+                                              "type": "condition",
+                                              "probe": {
+                                                "type": "getVar",
+                                                "name": "主动换票成功"
+                                              },
+                                              "condition": {
+                                                "op": "equals",
+                                                "field": "value",
+                                                "equals": "0"
+                                              },
+                                              "actions": [
+                                                {
+                                                  "type": "log",
+                                                  "message": "【主动换票】POST oauth2 refresh_token 换新票（第${var:主动换票尝试轮}轮，seed=${var:seed} 账号=${var:当前账号}）"
+                                                },
+                                                {
+                                                  "type": "shell",
+                                                  "cmd": "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nD=/var/mobile/Documents/IosAutoEngine/tmp\nmkdir -p \"$D\" 2>/dev/null || true\nrm -f \"$D/token_refresh.json\" \"$D/token_refresh.rc\"\n/usr/bin/wget --no-check-certificate -q -T 15 -O \"$D/token_refresh.json\" --header='Authorization: Basic MTAwMTlIdWltTG9SMldZRFhpYjJXOVk4UmswdkhxZzU6WmUxUUxVRmoyOTZUQWhvMldpYzZPTjNwT2VycnpRbzE=' --header='Content-Type: application/x-www-form-urlencoded' --post-data='grant_type=refresh_token&refresh_token=${var:refreshtoken}' 'https://oauth2.buyuios.com/connect/token?api-version=1'\nRC=$?\n[ -f \"$D/token_refresh.json\" ] || : > \"$D/token_refresh.json\"\nprintf '%s' \"$RC\" > \"$D/token_refresh.rc\"\nexit 0",
+                                                  "_comment": "fix256：GNU wget POST refresh_token；--no-check-certificate；失败也exit0保证读响应判断"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.json",
+                                                  "varName": "换票响应原文"
+                                                },
+                                                {
+                                                  "type": "read",
+                                                  "path": "/var/mobile/Documents/IosAutoEngine/tmp/token_refresh.rc",
+                                                  "varName": "换票wget码"
+                                                },
+                                                {
+                                                  "type": "condition",
+                                                  "probe": {
+                                                    "type": "jsonParse",
+                                                    "text": "${var:换票响应原文}",
+                                                    "key": "access_token",
+                                                    "valueVar": "换票新token"
+                                                  },
+                                                  "condition": {
+                                                    "op": "equals",
+                                                    "field": "ok",
+                                                    "equals": true
+                                                  },
+                                                  "actions": [
+                                                    {
+                                                      "type": "condition",
+                                                      "probe": {
+                                                        "type": "regex",
+                                                        "text": "${var:换票新token}",
+                                                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                      },
+                                                      "condition": {
+                                                        "op": "equals",
+                                                        "field": "matchCount",
+                                                        "equals": 1
+                                                      },
+                                                      "actions": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "【主动换票】拿到 access_token，继续解析 refresh_token 并校验长度"
+                                                        },
+                                                        {
+                                                          "type": "condition",
+                                                          "probe": {
+                                                            "type": "jsonParse",
+                                                            "text": "${var:换票响应原文}",
+                                                            "key": "refresh_token",
+                                                            "valueVar": "换票新refresh"
+                                                          },
+                                                          "condition": {
+                                                            "op": "equals",
+                                                            "field": "ok",
+                                                            "equals": true
+                                                          },
+                                                          "actions": [
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "else": [
+                                                            {
+                                                              "type": "log",
+                                                              "message": "❌【主动换票】响应 JSON 解析 refresh_token 失败（已保留旧 refresh 继续校验）"
+                                                            },
+                                                            {
+                                                              "type": "condition",
+                                                              "probe": {
+                                                                "type": "regex",
+                                                                "text": "${var:换票新refresh}",
+                                                                "pattern": "^[A-Za-z0-9_-]{43}$"
+                                                              },
+                                                              "condition": {
+                                                                "op": "equals",
+                                                                "field": "matchCount",
+                                                                "equals": 1
+                                                              },
+                                                              "actions": [
+                                                                {
+                                                                  "type": "timestamp",
+                                                                  "name": "刷新时间戳",
+                                                                  "_comment": "fix256：主动换票成功后的新换票时间（13位毫秒戳）"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "writeOk",
+                                                                  "value": "0",
+                                                                  "_comment": "fix256：回写校验前复位，防上号残留 writeOk=1 掩盖本号无行/更新失败"
+                                                                },
+                                                                {
+                                                                  "type": "sqlExec",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "UPDATE \"账号表单\" SET token=?, refreshtoken=?, \"换票时间\"=? WHERE seed=?",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "_comment": "fix256：主动换票成功后立即回写台账，后续重试/其他手机可用新票"
+                                                                },
+                                                                {
+                                                                  "type": "sqlRow",
+                                                                  "path": "/var/mobile/Documents/IosAutoEngine/acc0.db",
+                                                                  "sql": "SELECT CASE WHEN token=? AND refreshtoken=? AND CAST(\"换票时间\" AS TEXT)=? THEN 1 ELSE 0 END AS writeOk FROM \"账号表单\" WHERE seed=? LIMIT 1",
+                                                                  "params": [
+                                                                    "${var:换票新token}",
+                                                                    "${var:换票新refresh}",
+                                                                    "${var:刷新时间戳}",
+                                                                    "${var:seed}"
+                                                                  ],
+                                                                  "map": {
+                                                                    "writeOk": "writeOk"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "type": "condition",
+                                                                  "probe": {
+                                                                    "type": "getVar",
+                                                                    "name": "writeOk"
+                                                                  },
+                                                                  "condition": {
+                                                                    "op": "equals",
+                                                                    "field": "value",
+                                                                    "equals": 1
+                                                                  },
+                                                                  "actions": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "✅【主动换票】回写台账校验通过：token/refreshtoken 均43位且换票时间已更新；seed=${var:seed} 账号=${var:当前账号} 新换票时间=${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "token",
+                                                                      "value": "${var:换票新token}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "refreshtoken",
+                                                                      "value": "${var:换票新refresh}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "换票时间",
+                                                                      "value": "${var:刷新时间戳}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "tokenExpired",
+                                                                      "value": "0",
+                                                                      "_comment": "fix256：主动换到新票后清到期标记，后续登录/重试不再走旧票 expires_in=1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票成功",
+                                                                      "value": "1"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "loginFormExpiresIn",
+                                                                      "value": "100000"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": ""
+                                                                    }
+                                                                  ],
+                                                                  "else": [
+                                                                    {
+                                                                      "type": "log",
+                                                                      "message": "❌【主动换票】接口已换票但台账回写校验 writeOk≠1，停止注入；seed=${var:seed} 账号=${var:当前账号}"
+                                                                    },
+                                                                    {
+                                                                      "type": "setVar",
+                                                                      "name": "主动换票失败原因",
+                                                                      "value": "台账回写校验失败"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "else": [
+                                                                {
+                                                                  "type": "log",
+                                                                  "message": "❌【主动换票】返回 refresh_token 不是43位：len无效，响应=${var:换票响应原文}"
+                                                                },
+                                                                {
+                                                                  "type": "setVar",
+                                                                  "name": "主动换票失败原因",
+                                                                  "value": "refresh_token格式无效"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "else": [
+                                                        {
+                                                          "type": "log",
+                                                          "message": "❌【主动换票】接口响应没有有效 access_token（缺失/长度≠43），wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                        },
+                                                        {
+                                                          "type": "setVar",
+                                                          "name": "主动换票失败原因",
+                                                          "value": "access_token缺失或长度无效"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "type": "log",
+                                                      "message": "❌【主动换票】接口响应非JSON/为空，wget码=${var:换票wget码}，响应=${var:换票响应原文}"
+                                                    },
+                                                    {
+                                                      "type": "setVar",
+                                                      "name": "主动换票失败原因",
+                                                      "value": "换票响应非JSON或为空"
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "else": []
+                                            },
+                                            {
+                                              "type": "sleep",
+                                              "seconds": 0.5
+                                            }
+                                          ],
+                                          "_comment": "fix256：网络/SSL 偶发失败最多试2轮；第一轮成功后主动换票成功=1，第二轮条件为假不再请求"
+                                        },
+                                        {
+                                          "type": "condition",
+                                          "probe": {
+                                            "type": "getVar",
+                                            "name": "主动换票成功"
+                                          },
+                                          "condition": {
+                                            "op": "equals",
+                                            "field": "value",
+                                            "equals": "1"
+                                          },
+                                          "actions": [
+                                            {
+                                              "type": "log",
+                                              "message": "✅【主动换票】完成：使用刷新后的新票继续注入（expires_in=100000，不再依赖游戏 SDK 用旧票自换）"
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "type": "log",
+                                              "message": "❌【主动换票】2轮后仍失败（${var:主动换票失败原因}）：禁止拿旧票继续点登录；调用方应发 Bark 并停止脚本"
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "else": [],
+                                      "_comment": "fix256：到期票主动换票公共流程。成功：更新内存 token/refreshtoken/换票时间/tokenExpired=0/主动换票成功=1；失败：主动换票成功=0，调用方停止注入，避免登录时效已过期→短信表单死循环。"
+                                    },
+                                    {
+                                      "type": "condition",
+                                      "probe": {
+                                        "type": "getVar",
+                                        "name": "主动换票成功"
+                                      },
+                                      "condition": {
+                                        "op": "equals",
+                                        "field": "value",
+                                        "equals": "1"
+                                      },
+                                      "actions": [
+                                        {
+                                          "type": "setVar",
+                                          "name": "loginFormExpiresIn",
+                                          "value": "",
+                                          "_comment": "fix256：已主动换成新票，按正常长有效期注入（插件默认100000）"
+                                        },
+                                        {
+                                          "type": "log",
+                                          "message": "✅【登录短信表单恢复】已主动换到新票并回写台账 → 用新票重试 /enter，不再带旧票 expires_in=1"
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "type": "log",
+                                          "message": "❌【登录短信表单恢复】主动换票失败（${var:主动换票失败原因}）→ 禁止旧票硬登，发 Bark 并停止脚本"
+                                        },
+                                        {
+                                          "type": "barkReport",
+                                          "title": "CS${var:手机名}:${var:当前账号}----主动换票失败，停止登录",
+                                          "sound": "alarm",
+                                          "level": "critical",
+                                          "timeout": 10,
+                                          "varName": "换票失败Bark结果",
+                                          "_comment": "fix256：到期票主动换票失败，不再拿旧票反复切短信表单"
+                                        },
+                                        {
+                                          "type": "stopAllThreads"
+                                        }
+                                      ]
                                     }
                                   ],
                                   "else": [
@@ -19119,7 +21102,8 @@
                                       "value": "",
                                       "_comment": "票未到期正常注入，空串不带 expires_in"
                                     }
-                                  ]
+                                  ],
+                                  "_comment": "fix256：tokenExpired=1 时先主动换票并回写；成功用新票正常注入，失败Bark并停止，不走旧票 expires_in=1。"
                                 },
                                 {
                                   "type": "while",
