@@ -1908,12 +1908,12 @@
                             "method": "GET",
                             "url": "http://192.168.100.1/",
                             "timeout": 3,
-                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                            "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                           },
                           "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "op": "greaterThan",
+                            "field": "status",
+                            "equals": 0
                           },
                           "actions": [
                             {
@@ -1940,12 +1940,12 @@
                                 "method": "GET",
                                 "url": "http://192.168.0.1/",
                                 "timeout": 3,
-                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                               },
                               "condition": {
-                                "op": "equals",
-                                "field": "ok",
-                                "equals": true
+                                "op": "greaterThan",
+                                "field": "status",
+                                "equals": 0
                               },
                               "actions": [
                                 {
@@ -2184,12 +2184,12 @@
                             "method": "GET",
                             "url": "http://192.168.100.1/",
                             "timeout": 3,
-                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                            "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                           },
                           "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "op": "greaterThan",
+                            "field": "status",
+                            "equals": 0
                           },
                           "actions": [
                             {
@@ -2216,12 +2216,12 @@
                                 "method": "GET",
                                 "url": "http://192.168.0.1/",
                                 "timeout": 3,
-                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                               },
                               "condition": {
-                                "op": "equals",
-                                "field": "ok",
-                                "equals": true
+                                "op": "greaterThan",
+                                "field": "status",
+                                "equals": 0
                               },
                               "actions": [
                                 {
@@ -2332,12 +2332,12 @@
                                 "method": "GET",
                                 "url": "http://192.168.100.1/",
                                 "timeout": 3,
-                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                               },
                               "condition": {
-                                "op": "equals",
-                                "field": "ok",
-                                "equals": true
+                                "op": "greaterThan",
+                                "field": "status",
+                                "equals": 0
                               },
                               "actions": [
                                 {
@@ -2364,12 +2364,12 @@
                                     "method": "GET",
                                     "url": "http://192.168.0.1/",
                                     "timeout": 3,
-                                    "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                    "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                                   },
                                   "condition": {
-                                    "op": "equals",
-                                    "field": "ok",
-                                    "equals": true
+                                    "op": "greaterThan",
+                                    "field": "status",
+                                    "equals": 0
                                   },
                                   "actions": [
                                     {
@@ -61768,12 +61768,12 @@
                         "method": "GET",
                         "url": "http://192.168.100.1/",
                         "timeout": 3,
-                        "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                        "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                       },
                       "condition": {
-                        "op": "equals",
-                        "field": "ok",
-                        "equals": true
+                        "op": "greaterThan",
+                        "field": "status",
+                        "equals": 0
                       },
                       "actions": [
                         {
@@ -61800,12 +61800,12 @@
                             "method": "GET",
                             "url": "http://192.168.0.1/",
                             "timeout": 3,
-                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                            "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                           },
                           "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "op": "greaterThan",
+                            "field": "status",
+                            "equals": 0
                           },
                           "actions": [
                             {
@@ -62044,12 +62044,12 @@
                         "method": "GET",
                         "url": "http://192.168.100.1/",
                         "timeout": 3,
-                        "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                        "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                       },
                       "condition": {
-                        "op": "equals",
-                        "field": "ok",
-                        "equals": true
+                        "op": "greaterThan",
+                        "field": "status",
+                        "equals": 0
                       },
                       "actions": [
                         {
@@ -62076,12 +62076,12 @@
                             "method": "GET",
                             "url": "http://192.168.0.1/",
                             "timeout": 3,
-                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                            "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                           },
                           "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "op": "greaterThan",
+                            "field": "status",
+                            "equals": 0
                           },
                           "actions": [
                             {
@@ -62192,12 +62192,12 @@
                             "method": "GET",
                             "url": "http://192.168.100.1/",
                             "timeout": 3,
-                            "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                            "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                           },
                           "condition": {
-                            "op": "equals",
-                            "field": "ok",
-                            "equals": true
+                            "op": "greaterThan",
+                            "field": "status",
+                            "equals": 0
                           },
                           "actions": [
                             {
@@ -62224,12 +62224,12 @@
                                 "method": "GET",
                                 "url": "http://192.168.0.1/",
                                 "timeout": 3,
-                                "_comment": "问题245：只读探测根页是否可达，不触发重启"
+                                "_comment": "问题258：只有拿到真实HTTP响应(status>0)才算路由器可达；超时/无响应 status=0 不可误判"
                               },
                               "condition": {
-                                "op": "equals",
-                                "field": "ok",
-                                "equals": true
+                                "op": "greaterThan",
+                                "field": "status",
+                                "equals": 0
                               },
                               "actions": [
                                 {
