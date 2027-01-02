@@ -1,7 +1,7 @@
 {
-  "version": "20270103-fix258-wifi-probe-status-gate",
-  "published_at": "2027-01-03 01:56:45",
-  "published_epoch": 1798912605,
+  "version": "20270103-fix259-runapp-tweak-launch",
+  "published_at": "2027-01-03 02:54:54",
+  "published_epoch": 1798916094,
   "files": {
     "master.json": {
       "md5": "58aab0223b51fca3f9cfd385424e8037",
@@ -12,8 +12,8 @@
   },
   "app": {
     "release": "app_release.txt",
-    "deb_slot": "qiyun-1.0-1-40-38.deb",
-    "deb_md5": "fc4c1d4a430f00883c33d2ef3c4050b1",
-    "app_version": "1.0-1-40-38"
+    "deb_slot": "qiyun-1.0-1-40-39.deb",
+    "deb_md5": "9cd315322a129fe013e97902e7714513",
+    "app_version": "1.0-1-40-39"
   }
 }
